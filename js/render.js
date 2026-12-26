@@ -562,6 +562,16 @@ window.GameRenderer = (function () {
       }
     }
 
+    // living city: pedestrians and cars (visual only, computed in js/life.js)
+    if (window.LifeSim) {
+      window.LifeSim.draw(ctx, time, {
+        minX: worldMinX,
+        minY: worldMinY,
+        maxX: worldMinX + view.w / zoom,
+        maxY: worldMinY + view.h / zoom,
+      });
+    }
+
     // territory effects (visible plot range)
     const px0 = Math.max(0, Math.floor(worldMinX / PLOT));
     const px1 = Math.min(PN - 1, Math.floor((worldMinX + view.w / zoom) / PLOT));
