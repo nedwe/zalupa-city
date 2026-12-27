@@ -8047,6 +8047,7 @@ list.push({ i: i, x: x, y: (i - x) / N, t: t });
 // pass 1: population (hospital boosts nearby housing)
 const popAt = new Array(state.tiles.length).fill(0);
 let pop = 0;
+const extPop = window.ZCExtras && ZCExtras.popMult ? ZCExtras.popMult() : 1;
 for (let k = 0; k < list.length; k++) {
 const b = list[k];
 const def = BUILDINGS[b.t];
@@ -8054,6 +8055,7 @@ let p = def.pop || 0;
 if (p && SYNERGY.hospital.targets.indexOf(b.t) >= 0 && nearHas('hospital', b.x, b.y, SYNERGY.hospital.radius)) {
 p = Math.round(p * SYNERGY.hospital.popMult);
 }
+if (p && extPop !== 1) p = Math.max(1, Math.round(p * extPop));
 b.pop = p;
 b.jobs = def.jobs || 0;
 if (p) popAt[b.i] = p;
@@ -8109,12 +8111,14 @@ let income = 0;
 let upkeep = 0;
 const perCell = {};
 const byType = {};
+const extInc = window.ZCExtras && ZCExtras.incomeMult ? ZCExtras.incomeMult() : 1;
 for (let k = 0; k < list.length; k++) {
 const b = list[k];
 const def = BUILDINGS[b.t];
 let inc;
 if (b.jobs > 0) inc = Math.round(b.pot * b.staffed / b.jobs);
 else inc = Math.round(b.pot * taxRatio);
+if (inc && extInc !== 1) inc = Math.round(inc * extInc);
 const up = def.upkeep || 0;
 income += inc;
 upkeep += up;
@@ -8197,6 +8201,10 @@ else if (selected === 'demolish') hintEl.textContent = DEMOLISH_DESC;
 else if (selected && BUILDINGS[selected]) hintEl.textContent = BUILDINGS[selected].desc;
 else if (activeCategory === 'land') hintEl.textContent = EARTH_HINT;
 else hintEl.textContent = DEFAULT_HINT;
+if (window.ZCExtras && ZCExtras.hintFor) {
+const eh = ZCExtras.hintFor(selected, activeCategory);
+if (eh) hintEl.textContent = eh;
+}
 }
 function categoryOf(id) {
 for (let i = 0; i < CATEGORIES.length; i++) {
@@ -8205,6 +8213,11 @@ if (CATEGORIES[i].buildings.indexOf(id) >= 0) return CATEGORIES[i].id;
 return null;
 }
 function selectTool(id) {
+if (window.ZCExtras && ZCExtras.isTool && ZCExtras.isTool(id)) {
+selected = selected === id ? null : id;
+applySelection();
+return;
+}
 if (BUILDINGS[id] && !buildingUnlocked(id)) {
 const b = BUILDINGS[id];
 showToast(b.name + ' откроется на уровне ' + b.level + ' «' + levelDef(b.level).name + '»');
@@ -8319,6 +8332,7 @@ return;
 if (!hover || hover.gx !== gx || hover.gy !== gy) hover = { gx: gx, gy: gy };
 }
 function changed() {
+if (window.ZCExtras && ZCExtras.onChanged) ZCExtras.onChanged();
 stats = computeStats();
 GameRenderer.invalidate();
 checkLevelUp(true);
@@ -8343,6 +8357,8 @@ if (!inBounds(gx, gy)) return;
 const cell = idx(gx, gy);
 const current = state.tiles[cell];
 const open = cellOwned(gx, gy);
+// City expansion: fields, seeds, animal and production buildings.
+if (window.ZCExtras && ZCExtras.onMapTap && ZCExtras.onMapTap(gx, gy, cell, current, open, selected)) return;
 if (!selected) {
 if (!open) showToast('Закрытая территория. Откройте вкладку «Земля»');
 else if (current) showToast(describeCell(cell, current));
@@ -8385,6 +8401,7 @@ if (!current) {
 showToast('Здесь нечего сносить');
 return;
 }
+if (window.ZCExtras && ZCExtras.onTileRemoved) ZCExtras.onTileRemoved(cell, current);
 const b = BUILDINGS[current];
 state.tiles[cell] = null;
 const refund = Math.floor(b.cost * CONFIG.refundRate);
@@ -8405,6 +8422,7 @@ return;
 }
 state.tiles[cell] = selected;
 state.money -= b.cost;
+if (window.ZCExtras && ZCExtras.onTilePlaced) ZCExtras.onTilePlaced(cell, selected);
 // XP for a new building only once per cell: rebuilding on the same cell gives no XP.
 let gain = 0;
 if (xpCells.indexOf(cell) < 0) {
@@ -8433,6 +8451,8 @@ startY: e.clientY,
 camX: camera.x,
 camY: camera.y,
 moved: false,
+mass: !!(window.ZCExtras && ZCExtras.onPointerDown && ZCExtras.onPointerDown(e)),
+lastCell: -1,
 };
 if (e.pointerType === 'mouse') updateHover(e.clientX, e.clientY);
 } else if (pointers.size === 2) {
@@ -8471,8 +8491,31 @@ return;
 if (drag && pointers.has(e.pointerId) && e.pointerId === drag.id) {
 const dx = e.clientX - drag.startX;
 const dy = e.clientY - drag.startY;
-if (!drag.moved && Math.hypot(dx, dy) > 8) drag.moved = true;
-if (drag.moved) {
+if (!drag.moved && Math.hypot(dx, dy) > (drag.mass ? 6 : 8)) drag.moved = true;
+if (drag.mass) {
+// Seeding or harvesting by dragging over the map: the camera stays still.
+if (drag.moved && window.ZCExtras && ZCExtras.onDragCell) {
+// the cell where the finger or mouse went down is the first one
+if (drag.lastCell === -1) {
+const sp = screenToWorld(drag.startX, drag.startY);
+const sgx = Math.floor(sp.x / T);
+const sgy = Math.floor(sp.y / T);
+if (inBounds(sgx, sgy)) {
+drag.lastCell = idx(sgx, sgy);
+ZCExtras.onDragCell(sgx, sgy);
+}
+}
+const mp = screenToWorld(e.clientX, e.clientY);
+const mgx = Math.floor(mp.x / T);
+const mgy = Math.floor(mp.y / T);
+const mcell = inBounds(mgx, mgy) ? idx(mgx, mgy) : -1;
+if (mcell >= 0 && mcell !== drag.lastCell) {
+drag.lastCell = mcell;
+ZCExtras.onDragCell(mgx, mgy);
+}
+}
+hover = null;
+} else if (drag.moved) {
 camera.x = drag.camX - dx / camera.zoom;
 camera.y = drag.camY - dy / camera.zoom;
 clampCamera();
@@ -8671,7 +8714,10 @@ addCard('expand', 'Расширить территорию', '', Sprites.icons.l
 return;
 }
 const b = BUILDINGS[id];
-if (!b) return;
+if (!b) {
+if (window.ZCExtras && ZCExtras.addSpecialCard) ZCExtras.addSpecialCard(id, addCard);
+return;
+}
 const sprite = id === 'road' ? Sprites.icons.road : Sprites.buildings[id];
 const locked = !buildingUnlocked(id);
 addCard(id, b.name, '', sprite, b.cost, locked ? b.level : 0);
@@ -8694,6 +8740,7 @@ owned: state.owned,
 level: level,
 xp: xp,
 xpCells: xpCells.slice(),
+exp: window.ZCExtras && ZCExtras.save ? ZCExtras.save() : undefined,
 });
 if (ok) flashSaved();
 }
@@ -8711,6 +8758,9 @@ saveTimer = null;
 saveNow();
 }
 });
+// Save on leaving the page, so offline progress starts from the real exit time.
+window.addEventListener('pagehide', function () { saveNow(); });
+window.addEventListener('beforeunload', function () { saveNow(); });
 // Builds the owned-plot list for an old save that has no land data:
 // the starting block is open, and every plot with a building is open too,
 // so no existing city or building is ever lost.
@@ -8862,11 +8912,15 @@ if (e.target === econModalEl) closeEconomy();
 document.getElementById('levelup-ok').addEventListener('click', closeLevelPopup);
 const saved = await GameStorage.load();
 loadSave(saved);
+// City expansion: restore its data first, then compute modifiers and stats.
+if (window.ZCExtras && ZCExtras.onLoad) ZCExtras.onLoad(saved);
+if (window.ZCExtras && ZCExtras.onChanged) ZCExtras.onChanged();
 stats = computeStats();
 if (needsLevelRestore) {
 checkLevelUp(false);
 scheduleSave(); // store the migrated level and XP in the new save format
 }
+if (window.ZCExtras && ZCExtras.onReady) ZCExtras.onReady(saved);
 GameRenderer.invalidate();
 applyTheme();
 buildCards();
@@ -8875,6 +8929,47 @@ applySelection();
 lastTick = performance.now();
 requestAnimationFrame(loop);
 }
+// Public API for the city expansion modules and tests.
+window.ZC = {
+getState: function () { return state; },
+getStats: function () { return stats; },
+getLevel: function () { return level; },
+getXp: function () { return xp; },
+getSelected: function () { return selected; },
+getCamera: function () { return camera; },
+getView: function () { return view; },
+addMoney: function (d) {
+const v = Math.round(d);
+if (!v) return;
+state.money = Math.max(0, state.money + v);
+if (v > 0) brokeWarned = false;
+updateHUD();
+scheduleSave();
+},
+spendMoney: function (d) {
+const v = Math.max(0, Math.round(d));
+if (state.money < v) return false;
+state.money -= v;
+updateHUD();
+scheduleSave();
+return true;
+},
+addXp: function (n) {
+if (!n) return;
+xp += Math.round(n);
+checkLevelUp(true);
+updateHUD();
+scheduleSave();
+},
+showToast: showToast,
+selectTool: selectTool,
+clearTool: clearTool,
+recalc: function () { changed(); },
+scheduleSave: scheduleSave,
+saveNow: saveNow,
+invalidate: function () { GameRenderer.invalidate(); },
+refreshHUD: updateHUD,
+};
 init();
 })();</script>
 
