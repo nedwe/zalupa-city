@@ -53,6 +53,7 @@
     <div id="zoom-controls">
       <button id="zoom-in" class="px-btn" aria-label="Приблизить">+</button>
       <button id="zoom-out" class="px-btn" aria-label="Отдалить">−</button>
+      <button type="button" id="hub-btn" class="px-btn px-icon-btn" title="Город: ферма, склад, заказы, задания" aria-label="Город"><canvas id="icon-hub" width="16" height="16"></canvas><span id="hub-alert" class="hub-alert" hidden></span></button>
       <button type="button" id="life-btn" class="px-btn px-icon-btn" title="Жизнь города: жители и транспорт" aria-label="Жизнь города"><canvas id="icon-life" width="16" height="16"></canvas></button>
     </div>
 
@@ -85,6 +86,38 @@
           <button type="button" id="life-close" class="px-btn modal-close" aria-label="Закрыть">×</button>
         </div>
         <div id="life-body" class="life-body"></div>
+      </div>
+    </div>
+
+    <div id="hub-modal" class="modal" hidden>
+      <div class="modal-panel hub-panel" role="dialog" aria-modal="true" aria-label="Город">
+        <div class="modal-head">
+          <span class="modal-title" id="hub-title">ГОРОД</span>
+          <button type="button" id="hub-close" class="px-btn modal-close" aria-label="Закрыть">×</button>
+        </div>
+        <div id="hub-tabs" class="hub-tabs"></div>
+        <div id="hub-body" class="hub-body"></div>
+      </div>
+    </div>
+
+    <div id="bld-modal" class="modal" hidden>
+      <div class="modal-panel hub-panel" role="dialog" aria-modal="true" aria-label="Здание">
+        <div class="modal-head">
+          <span class="modal-title" id="bld-title">ЗДАНИЕ</span>
+          <button type="button" id="bld-close" class="px-btn modal-close" aria-label="Закрыть">×</button>
+        </div>
+        <div id="bld-body" class="hub-body"></div>
+      </div>
+    </div>
+
+    <div id="offline-modal" class="modal" hidden>
+      <div class="modal-panel hub-panel" role="dialog" aria-modal="true" aria-label="Пока вас не было">
+        <div class="modal-head">
+          <span class="modal-title">ПОКА ВАС НЕ БЫЛО</span>
+          <button type="button" id="offline-close" class="px-btn modal-close" aria-label="Закрыть">×</button>
+        </div>
+        <div id="offline-body" class="hub-body"></div>
+        <div class="hub-foot"><button type="button" id="offline-ok" class="hx-btn gold">Отлично!</button></div>
       </div>
     </div>
 
