@@ -23,6 +23,9 @@ window.GameRenderer = (function () {
   const SMOKE = {
     factory: [[22, 2]],
     powerplant: [[7, 2], [21, 2]],
+    bakery: [[23, 3]],
+    dairy: [[25, 12]],
+    textile: [[21, 3]],
   };
 
   const cache = document.createElement('canvas');
@@ -572,6 +575,11 @@ window.GameRenderer = (function () {
       });
     }
 
+    // city expansion: crops, animals, work progress and night windows
+    if (window.ZCExtras && window.ZCExtras.drawWorld) {
+      window.ZCExtras.drawWorld(ctx, time, gx0, gy0, gx1, gy1);
+    }
+
     // territory effects (visible plot range)
     const px0 = Math.max(0, Math.floor(worldMinX / PLOT));
     const px1 = Math.min(PN - 1, Math.floor((worldMinX + view.w / zoom) / PLOT));
@@ -589,6 +597,9 @@ window.GameRenderer = (function () {
     }
 
     ctx.restore();
+
+    // day and night lighting (js/extras-city.js)
+    if (window.ZCExtras && window.ZCExtras.drawScreen) window.ZCExtras.drawScreen(ctx, view, time);
 
     // price badges on locked plots
     drawLandLabels(ctx, view, state, camera, originX, originY, zoom);
