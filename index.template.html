@@ -46,6 +46,7 @@
           <span id="xp-text">0 / 60 XP</span>
         </div>
         <button type="button" id="levels-btn" class="level-open" title="Все уровни и требования">Уровни</button>
+        <button type="button" id="account-btn" class="account-btn" title="Вход и регистрация по нику и паролю">Войти</button>
       </div>
       <div id="save-status">Сохранено</div>
     </header>
@@ -118,6 +119,16 @@
         </div>
         <div id="offline-body" class="hub-body"></div>
         <div class="hub-foot"><button type="button" id="offline-ok" class="hx-btn gold">Отлично!</button></div>
+      </div>
+    </div>
+
+    <div id="auth-modal" class="modal" hidden>
+      <div class="modal-panel auth-modal-panel" role="dialog" aria-modal="true" aria-label="Аккаунт">
+        <div class="modal-head">
+          <span class="modal-title">АККАУНТ</span>
+          <button type="button" id="auth-close" class="px-btn modal-close" aria-label="Закрыть">×</button>
+        </div>
+        <div id="auth-body" class="hub-body"></div>
       </div>
     </div>
 
