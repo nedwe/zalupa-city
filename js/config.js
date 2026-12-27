@@ -14,7 +14,7 @@ const CONFIG = {
   refundRate: 0.5,
   maxDpr: 2,
   saveKey: 'zalupa-city-save-v1',
-  saveVersion: 4,
+  saveVersion: 5, // v5 adds the "exp" block; saves v1-v4 load as before
   // Territory: the map is split into square land plots (plotSize x plotSize cells).
   plotSize: 4,
   landStartPlots: 3,
@@ -83,12 +83,26 @@ const BUILDINGS = {
   powerplant: { id: 'powerplant', name: 'Электро\u00adстанция', cost: 900, income: 0, upkeep: 22, pop: 0, jobs: 6, level: 6, xp: 45, desc: 'Электростанция: 6 рабочих мест, -22 на содержание. Магазин, кафе, ферма и завод рядом: +30% дохода' },
   tree: { id: 'tree', name: 'Дерево', cost: 30, income: 0, upkeep: 0, pop: 0, level: 1, xp: 2, desc: 'Дерево: украшает город' },
   road: { id: 'road', name: 'Дорога', cost: 10, income: 0, upkeep: 0, pop: 0, level: 1, xp: 1, desc: 'Дорога: соединяется с соседними дорогами' },
+  // --- City expansion buildings ---
+  field: { id: 'field', name: 'Поле', cost: 15, income: 0, upkeep: 0, pop: 0, jobs: 0, level: 1, xp: 2, desc: 'Поле: подготовленная земля. Выберите семена и нажмите на поле, чтобы посадить' },
+  coop: { id: 'coop', name: 'Курятник', cost: 260, income: 2, upkeep: 2, pop: 0, jobs: 1, level: 2, xp: 15, desc: 'Курятник: яйца из корма. 1 рабочее место, до +2 дохода, -2 на содержание' },
+  cowshed: { id: 'cowshed', name: 'Коровник', cost: 480, income: 5, upkeep: 4, pop: 0, jobs: 2, level: 3, xp: 22, desc: 'Коровник: молоко из корма. 2 рабочих места, до +5 дохода, -4 на содержание' },
+  pigsty: { id: 'pigsty', name: 'Свинарник', cost: 560, income: 6, upkeep: 5, pop: 0, jobs: 2, level: 4, xp: 26, desc: 'Свинарник: мясо из корма. 2 рабочих места, до +6 дохода, -5 на содержание' },
+  sheepfold: { id: 'sheepfold', name: 'Овчарня', cost: 520, income: 5, upkeep: 4, pop: 0, jobs: 2, level: 4, xp: 24, desc: 'Овчарня: шерсть из корма. 2 рабочих места, до +5 дохода, -4 на содержание' },
+  mill: { id: 'mill', name: 'Мельница', cost: 380, income: 3, upkeep: 3, pop: 0, jobs: 2, level: 2, xp: 20, desc: 'Мельница: пшеница → мука, кукуруза → корм. Нажмите на здание, чтобы управлять' },
+  bakery: { id: 'bakery', name: 'Пекарня', cost: 520, income: 5, upkeep: 4, pop: 0, jobs: 3, level: 3, xp: 26, desc: 'Пекарня: мука → хлеб. Нажмите на здание, чтобы управлять' },
+  dairy: { id: 'dairy', name: 'Молочный завод', cost: 780, income: 8, upkeep: 6, pop: 0, jobs: 4, level: 4, xp: 34, desc: 'Молочный завод: молоко → сыр. Нажмите на здание, чтобы управлять' },
+  sawmill: { id: 'sawmill', name: 'Лесопилка', cost: 620, income: 6, upkeep: 5, pop: 0, jobs: 3, level: 4, xp: 30, desc: 'Лесопилка: древесина → доски. Нажмите на здание, чтобы управлять' },
+  textile: { id: 'textile', name: 'Текстильная фабрика', cost: 980, income: 10, upkeep: 8, pop: 0, jobs: 5, level: 5, xp: 40, desc: 'Текстильная фабрика: шерсть → ткань. Нажмите на здание, чтобы управлять' },
+  treatment: { id: 'treatment', name: 'Очистные сооружения', cost: 700, income: 0, upkeep: 6, pop: 0, jobs: 3, level: 5, xp: 35, desc: 'Очистные сооружения: меньше загрязнения воздуха и воды. 3 рабочих места, -6 на содержание' },
 };
 
 const CATEGORIES = [
   { id: 'home', name: 'Жильё', buildings: ['house', 'apartment'] },
   { id: 'work', name: 'Работа', buildings: ['shop', 'cafe', 'farm', 'factory'] },
-  { id: 'city', name: 'Город', buildings: ['school', 'hospital', 'park', 'powerplant'] },
+  { id: 'agro', name: 'Ферма', buildings: ['field', 'seed_wheat', 'seed_corn', 'seed_carrot', 'seed_potato', 'seed_pumpkin', 'harvest', 'coop', 'cowshed', 'pigsty', 'sheepfold'] },
+  { id: 'prod', name: 'Цеха', buildings: ['mill', 'bakery', 'dairy', 'sawmill', 'textile'] },
+  { id: 'city', name: 'Город', buildings: ['school', 'hospital', 'park', 'powerplant', 'treatment'] },
   { id: 'infra', name: 'Инфра', buildings: ['road', 'tree', 'demolish'] },
   { id: 'land', name: 'Земля', buildings: ['expand'] },
 ];
@@ -96,6 +110,7 @@ const CATEGORIES = [
 const BUILD_ORDER = [
   'house', 'apartment', 'shop', 'cafe', 'farm', 'factory',
   'school', 'hospital', 'park', 'powerplant', 'tree', 'road',
+  'coop', 'cowshed', 'pigsty', 'sheepfold', 'mill', 'bakery', 'dairy', 'sawmill', 'textile', 'treatment',
 ];
 
 const SYNERGY = {
@@ -127,28 +142,28 @@ const CITY_LEVELS = [
   {
     level: 2, name: 'Деревня',
     req: { xp: 60, pop: 10, plots: 9 },
-    reward: { money: 250, buildings: ['shop', 'park'] },
+    reward: { money: 250, buildings: ['shop', 'park', 'coop', 'mill'] },
     theme: { accent: '#f2c14e', accent2: '#ffe9a8', glow: 'rgba(242, 193, 78, 0.45)' },
     desc: 'Появляются магазин и парк.',
   },
   {
     level: 3, name: 'Маленький город',
     req: { xp: 180, pop: 10, plots: 11 },
-    reward: { money: 600, buildings: ['cafe', 'school'] },
+    reward: { money: 600, buildings: ['cafe', 'school', 'cowshed', 'bakery'] },
     theme: { accent: '#ff9d4d', accent2: '#ffd6a1', glow: 'rgba(255, 157, 77, 0.45)' },
     desc: 'Открываются кафе и школа.',
   },
   {
     level: 4, name: 'Город',
     req: { xp: 420, pop: 40, plots: 11 },
-    reward: { money: 1200, buildings: ['apartment', 'factory'] },
+    reward: { money: 1200, buildings: ['apartment', 'factory', 'pigsty', 'sheepfold', 'dairy', 'sawmill'] },
     theme: { accent: '#5cc8ff', accent2: '#bdeaff', glow: 'rgba(92, 200, 255, 0.45)' },
     desc: 'Многоэтажки и заводы меняют облик города.',
   },
   {
     level: 5, name: 'Большой город',
     req: { xp: 800, pop: 40, plots: 21 },
-    reward: { money: 2500, buildings: ['hospital'] },
+    reward: { money: 2500, buildings: ['hospital', 'textile', 'treatment'] },
     theme: { accent: '#b57cff', accent2: '#e3ccff', glow: 'rgba(181, 124, 255, 0.45)' },
     desc: 'Открывается больница: жильё рядом получает больше жителей.',
   },
