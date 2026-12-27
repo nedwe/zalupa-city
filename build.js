@@ -11,7 +11,7 @@ const path = require('path');
 const root = __dirname;
 const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8');
 
-const JS_FILES = ['js/config.js', 'js/sprites.js', 'js/life-sprites.js', 'js/storage.js', 'js/life.js', 'js/render.js', 'js/life-ui.js', 'js/game.js'];
+const JS_FILES = ['js/config.js', 'js/config-exp.js', 'js/sprites.js', 'js/life-sprites.js', 'js/extras-sprites.js', 'js/storage.js', 'js/life.js', 'js/render.js', 'js/life-ui.js', 'js/extras-core.js', 'js/extras-city.js', 'js/extras-ui.js', 'js/game.js'];
 
 // Small safe minifier: drops block comments and indentation, keeps code readable enough.
 function compact(src) {
@@ -23,7 +23,7 @@ function compact(src) {
     .join('\n');
 }
 
-let css = compact(read('css/style.css')) + '\n' + compact(read('css/life.css'));
+let css = compact(read('css/style.css')) + '\n' + compact(read('css/life.css')) + '\n' + compact(read('css/extras.css'));
 let js = compact(JS_FILES.map((f) => read(f)).join('\n'));
 
 // A literal </script> inside inline JS would close the script tag early.
