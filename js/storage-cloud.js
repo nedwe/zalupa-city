@@ -17,9 +17,18 @@
  */
 'use strict';
 
+/* Cloud settings: Supabase project "Zalupa City". The publishable key is
+ * public by design: it allows only calls to the two functions above, and every
+ * browser has its own random player key. Set CLOUD to null to turn cloud saves off.
+ */
+const CLOUD = {
+  url: 'https://bmcbqafbnsrshuswjxsx.supabase.co',
+  key: 'sb_publishable_HHXrPZDuNSy7kM_h3WbYcA_Jhtm06Mg',
+  timeoutMs: 5000,
+};
+
 window.GameCloud = (function () {
-  // CONFIG is a top-level const, so it is not a property of window.
-  const CFG = (typeof CONFIG !== 'undefined' && CONFIG.cloud) || null;
+  const CFG = CLOUD;
   const KEY_STORAGE = 'zalupa-city-cloud-key-v1';
   const HEX32 = /^[a-f0-9]{32}$/;
   const KEEPALIVE_LIMIT = 60000; // bytes; larger requests cannot use keepalive
