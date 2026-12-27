@@ -1477,6 +1477,346 @@ left: 23px;
 .life-seg-btn {
 font-size: 13px;
 }
+}
+.px-icon-btn {
+position: relative;
+}
+.hub-alert {
+position: absolute;
+top: 3px;
+right: 3px;
+width: 10px;
+height: 10px;
+background: #ffd24a;
+border: 2px solid #140f0b;
+pointer-events: none;
+}
+.hub-alert[hidden] {
+display: none;
+}
+.hub-panel {
+width: min(100%, 560px);
+max-height: 100%;
+}
+.hub-tabs {
+flex: none;
+display: flex;
+gap: 4px;
+padding: 6px 8px;
+overflow-x: auto;
+overflow-y: hidden;
+background: #1a130e;
+border-bottom: 3px solid var(--ink);
+touch-action: pan-x;
+-webkit-overflow-scrolling: touch;
+scrollbar-width: thin;
+scrollbar-color: var(--gold-dark) #1a130e;
+}
+.hub-tabs::-webkit-scrollbar {
+height: 6px;
+}
+.hub-tabs::-webkit-scrollbar-track {
+background: #1a130e;
+}
+.hub-tabs::-webkit-scrollbar-thumb {
+background: var(--gold-dark);
+}
+.hub-tab {
+flex: none;
+padding: 8px 9px;
+background: #2a1e15;
+border: 3px solid #17110c;
+box-shadow: inset 0 0 0 2px #4a3626;
+color: var(--muted);
+font-family: inherit;
+font-size: 14px;
+font-weight: 700;
+line-height: 1;
+white-space: nowrap;
+cursor: pointer;
+border-radius: 0;
+touch-action: manipulation;
+}
+.hub-tab.active {
+background: #5b422c;
+color: var(--gold-2);
+box-shadow: inset 0 0 0 2px var(--gold), 0 2px 0 #120d09;
+}
+.hub-body {
+overflow-y: auto;
+padding: 10px;
+display: flex;
+flex-direction: column;
+gap: 8px;
+touch-action: pan-y;
+-webkit-overflow-scrolling: touch;
+user-select: text;
+scrollbar-width: thin;
+scrollbar-color: var(--gold-dark) #1a130e;
+}
+.hub-body::-webkit-scrollbar {
+width: 8px;
+}
+.hub-body::-webkit-scrollbar-track {
+background: #1a130e;
+}
+.hub-body::-webkit-scrollbar-thumb {
+background: var(--gold-dark);
+}
+.hub-foot {
+flex: none;
+padding: 8px 10px 10px;
+display: flex;
+justify-content: center;
+border-top: 3px solid var(--ink);
+}
+.hx-card {
+padding: 8px 10px;
+background: #2a1e15;
+border: 3px solid #17110c;
+box-shadow: inset 0 0 0 2px #4a3626;
+display: flex;
+flex-direction: column;
+gap: 6px;
+}
+.hx-head {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 8px;
+flex-wrap: wrap;
+}
+.hx-name {
+font-size: 16px;
+font-weight: 700;
+line-height: 1.15;
+color: var(--text);
+}
+.hx-sub {
+font-size: 13px;
+line-height: 1.3;
+color: var(--muted);
+}
+.hx-row {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 10px;
+}
+.hx-list {
+display: flex;
+flex-direction: column;
+gap: 6px;
+}
+.hx-item {
+display: flex;
+align-items: center;
+gap: 8px;
+flex-wrap: wrap;
+padding: 6px 8px;
+background: #33251b;
+border: 2px solid #17110c;
+}
+.hx-item-main {
+flex: 1 1 120px;
+min-width: 0;
+}
+.hx-item-name {
+font-size: 14px;
+font-weight: 700;
+line-height: 1.2;
+color: var(--text);
+}
+.hx-ico {
+width: 24px;
+height: 24px;
+flex: none;
+image-rendering: pixelated;
+}
+.hx-qty {
+font-size: 16px;
+font-weight: 700;
+color: var(--gold-2);
+}
+.hx-pill {
+display: inline-flex;
+align-items: center;
+gap: 4px;
+padding: 3px 6px;
+background: #1a130e;
+border: 2px solid #17110c;
+box-shadow: inset 0 0 0 1px #4a3626;
+font-size: 12px;
+font-weight: 700;
+color: var(--lvl-accent2);
+white-space: nowrap;
+}
+.hx-pill .hx-ico {
+width: 16px;
+height: 16px;
+}
+.hx-ok {
+color: #8fe08f;
+}
+.hx-bad {
+color: #ff8a6a;
+}
+.hx-bar {
+height: 12px;
+background: #120d09;
+border: 2px solid #17110c;
+overflow: hidden;
+}
+.hx-bar > i {
+display: block;
+height: 100%;
+background: linear-gradient(180deg, #ffe27a, #f2c14e);
+}
+.hx-actions {
+display: flex;
+gap: 6px;
+flex-wrap: wrap;
+}
+.hx-btn {
+min-height: 38px;
+padding: 7px 10px;
+background: linear-gradient(180deg, #4d3a2b, #33251b);
+border: 3px solid var(--ink);
+box-shadow: inset 0 0 0 2px #6b4f34, 0 2px 0 #140f0b;
+color: var(--gold-2);
+font-family: inherit;
+font-size: 14px;
+font-weight: 700;
+line-height: 1.1;
+cursor: pointer;
+border-radius: 0;
+touch-action: manipulation;
+}
+.hx-btn:active {
+transform: translateY(1px);
+}
+.hx-btn.small {
+min-height: 36px;
+padding: 6px 8px;
+font-size: 13px;
+}
+.hx-btn.gold {
+background: linear-gradient(180deg, #ffe9a8, var(--gold));
+color: #2a1a0c;
+box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.45), 0 0 10px var(--lvl-glow), 0 2px 0 #0d0906;
+}
+.hx-btn:disabled,
+.hx-btn.disabled {
+opacity: 0.5;
+cursor: default;
+transform: none;
+}
+.hx-needs {
+display: flex;
+gap: 6px;
+flex-wrap: wrap;
+}
+.hx-need {
+display: inline-flex;
+align-items: center;
+gap: 4px;
+padding: 3px 6px;
+background: #1a130e;
+border: 2px solid #17110c;
+font-size: 13px;
+font-weight: 700;
+}
+.hx-need.ok {
+color: #8fe08f;
+}
+.hx-need.bad {
+color: #ff8a6a;
+}
+.hx-need .hx-ico {
+width: 16px;
+height: 16px;
+}
+.hx-metric {
+display: flex;
+flex-direction: column;
+gap: 3px;
+}
+.hx-metric-head {
+display: flex;
+justify-content: space-between;
+font-size: 13px;
+font-weight: 700;
+color: var(--text);
+}
+.hx-off-line {
+display: flex;
+justify-content: space-between;
+align-items: baseline;
+gap: 10px;
+padding: 5px 0;
+border-bottom: 1px solid #17110c;
+font-size: 14px;
+color: var(--text);
+}
+.hx-off-line:last-child {
+border-bottom: 0;
+}
+.hx-off-line span {
+color: var(--muted);
+}
+.hx-off-line b {
+text-align: right;
+}
+@media (min-width: 520px) {
+.hub-tabs {
+flex-wrap: wrap;
+overflow-x: visible;
+}
+}
+@media (max-width: 640px) {
+.hub-tab {
+font-size: 13px;
+padding: 7px 8px;
+}
+.hx-btn.small {
+min-height: 38px;
+}
+.hx-name {
+font-size: 15px;
+}
+.hx-sub {
+font-size: 12.5px;
+}
+.hx-btn {
+min-height: 36px;
+font-size: 13px;
+}
+.hub-body {
+padding: 8px;
+gap: 7px;
+}
+.hx-card {
+padding: 7px 8px;
+}
+}
+@media (max-width: 420px) {
+.build-tab {
+font-size: 11px;
+padding: 5px 1px 4px;
+}
+}
+@media (max-width: 380px) {
+.hub-tab {
+font-size: 12px;
+padding: 7px 6px;
+}
+.hx-item {
+padding: 5px 6px;
+gap: 6px;
+}
+.hx-btn {
+padding: 6px 7px;
+}
 }</style>
 </head>
 <body>
@@ -1522,6 +1862,7 @@ font-size: 13px;
     <div id="zoom-controls">
       <button id="zoom-in" class="px-btn" aria-label="Приблизить">+</button>
       <button id="zoom-out" class="px-btn" aria-label="Отдалить">−</button>
+      <button type="button" id="hub-btn" class="px-btn px-icon-btn" title="Город: ферма, склад, заказы, задания" aria-label="Город"><canvas id="icon-hub" width="16" height="16"></canvas><span id="hub-alert" class="hub-alert" hidden></span></button>
       <button type="button" id="life-btn" class="px-btn px-icon-btn" title="Жизнь города: жители и транспорт" aria-label="Жизнь города"><canvas id="icon-life" width="16" height="16"></canvas></button>
     </div>
 
@@ -1554,6 +1895,38 @@ font-size: 13px;
           <button type="button" id="life-close" class="px-btn modal-close" aria-label="Закрыть">×</button>
         </div>
         <div id="life-body" class="life-body"></div>
+      </div>
+    </div>
+
+    <div id="hub-modal" class="modal" hidden>
+      <div class="modal-panel hub-panel" role="dialog" aria-modal="true" aria-label="Город">
+        <div class="modal-head">
+          <span class="modal-title" id="hub-title">ГОРОД</span>
+          <button type="button" id="hub-close" class="px-btn modal-close" aria-label="Закрыть">×</button>
+        </div>
+        <div id="hub-tabs" class="hub-tabs"></div>
+        <div id="hub-body" class="hub-body"></div>
+      </div>
+    </div>
+
+    <div id="bld-modal" class="modal" hidden>
+      <div class="modal-panel hub-panel" role="dialog" aria-modal="true" aria-label="Здание">
+        <div class="modal-head">
+          <span class="modal-title" id="bld-title">ЗДАНИЕ</span>
+          <button type="button" id="bld-close" class="px-btn modal-close" aria-label="Закрыть">×</button>
+        </div>
+        <div id="bld-body" class="hub-body"></div>
+      </div>
+    </div>
+
+    <div id="offline-modal" class="modal" hidden>
+      <div class="modal-panel hub-panel" role="dialog" aria-modal="true" aria-label="Пока вас не было">
+        <div class="modal-head">
+          <span class="modal-title">ПОКА ВАС НЕ БЫЛО</span>
+          <button type="button" id="offline-close" class="px-btn modal-close" aria-label="Закрыть">×</button>
+        </div>
+        <div id="offline-body" class="hub-body"></div>
+        <div class="hub-foot"><button type="button" id="offline-ok" class="hx-btn gold">Отлично!</button></div>
       </div>
     </div>
 
@@ -1592,7 +1965,7 @@ incomeIntervalMs: 5000,
 refundRate: 0.5,
 maxDpr: 2,
 saveKey: 'zalupa-city-save-v1',
-saveVersion: 4,
+saveVersion: 5, // v5 adds the "exp" block; saves v1-v4 load as before
 // Territory: the map is split into square land plots (plotSize x plotSize cells).
 plotSize: 4,
 landStartPlots: 3,
@@ -1659,17 +2032,32 @@ park: { id: 'park', name: 'Парк', cost: 120, income: 0, upkeep: 2, pop: 0, j
 powerplant: { id: 'powerplant', name: 'Электро\u00adстанция', cost: 900, income: 0, upkeep: 22, pop: 0, jobs: 6, level: 6, xp: 45, desc: 'Электростанция: 6 рабочих мест, -22 на содержание. Магазин, кафе, ферма и завод рядом: +30% дохода' },
 tree: { id: 'tree', name: 'Дерево', cost: 30, income: 0, upkeep: 0, pop: 0, level: 1, xp: 2, desc: 'Дерево: украшает город' },
 road: { id: 'road', name: 'Дорога', cost: 10, income: 0, upkeep: 0, pop: 0, level: 1, xp: 1, desc: 'Дорога: соединяется с соседними дорогами' },
+// --- City expansion buildings ---
+field: { id: 'field', name: 'Поле', cost: 15, income: 0, upkeep: 0, pop: 0, jobs: 0, level: 1, xp: 2, desc: 'Поле: подготовленная земля. Выберите семена и нажмите на поле, чтобы посадить' },
+coop: { id: 'coop', name: 'Курятник', cost: 260, income: 2, upkeep: 2, pop: 0, jobs: 1, level: 2, xp: 15, desc: 'Курятник: яйца из корма. 1 рабочее место, до +2 дохода, -2 на содержание' },
+cowshed: { id: 'cowshed', name: 'Коровник', cost: 480, income: 5, upkeep: 4, pop: 0, jobs: 2, level: 3, xp: 22, desc: 'Коровник: молоко из корма. 2 рабочих места, до +5 дохода, -4 на содержание' },
+pigsty: { id: 'pigsty', name: 'Свинарник', cost: 560, income: 6, upkeep: 5, pop: 0, jobs: 2, level: 4, xp: 26, desc: 'Свинарник: мясо из корма. 2 рабочих места, до +6 дохода, -5 на содержание' },
+sheepfold: { id: 'sheepfold', name: 'Овчарня', cost: 520, income: 5, upkeep: 4, pop: 0, jobs: 2, level: 4, xp: 24, desc: 'Овчарня: шерсть из корма. 2 рабочих места, до +5 дохода, -4 на содержание' },
+mill: { id: 'mill', name: 'Мельница', cost: 380, income: 3, upkeep: 3, pop: 0, jobs: 2, level: 2, xp: 20, desc: 'Мельница: пшеница → мука, кукуруза → корм. Нажмите на здание, чтобы управлять' },
+bakery: { id: 'bakery', name: 'Пекарня', cost: 520, income: 5, upkeep: 4, pop: 0, jobs: 3, level: 3, xp: 26, desc: 'Пекарня: мука → хлеб. Нажмите на здание, чтобы управлять' },
+dairy: { id: 'dairy', name: 'Молочный завод', cost: 780, income: 8, upkeep: 6, pop: 0, jobs: 4, level: 4, xp: 34, desc: 'Молочный завод: молоко → сыр. Нажмите на здание, чтобы управлять' },
+sawmill: { id: 'sawmill', name: 'Лесопилка', cost: 620, income: 6, upkeep: 5, pop: 0, jobs: 3, level: 4, xp: 30, desc: 'Лесопилка: древесина → доски. Нажмите на здание, чтобы управлять' },
+textile: { id: 'textile', name: 'Текстильная фабрика', cost: 980, income: 10, upkeep: 8, pop: 0, jobs: 5, level: 5, xp: 40, desc: 'Текстильная фабрика: шерсть → ткань. Нажмите на здание, чтобы управлять' },
+treatment: { id: 'treatment', name: 'Очистные сооружения', cost: 700, income: 0, upkeep: 6, pop: 0, jobs: 3, level: 5, xp: 35, desc: 'Очистные сооружения: меньше загрязнения воздуха и воды. 3 рабочих места, -6 на содержание' },
 };
 const CATEGORIES = [
 { id: 'home', name: 'Жильё', buildings: ['house', 'apartment'] },
 { id: 'work', name: 'Работа', buildings: ['shop', 'cafe', 'farm', 'factory'] },
-{ id: 'city', name: 'Город', buildings: ['school', 'hospital', 'park', 'powerplant'] },
+{ id: 'agro', name: 'Ферма', buildings: ['field', 'seed_wheat', 'seed_corn', 'seed_carrot', 'seed_potato', 'seed_pumpkin', 'harvest', 'coop', 'cowshed', 'pigsty', 'sheepfold'] },
+{ id: 'prod', name: 'Цеха', buildings: ['mill', 'bakery', 'dairy', 'sawmill', 'textile'] },
+{ id: 'city', name: 'Город', buildings: ['school', 'hospital', 'park', 'powerplant', 'treatment'] },
 { id: 'infra', name: 'Инфра', buildings: ['road', 'tree', 'demolish'] },
 { id: 'land', name: 'Земля', buildings: ['expand'] },
 ];
 const BUILD_ORDER = [
 'house', 'apartment', 'shop', 'cafe', 'farm', 'factory',
 'school', 'hospital', 'park', 'powerplant', 'tree', 'road',
+'coop', 'cowshed', 'pigsty', 'sheepfold', 'mill', 'bakery', 'dairy', 'sawmill', 'textile', 'treatment',
 ];
 const SYNERGY = {
 park: { radius: 3, targets: ['house', 'apartment', 'shop', 'cafe'], incomeMult: 1.2 },
@@ -1692,28 +2080,28 @@ desc: 'Небольшое поселение: жилые дома, фермы, �
 {
 level: 2, name: 'Деревня',
 req: { xp: 60, pop: 10, plots: 9 },
-reward: { money: 250, buildings: ['shop', 'park'] },
+reward: { money: 250, buildings: ['shop', 'park', 'coop', 'mill'] },
 theme: { accent: '#f2c14e', accent2: '#ffe9a8', glow: 'rgba(242, 193, 78, 0.45)' },
 desc: 'Появляются магазин и парк.',
 },
 {
 level: 3, name: 'Маленький город',
 req: { xp: 180, pop: 10, plots: 11 },
-reward: { money: 600, buildings: ['cafe', 'school'] },
+reward: { money: 600, buildings: ['cafe', 'school', 'cowshed', 'bakery'] },
 theme: { accent: '#ff9d4d', accent2: '#ffd6a1', glow: 'rgba(255, 157, 77, 0.45)' },
 desc: 'Открываются кафе и школа.',
 },
 {
 level: 4, name: 'Город',
 req: { xp: 420, pop: 40, plots: 11 },
-reward: { money: 1200, buildings: ['apartment', 'factory'] },
+reward: { money: 1200, buildings: ['apartment', 'factory', 'pigsty', 'sheepfold', 'dairy', 'sawmill'] },
 theme: { accent: '#5cc8ff', accent2: '#bdeaff', glow: 'rgba(92, 200, 255, 0.45)' },
 desc: 'Многоэтажки и заводы меняют облик города.',
 },
 {
 level: 5, name: 'Большой город',
 req: { xp: 800, pop: 40, plots: 21 },
-reward: { money: 2500, buildings: ['hospital'] },
+reward: { money: 2500, buildings: ['hospital', 'textile', 'treatment'] },
 theme: { accent: '#b57cff', accent2: '#e3ccff', glow: 'rgba(181, 124, 255, 0.45)' },
 desc: 'Открывается больница: жильё рядом получает больше жителей.',
 },
@@ -1748,6 +2136,183 @@ const start = CONFIG.landStartPlots * CONFIG.landStartPlots;
 const bought = Math.max(0, ownedPlots - start);
 return Math.round((CONFIG.landBasePrice + CONFIG.landPriceStep * bought) / 10) * 10;
 }
+'use strict';
+// space: warehouse slots used by one unit. sell: market selling price.
+// buy: market buying price (only goods with buy can be bought).
+const RESOURCES = {
+wheat:   { name: 'Пшеница',   cat: 'agro',  space: 1, sell: 4 },
+corn:    { name: 'Кукуруза',  cat: 'agro',  space: 1, sell: 7 },
+carrot:  { name: 'Морковь',   cat: 'agro',  space: 1, sell: 10 },
+potato:  { name: 'Картофель', cat: 'agro',  space: 1, sell: 14 },
+pumpkin: { name: 'Тыква',     cat: 'agro',  space: 2, sell: 24 },
+eggs:    { name: 'Яйца',      cat: 'agro',  space: 1, sell: 12 },
+milk:    { name: 'Молоко',    cat: 'agro',  space: 2, sell: 16 },
+meat:    { name: 'Мясо',      cat: 'agro',  space: 2, sell: 22 },
+wool:    { name: 'Шерсть',    cat: 'agro',  space: 2, sell: 20 },
+flour:   { name: 'Мука',      cat: 'prod',  space: 2, sell: 18 },
+bread:   { name: 'Хлеб',      cat: 'prod',  space: 2, sell: 34 },
+cheese:  { name: 'Сыр',       cat: 'prod',  space: 2, sell: 40 },
+wood:    { name: 'Древесина', cat: 'prod',  space: 2, sell: 10, buy: 18 },
+boards:  { name: 'Доски',     cat: 'prod',  space: 2, sell: 28 },
+cloth:   { name: 'Ткань',     cat: 'prod',  space: 2, sell: 42 },
+feed:    { name: 'Корм',      cat: 'prod',  space: 1, sell: 6, buy: 9 },
+stone:   { name: 'Камень',    cat: 'build', space: 3, sell: 12, buy: 20 },
+metal:   { name: 'Металл',    cat: 'build', space: 3, sell: 24, buy: 38 },
+};
+const RESOURCE_ORDER = [
+'wheat', 'corn', 'carrot', 'potato', 'pumpkin', 'eggs', 'milk', 'meat', 'wool',
+'flour', 'bread', 'cheese', 'wood', 'boards', 'cloth', 'feed', 'stone', 'metal',
+];
+const RES_CAT_NAMES = { agro: 'Сельское хозяйство', prod: 'Производство', build: 'Строительные материалы' };
+// Warehouse levels. cap: total slots. cost: coins. mats: resources spent on upgrade.
+const WAREHOUSE = {
+levels: [
+{ cap: 60, cost: 0, mats: {} },
+{ cap: 120, cost: 300, mats: {} },
+{ cap: 220, cost: 700, mats: { boards: 4 } },
+{ cap: 380, cost: 1500, mats: { boards: 10, stone: 6 } },
+{ cap: 600, cost: 3000, mats: { boards: 16, metal: 8 } },
+{ cap: 900, cost: 6000, mats: { boards: 24, metal: 16 } },
+],
+};
+// yield: units per harvest. seedCost: coins per planting. level: unlock level.
+const CROPS = {
+wheat:   { name: 'Пшеница',   growMs: 60000,  yield: 3, sell: 4,  seedCost: 4,  level: 1, xp: 2,  time: '1 минута' },
+corn:    { name: 'Кукуруза',  growMs: 180000, yield: 4, sell: 7,  seedCost: 8,  level: 2, xp: 4,  time: '3 минуты' },
+carrot:  { name: 'Морковь',   growMs: 300000, yield: 5, sell: 10, seedCost: 12, level: 3, xp: 6,  time: '5 минут' },
+potato:  { name: 'Картофель', growMs: 480000, yield: 6, sell: 14, seedCost: 16, level: 4, xp: 8,  time: '8 минут' },
+pumpkin: { name: 'Тыква',     growMs: 900000, yield: 6, sell: 24, seedCost: 26, level: 5, xp: 12, time: '15 минут' },
+};
+const CROP_ORDER = ['wheat', 'corn', 'carrot', 'potato', 'pumpkin'];
+// Each animal building turns feed into its product: feed units are eaten when
+// a production cycle starts. readyCap: how many products the building holds.
+const ANIMALS = {
+coop:      { name: 'Курятник',  product: 'eggs', productName: 'Яйца',   cycleMs: 120000, feed: 1, yield: 3, readyCap: 12, animal: 'chicken', count: 3 },
+cowshed:   { name: 'Коровник',  product: 'milk', productName: 'Молоко', cycleMs: 240000, feed: 2, yield: 2, readyCap: 8,  animal: 'cow',     count: 2 },
+pigsty:    { name: 'Свинарник', product: 'meat', productName: 'Мясо',   cycleMs: 360000, feed: 3, yield: 2, readyCap: 8,  animal: 'pig',     count: 2 },
+sheepfold: { name: 'Овчарня',   product: 'wool', productName: 'Шерсть', cycleMs: 300000, feed: 2, yield: 2, readyCap: 8,  animal: 'sheep',   count: 2 },
+};
+const ANIMAL_FEED_CAP = 6; // feed units one building can hold
+// in: resources spent when an operation starts. out: goods placed in the
+// building's ready storage when it finishes. A building may have several recipes.
+const RECIPES = {
+flour:  { id: 'flour',  name: 'Мука',   building: 'mill',    in: { wheat: 2 }, out: { flour: 1 },  outRes: 'flour',  outQty: 1, timeMs: 30000, xp: 2 },
+feed:   { id: 'feed',   name: 'Корм',   building: 'mill',    in: { corn: 1 },  out: { feed: 2 },   outRes: 'feed',   outQty: 2, timeMs: 20000, xp: 2 },
+bread:  { id: 'bread',  name: 'Хлеб',   building: 'bakery',  in: { flour: 2 }, out: { bread: 1 },  outRes: 'bread',  outQty: 1, timeMs: 45000, xp: 3 },
+cheese: { id: 'cheese', name: 'Сыр',    building: 'dairy',   in: { milk: 2 },  out: { cheese: 1 }, outRes: 'cheese', outQty: 1, timeMs: 60000, xp: 4 },
+boards: { id: 'boards', name: 'Доски',  building: 'sawmill', in: { wood: 2 },  out: { boards: 1 }, outRes: 'boards', outQty: 1, timeMs: 30000, xp: 3 },
+cloth:  { id: 'cloth',  name: 'Ткань',  building: 'textile', in: { wool: 2 },  out: { cloth: 1 },  outRes: 'cloth',  outQty: 1, timeMs: 60000, xp: 4 },
+};
+const RECIPE_ORDER = ['flour', 'feed', 'bread', 'cheese', 'boards', 'cloth'];
+const PRODUCTION = { queueMax: 5, readyCap: 30 };
+const MARKET = { sellMult: 1, buyMult: 1 };
+// An order is offered only when the city level can produce its goods.
+// mat: optional material reward (matQty units, default 2).
+const ORDERS = {
+maxActive: 3,
+initial: 2,
+newEveryMs: 90000,
+durationMs: 12 * 60000,
+templates: [
+{ id: 'wheat', title: 'Житель просит пшеницу', need: { wheat: 5 }, money: 45, xp: 8, rep: 1, level: 1 },
+{ id: 'corn', title: 'Магазин заказывает кукурузу', need: { corn: 5 }, money: 80, xp: 12, rep: 1, level: 2 },
+{ id: 'eggs', title: 'Магазин заказывает яйца', need: { eggs: 6 }, money: 120, xp: 16, rep: 1, level: 2 },
+{ id: 'bread', title: 'Житель просит хлеб', need: { bread: 2 }, money: 140, xp: 20, rep: 2, level: 3, mat: 'stone', matQty: 2 },
+{ id: 'milk', title: 'Ресторан заказывает молоко и овощи', need: { milk: 3, carrot: 3 }, money: 190, xp: 26, rep: 2, level: 3 },
+{ id: 'boards', title: 'Строительная компания заказывает доски', need: { boards: 4 }, money: 230, xp: 30, rep: 2, level: 4, mat: 'metal', matQty: 2 },
+{ id: 'cheese', title: 'Ресторан заказывает сыр', need: { cheese: 2 }, money: 200, xp: 28, rep: 2, level: 4 },
+{ id: 'cloth', title: 'Фабрика заказывает ткань', need: { cloth: 2 }, money: 260, xp: 36, rep: 3, level: 5, mat: 'boards', matQty: 2 },
+{ id: 'pumpkin', title: 'Ярмарка заказывает тыквы', need: { pumpkin: 4 }, money: 210, xp: 30, rep: 2, level: 5 },
+],
+};
+// type: how the progress is counted (see extras-core questProgress).
+// A quest is shown only when its level is reached; up to 4 are visible at once.
+const QUESTS = [
+{ id: 'houses3', title: 'Три дома', desc: 'Постройте 3 жилых дома', type: 'owned', key: 'house', goal: 3, level: 1, reward: { money: 150, xp: 20 } },
+{ id: 'field2', title: 'Первое поле', desc: 'Создайте 2 поля', type: 'owned', key: 'field', goal: 2, level: 1, reward: { money: 80, xp: 12 } },
+{ id: 'wheat10', title: 'Первый урожай', desc: 'Соберите 10 пшеницы', type: 'harvested', key: 'wheat', goal: 10, level: 1, reward: { money: 120, xp: 18 } },
+{ id: 'sold1', title: 'Первая продажа', desc: 'Продайте товар на рынке', type: 'sold', goal: 1, level: 1, reward: { money: 90, xp: 12 } },
+{ id: 'wh2', title: 'Больше места', desc: 'Улучшите склад до 2 уровня', type: 'whLevel', goal: 2, level: 1, reward: { money: 160, xp: 20 } },
+{ id: 'feed3', title: 'Сытые животные', desc: 'Покормите животных 3 раза', type: 'fed', goal: 3, level: 2, reward: { money: 120, xp: 16 } },
+{ id: 'eggs6', title: 'Свежие яйца', desc: 'Соберите 6 яиц', type: 'collected', key: 'eggs', goal: 6, level: 2, reward: { money: 160, xp: 22 } },
+{ id: 'orders3', title: 'Надёжный поставщик', desc: 'Выполните 3 заказа', type: 'orders', goal: 3, level: 2, reward: { money: 220, xp: 28, rep: 2 } },
+{ id: 'prod3', title: 'Своё производство', desc: 'Заберите товар из производственных зданий 3 раза', type: 'collectedProd', goal: 3, level: 2, reward: { money: 260, xp: 32 } },
+{ id: 'bread5', title: 'Хлеб на стол', desc: 'Получите 5 хлеба', type: 'collected', key: 'bread', goal: 5, level: 3, reward: { money: 320, xp: 40, rep: 2 } },
+{ id: 'pop50', title: 'Город растёт', desc: 'Достигните 50 жителей', type: 'stat', key: 'pop', goal: 50, level: 3, reward: { money: 400, xp: 50, rep: 2 } },
+{ id: 'orders10', title: 'Лучший поставщик города', desc: 'Выполните 10 заказов', type: 'orders', goal: 10, level: 4, reward: { money: 900, xp: 100, rep: 5, res: { boards: 4 } } },
+{ id: 'hospital', title: 'Забота о здоровье', desc: 'Постройте больницу', type: 'owned', key: 'hospital', goal: 1, level: 5, reward: { money: 500, xp: 60, rep: 3 } },
+];
+// One event is active at a time. effect keys: happiness (bonus points),
+// incomeMult, marketMult, harvestBonus (+ crops per harvest), growMult
+// (growth time multiplier for new plantings), demandMult (order money for
+// one product). require.tile needs that building to exist in the city.
+const EVENTS = {
+checkMs: 75000,
+chance: 0.4,
+minGapMs: 150000,
+firstDelayMs: 60000,
+templates: [
+{ id: 'festival', name: 'Фестиваль', desc: 'Жители веселятся: счастье +12. В конце праздника город получает 120 монет.', durationMs: 180000, level: 2, effect: { happiness: 12 }, reward: { money: 120, xp: 10 } },
+{ id: 'fair', name: 'Ярмарка', desc: 'Цены продажи на рынке выше на 20%.', durationMs: 240000, level: 2, effect: { marketMult: 1.2 } },
+{ id: 'tourists', name: 'Туристический сезон', desc: 'Доход города выше на 15%.', durationMs: 300000, level: 3, effect: { incomeMult: 1.15 } },
+{ id: 'harvest_fest', name: 'Фестиваль урожая', desc: 'Каждый собранный урожай даёт +1 культуру.', durationMs: 240000, level: 3, effect: { harvestBonus: 1 } },
+{ id: 'demand', name: 'Повышенный спрос', desc: 'Заказы на товар «{product}» дают на 50% больше монет.', durationMs: 300000, level: 2, effect: { demandMult: 1.5 } },
+{ id: 'good_harvest', name: 'Хороший урожай', desc: 'Новые посадки созревают на 20% быстрее.', durationMs: 240000, level: 2, effect: { growMult: 0.8 } },
+{ id: 'weekend', name: 'Приток туристов', desc: 'Доход города выше на 10%, цены на рынке выше на 10%.', durationMs: 150000, level: 2, effect: { incomeMult: 1.1, marketMult: 1.1 } },
+{ id: 'breakdown', name: 'Поломка электростанции', desc: 'Электростанция сломалась: доход города ниже на 15%, пока идёт ремонт.', durationMs: 180000, level: 6, require: { tile: 'powerplant' }, effect: { incomeMult: 0.85 } },
+],
+// Products that "demand" can pick, by city level (need key in an order template).
+demandProducts: ['wheat', 'corn', 'eggs', 'bread', 'boards', 'cheese', 'cloth'],
+demandLevels: { wheat: 1, corn: 2, eggs: 2, bread: 3, boards: 4, cheese: 4, cloth: 5 },
+};
+// Simple aggregate model: each tile adds emissions or greenery. net pollution
+// is scaled to 0..100 and divided by the greenery of the city.
+const ECOLOGY = {
+emissions: {
+factory:    { air: 10, water: 4, noise: 6 },
+powerplant: { air: 14, water: 6, noise: 8 },
+mill:       { air: 3,  water: 1, noise: 4 },
+bakery:     { air: 3,  water: 1, noise: 3 },
+dairy:      { air: 4,  water: 5, noise: 4 },
+sawmill:    { air: 4,  water: 2, noise: 5 },
+textile:    { air: 6,  water: 5, noise: 4 },
+pigsty:     { air: 3,  water: 4, noise: 2 },
+cowshed:    { air: 2,  water: 3, noise: 2 },
+sheepfold:  { air: 1,  water: 1, noise: 2 },
+coop:       { air: 1,  water: 1, noise: 1 },
+road:       { air: 0.1, water: 0, noise: 0.25 },
+},
+cleaning: {
+treatment: { air: 6, water: 12, noise: 1 },
+},
+green: { tree: 3, park: 14, field: 0.4 },
+scale: { air: 7, water: 9, noise: 4 },
+greenScale: 2,
+greenDivisor: 0.05,
+// ecoScore = 100 - air*.. - water*.. - noise*.. + green*..
+score: { air: 0.5, water: 0.4, noise: 0.4, green: 0.25 },
+};
+const HAPPINESS = {
+weights: { housing: 10, jobs: 25, health: 15, fun: 15, services: 10, eco: 25 },
+radii: { health: 5, fun: 4, services: 5 },
+// At happiness 50 both multipliers are 1. 0 -> -5% income / -10% pop; 100 -> +5% / +10%.
+incomePerPoint: 0.001,
+popPerPoint: 0.002,
+ecoScoreBase: 100,
+};
+// Day and night lighting. Allowed to be switched off in the City -> Ecology tab.
+const DAY_NIGHT = {
+cycleMs: 240000,      // full day and night cycle
+nightAlpha: 0.42,     // darkening at deep night
+duskAlpha: 0.14,      // warm tint at dusk and dawn
+transition: 0.12,     // share of the cycle spent in dusk and dawn
+};
+// Offline calculations use local timestamps. ZCTime.now() is the single time
+// source, so a server clock can replace it later.
+const OFFLINE = {
+maxMs: 24 * 3600 * 1000, // cap offline calculation at 24 hours
+minShowMs: 60000,        // show the "while you were away" window from 1 minute
+};
 'use strict';
 window.Sprites = (function () {
 const SIZE = 32;
@@ -2546,6 +3111,601 @@ R(x, 6, 9, 4, 2, '#7fe08f');
 R(x, 6, 9, 1, 1, '#d6ffd0');
 R(x, 7, 13, 2, 2, '#2e231a');
 R(x, 5, 15, 6, 1, '#0f0b08');
+});
+})();
+'use strict';
+(function () {
+const S = window.Sprites;
+if (!S) return;
+S.buildings = S.buildings || {};
+S.icons = S.icons || {};
+function make(w, h, fn) {
+const c = document.createElement('canvas');
+c.width = w;
+c.height = h;
+const x = c.getContext('2d');
+x.imageSmoothingEnabled = false;
+fn(x);
+return c;
+}
+function R(x, px, py, w, h, col) {
+x.fillStyle = col;
+x.fillRect(px, py, w, h);
+}
+function E(x, cx, cy, rx, ry, col) {
+x.fillStyle = col;
+for (let y = Math.floor(cy - ry); y <= Math.ceil(cy + ry); y++) {
+const dy = (y - cy) / ry;
+const v = 1 - dy * dy;
+if (v <= 0) continue;
+const w = Math.round(rx * Math.sqrt(v));
+if (w > 0) x.fillRect(Math.round(cx - w), y, w * 2, 1);
+}
+}
+const OUT = '#3b2a20';
+const SHADOW = 'rgba(20,40,20,0.25)';
+S.buildings.field = make(32, 32, function (x) {
+R(x, 0, 0, 32, 32, '#6f4d2c');
+R(x, 0, 0, 32, 2, '#57391f');
+R(x, 0, 30, 32, 2, '#57391f');
+R(x, 0, 0, 2, 32, '#57391f');
+R(x, 30, 0, 2, 32, '#57391f');
+for (let i = 0; i < 4; i++) {
+const y = 5 + i * 6;
+R(x, 3, y, 26, 2, '#5a3c21');
+R(x, 3, y - 1, 26, 1, '#85603a');
+for (let k = 0; k < 5; k++) R(x, 6 + k * 5, y + 2, 2, 1, '#4d3520');
+}
+});
+S.crops = {};
+const CROP_COLORS = {
+wheat: { leaf: '#6fae43', crop: '#e8c84a', dark: '#b8922b' },
+corn: { leaf: '#5fa33c', crop: '#f2d24a', dark: '#b8902a' },
+carrot: { leaf: '#5fae4a', crop: '#f08a2e', dark: '#b85f18' },
+potato: { leaf: '#4f9a42', crop: '#d9b47a', dark: '#9a7a45' },
+pumpkin: { leaf: '#4f9a42', crop: '#f08a2e', dark: '#b05a18' },
+};
+function cropStage(crop, stage) {
+const col = CROP_COLORS[crop];
+return make(32, 32, function (x) {
+const rows = [8, 15, 22, 29];
+if (stage === 0) {
+// sprouts
+rows.forEach(function (by, i) {
+const bx = 5 + i * 7;
+R(x, bx, by - 3, 2, 4, col.leaf);
+R(x, bx - 2, by - 4, 3, 2, '#86c95a');
+R(x, bx + 1, by - 5, 2, 2, '#86c95a');
+});
+return;
+}
+const h = stage === 1 ? 9 : (stage === 2 ? 13 : 15);
+rows.forEach(function (by, i) {
+const bx = 4 + i * 7;
+const top = by - h;
+// stalk
+R(x, bx + 1, top, 2, h, col.leaf);
+R(x, bx, top + 2, 1, 3, col.leaf);
+R(x, bx + 3, top + 4, 1, 3, col.leaf);
+if (crop === 'wheat' && stage >= 2) {
+R(x, bx - 1, top - 3, 4, 5, col.crop);
+R(x, bx, top - 5, 2, 3, col.crop);
+R(x, bx + 1, top, 1, 3, col.dark);
+R(x, bx - 1, top - 3, 1, 2, '#fff0a0');
+} else if (crop === 'corn' && stage >= 2) {
+R(x, bx, top - 2, 5, 2, col.leaf);
+R(x, bx - 2, top + 2, 3, 2, col.leaf);
+R(x, bx + 2, top + 1, 3, 7, col.crop);
+R(x, bx + 3, top + 2, 1, 5, col.dark);
+R(x, bx + 4, top + 1, 1, 6, '#fff0a0');
+} else if (crop === 'carrot' && stage >= 2) {
+R(x, bx - 2, top - 2, 3, 2, col.leaf);
+R(x, bx, top - 3, 3, 2, col.leaf);
+R(x, bx + 2, top - 1, 3, 2, col.leaf);
+if (stage === 3) { R(x, bx, by - 5, 4, 4, col.crop); R(x, bx + 2, by - 1, 2, 2, col.dark); }
+} else if (crop === 'potato') {
+R(x, bx - 2, top + 3, 7, 4, col.leaf);
+R(x, bx - 1, top + 1, 5, 3, '#63b451');
+if (stage === 3) {
+R(x, bx - 2, by - 3, 3, 2, col.crop);
+R(x, bx + 2, by - 4, 3, 3, col.crop);
+R(x, bx, top + 5, 2, 2, '#f4e9a0');
+}
+} else if (crop === 'pumpkin') {
+R(x, bx - 3, top + 5, 8, 4, col.leaf);
+R(x, bx - 4, top + 7, 4, 2, '#63b451');
+if (stage === 3) {
+E(x, bx + 1, by - 4, 5, 4, col.crop);
+R(x, bx, by - 8, 2, 2, col.leaf);
+R(x, bx - 2, by - 5, 1, 4, '#ffc060');
+R(x, bx + 3, by - 6, 1, 5, col.dark);
+}
+}
+});
+});
+}
+['wheat', 'corn', 'carrot', 'potato', 'pumpkin'].forEach(function (crop) {
+S.crops[crop] = [0, 1, 2, 3].map(function (st) { return cropStage(crop, st); });
+});
+S.animals = {};
+S.animals.chicken = make(12, 12, function (x) {
+R(x, 1, 10, 10, 1, 'rgba(0,0,0,0.25)');
+R(x, 2, 4, 7, 6, OUT);
+R(x, 3, 5, 5, 4, '#ffffff');
+R(x, 5, 2, 3, 3, OUT);
+R(x, 6, 3, 2, 2, '#ffffff');
+R(x, 6, 1, 2, 2, '#e04a3a');   // comb
+R(x, 8, 4, 1, 1, '#2a1a0c');   // eye
+R(x, 8, 5, 2, 1, '#f2a23a');   // beak
+R(x, 1, 5, 1, 2, '#e8e2d2');
+R(x, 4, 9, 1, 1, '#f2a23a');   // legs
+R(x, 6, 9, 1, 1, '#f2a23a');
+});
+S.animals.cow = make(18, 14, function (x) {
+R(x, 1, 12, 16, 1, 'rgba(0,0,0,0.25)');
+R(x, 2, 4, 12, 8, OUT);
+R(x, 3, 5, 10, 6, '#f4f0e6');
+R(x, 5, 6, 3, 2, '#2b2b2b');
+R(x, 9, 8, 3, 3, '#2b2b2b');
+R(x, 12, 3, 5, 6, OUT);
+R(x, 13, 4, 3, 4, '#f4f0e6');
+R(x, 12, 2, 2, 2, '#e8dcc0');
+R(x, 15, 2, 2, 2, '#e8dcc0');
+R(x, 14, 5, 1, 1, '#2a1a0c');
+R(x, 13, 7, 3, 2, '#f2a0a0'); // nose
+R(x, 3, 11, 2, 2, '#3b2a20');
+R(x, 11, 11, 2, 2, '#3b2a20');
+});
+S.animals.pig = make(16, 12, function (x) {
+R(x, 1, 10, 14, 1, 'rgba(0,0,0,0.25)');
+R(x, 2, 4, 10, 6, OUT);
+R(x, 3, 5, 8, 4, '#f2a6b0');
+R(x, 10, 3, 5, 5, OUT);
+R(x, 11, 4, 3, 3, '#f2a6b0');
+R(x, 12, 5, 2, 2, '#e07f8f'); // snout
+R(x, 11, 4, 1, 1, '#2a1a0c');
+R(x, 9, 2, 2, 2, '#e07f8f');
+R(x, 3, 2, 2, 2, '#e07f8f');
+R(x, 4, 9, 2, 2, '#c97480');
+R(x, 8, 9, 2, 2, '#c97480');
+});
+S.animals.sheep = make(16, 13, function (x) {
+R(x, 1, 11, 14, 1, 'rgba(0,0,0,0.25)');
+R(x, 2, 3, 10, 8, OUT);
+R(x, 3, 4, 8, 6, '#f6f3ea');
+E(x, 6, 3, 4, 2, '#f6f3ea');
+R(x, 4, 8, 3, 3, '#e6e2d6');
+R(x, 10, 4, 4, 5, OUT);
+R(x, 11, 5, 2, 3, '#4a3a30');
+R(x, 9, 2, 2, 2, '#4a3a30');
+R(x, 11, 6, 1, 1, '#ffffff');
+R(x, 4, 10, 2, 2, '#3b2a20');
+R(x, 8, 10, 2, 2, '#3b2a20');
+});
+// Chicken coop: little wooden house with a red roof and straw.
+S.buildings.coop = make(32, 32, function (x) {
+R(x, 2, 30, 28, 1, SHADOW);
+R(x, 5, 12, 18, 16, OUT);
+R(x, 6, 13, 16, 14, '#c99a5e');
+R(x, 18, 13, 4, 14, '#a87c46');
+for (let i = 0; i < 4; i++) R(x, 6, 17 + i * 3, 16, 1, '#a87c46');
+R(x, 3, 8, 22, 5, OUT);
+R(x, 4, 9, 20, 3, '#b5452f');
+R(x, 2, 12, 24, 2, OUT);
+R(x, 3, 12, 22, 1, '#d05a3f');
+R(x, 10, 19, 7, 9, OUT);
+R(x, 11, 20, 5, 8, '#4a2c1f');
+R(x, 11, 24, 5, 1, '#2b1a12');
+R(x, 8, 15, 2, 2, '#ffe9a8');
+R(x, 23, 22, 7, 2, '#3b2a20');
+R(x, 23, 20, 7, 4, '#e3c14b');
+R(x, 23, 21, 7, 1, '#b8922b');
+R(x, 25, 17, 1, 3, '#e3c14b');
+R(x, 27, 16, 1, 4, '#e3c14b');
+R(x, 26, 25, 4, 5, '#8a6538');
+R(x, 27, 25, 2, 5, '#6b4a2c');
+});
+// Cowshed: red barn with white trim.
+S.buildings.cowshed = make(32, 32, function (x) {
+R(x, 2, 30, 28, 1, SHADOW);
+R(x, 3, 14, 26, 15, OUT);
+R(x, 4, 15, 24, 13, '#b03a2e');
+R(x, 24, 15, 4, 13, '#8f2f25');
+for (let i = 0; i < 5; i++) R(x, 4, 18 + i * 2, 24, 1, '#93302a');
+for (let i = 0; i < 4; i++) {
+const w = 16 + i * 4;
+R(x, 16 - w / 2, 7 + i, w, 2, i === 3 ? '#5e2a1f' : '#8a3a2f');
+}
+R(x, 2, 14, 28, 2, OUT);
+R(x, 13, 10, 6, 4, '#f4f0e6');
+R(x, 14, 11, 4, 2, '#ffd75e');
+R(x, 7, 19, 11, 10, OUT);
+R(x, 8, 20, 9, 8, '#f7f0e1');
+R(x, 12, 20, 1, 8, OUT);
+R(x, 8, 24, 9, 1, '#b03a2e');
+R(x, 22, 21, 4, 3, '#ffd75e');
+});
+// Pigsty: low pen with fence, mud and a wooden shelter.
+S.buildings.pigsty = make(32, 32, function (x) {
+R(x, 2, 30, 28, 1, SHADOW);
+R(x, 4, 24, 24, 6, '#7a5634');
+R(x, 6, 26, 8, 3, '#5a3d24');
+R(x, 16, 27, 9, 2, '#5a3d24');
+R(x, 6, 12, 14, 12, OUT);
+R(x, 7, 13, 12, 10, '#a87c46');
+R(x, 4, 9, 18, 4, OUT);
+R(x, 5, 10, 16, 2, '#6d4a5a');
+R(x, 9, 17, 8, 7, OUT);
+R(x, 10, 18, 6, 6, '#4a2c1f');
+R(x, 23, 20, 6, 4, '#3b2a20');
+R(x, 23, 17, 1, 7, '#8a6538');
+R(x, 26, 17, 1, 7, '#8a6538');
+R(x, 29, 17, 1, 7, '#8a6538');
+R(x, 23, 18, 7, 1, '#8a6538');
+R(x, 23, 21, 7, 1, '#8a6538');
+});
+// Sheepfold: fenced meadow with a small hay shed.
+S.buildings.sheepfold = make(32, 32, function (x) {
+R(x, 2, 30, 28, 1, SHADOW);
+R(x, 3, 23, 26, 7, '#7fae5a');
+R(x, 5, 25, 6, 2, '#6b9a4c');
+R(x, 18, 26, 8, 2, '#6b9a4c');
+R(x, 5, 13, 13, 11, OUT);
+R(x, 6, 14, 11, 9, '#d9c8a0');
+for (let i = 0; i < 3; i++) R(x, 6, 16 + i * 3, 11, 1, '#b8a67e');
+R(x, 3, 10, 17, 4, OUT);
+R(x, 4, 11, 15, 2, '#6d8f4a');
+R(x, 10, 18, 5, 6, OUT);
+R(x, 11, 19, 3, 5, '#4a2c1f');
+for (let i = 0; i < 5; i++) {
+R(x, 3 + i * 6, 18, 1, 11, '#8a6538');
+R(x, 3 + i * 6, 20, 1, 7, '#6b4a2c');
+}
+R(x, 3, 20, 28, 1, '#8a6538');
+R(x, 3, 26, 28, 1, '#8a6538');
+R(x, 21, 15, 6, 5, '#e3c14b');
+R(x, 22, 13, 4, 2, '#e3c14b');
+R(x, 21, 17, 6, 1, '#b8922b');
+});
+// Windmill with four sails.
+S.buildings.mill = make(32, 32, function (x) {
+R(x, 2, 30, 28, 1, SHADOW);
+R(x, 11, 12, 11, 18, OUT);
+R(x, 12, 13, 9, 16, '#d9c8a0');
+R(x, 19, 13, 2, 16, '#b8a67e');
+for (let i = 0; i < 3; i++) R(x, 12, 17 + i * 4, 9, 1, '#b8a67e');
+R(x, 9, 9, 15, 4, OUT);
+R(x, 10, 10, 13, 2, '#8a3a2f');
+R(x, 13, 23, 5, 6, OUT);
+R(x, 14, 24, 3, 5, '#5a3a22');
+R(x, 15, 16, 3, 3, '#ffd75e');
+// sails
+const cx = 16, cy = 9;
+R(x, cx - 1, cy - 1, 3, 3, OUT);
+R(x, cx, cy, 1, 1, '#f2c14e');
+R(x, cx, cy - 8, 2, 8, '#8a6538');
+R(x, cx, cy + 1, 2, 8, '#8a6538');
+R(x, cx - 8, cy, 8, 2, '#8a6538');
+R(x, cx + 1, cy, 8, 2, '#8a6538');
+R(x, cx + 2, cy - 8, 4, 5, '#f4ead0');
+R(x, cx - 6, cy + 2, 5, 4, '#f4ead0');
+R(x, cx + 2, cy + 3, 4, 5, '#e3d6b8');
+R(x, cx - 6, cy - 6, 5, 4, '#e3d6b8');
+R(x, cx + 1, cy - 8, 1, 6, '#b8a67e');
+R(x, cx - 7, cy + 2, 6, 1, '#b8a67e');
+R(x, cx + 1, cy + 3, 6, 1, '#b8a67e');
+R(x, cx - 7, cy - 6, 1, 5, '#b8a67e');
+});
+// Bakery: warm house with awning and bread sign.
+S.buildings.bakery = make(32, 32, function (x) {
+R(x, 2, 30, 28, 1, SHADOW);
+R(x, 21, 2, 5, 10, OUT);
+R(x, 22, 4, 3, 8, '#b06a48');
+R(x, 22, 6, 3, 1, '#8a4d33');
+R(x, 21, 2, 5, 2, '#3b2a20');
+R(x, 4, 12, 22, 17, OUT);
+R(x, 5, 13, 20, 15, '#f0d9a8');
+R(x, 22, 13, 3, 15, '#d4b982');
+for (let i = 0; i < 3; i++) R(x, 5, 16 + i * 4, 20, 1, '#d4b982');
+R(x, 2, 8, 26, 6, OUT);
+R(x, 3, 9, 24, 4, '#b5452f');
+R(x, 3, 9, 24, 1, '#d05a3f');
+for (let i = 0; i < 4; i++) {
+R(x, 5 + i * 6, 13, 4, 4, '#f4ead0');
+R(x, 5 + i * 6, 13, 4, 1, '#b06a48');
+}
+R(x, 13, 20, 6, 8, OUT);
+R(x, 14, 21, 4, 7, '#7a4a2b');
+R(x, 15, 18, 2, 2, '#ffd75e');
+R(x, 7, 20, 4, 4, '#8fd3ff');
+R(x, 7, 20, 4, 1, '#cdeeff');
+R(x, 20, 20, 4, 4, '#8fd3ff');
+R(x, 20, 20, 4, 1, '#cdeeff');
+// sign with a loaf
+R(x, 5, 24, 7, 4, OUT);
+R(x, 6, 25, 5, 2, '#e8b25a');
+R(x, 7, 26, 3, 1, '#a86a2a');
+});
+// Dairy plant: white-blue building with a milk tank.
+S.buildings.dairy = make(32, 32, function (x) {
+R(x, 2, 30, 28, 1, SHADOW);
+R(x, 4, 12, 17, 17, OUT);
+R(x, 5, 13, 15, 15, '#eef3f7');
+R(x, 17, 13, 3, 15, '#c7d6e2');
+R(x, 3, 8, 19, 5, OUT);
+R(x, 4, 9, 17, 3, '#3f7fb5');
+R(x, 4, 9, 17, 1, '#6aa8d8');
+for (let i = 0; i < 2; i++) {
+R(x, 7 + i * 6, 16, 4, 4, OUT);
+R(x, 8 + i * 6, 17, 2, 2, '#8fd3ff');
+}
+R(x, 9, 22, 6, 7, OUT);
+R(x, 10, 23, 4, 6, '#4a6f8f');
+// milk tank
+R(x, 21, 14, 9, 15, OUT);
+R(x, 22, 15, 7, 13, '#dfe8ee');
+R(x, 22, 15, 2, 13, '#f7fbfd');
+R(x, 22, 20, 7, 1, '#b8c6d0');
+R(x, 24, 18, 3, 4, '#3f7fb5');
+R(x, 25, 19, 1, 2, '#eef3f7');
+E(x, 25.5, 14, 4, 2, '#c7d6e2');
+R(x, 24, 11, 3, 2, '#3f7fb5');
+});
+// Sawmill: wooden shed, logs and a saw blade.
+S.buildings.sawmill = make(32, 32, function (x) {
+R(x, 2, 30, 28, 1, SHADOW);
+R(x, 4, 12, 18, 17, OUT);
+R(x, 5, 13, 16, 15, '#b08a56');
+for (let i = 0; i < 4; i++) R(x, 5, 16 + i * 3, 16, 1, '#8f6c3e');
+R(x, 2, 8, 22, 5, OUT);
+R(x, 3, 9, 20, 3, '#5c7a4a');
+R(x, 3, 9, 20, 1, '#7a9a62');
+R(x, 9, 20, 7, 9, OUT);
+R(x, 10, 21, 5, 8, '#4a2c1f');
+R(x, 12, 20, 1, 9, '#4a2c1f');
+// logs
+R(x, 22, 25, 9, 4, OUT);
+R(x, 23, 26, 7, 2, '#a87c46');
+R(x, 23, 22, 9, 4, OUT);
+R(x, 24, 23, 7, 2, '#c99a5e');
+E(x, 23, 24, 2, 2, '#e3c14b');
+E(x, 24, 27, 2, 2, '#d1a93a');
+// saw blade
+E(x, 24, 15, 5, 5, OUT);
+E(x, 24, 15, 4, 4, '#c9d2da');
+E(x, 24, 15, 1, 1, '#5b6470');
+R(x, 24, 9, 1, 3, '#5b6470');
+R(x, 24, 18, 1, 3, '#5b6470');
+});
+// Textile factory: teal body with spools and cloth stripes.
+S.buildings.textile = make(32, 32, function (x) {
+R(x, 2, 30, 28, 1, SHADOW);
+R(x, 20, 3, 5, 10, OUT);
+R(x, 21, 5, 3, 8, '#8a5a48');
+R(x, 20, 3, 5, 2, '#3b2a20');
+R(x, 3, 12, 26, 17, OUT);
+R(x, 4, 13, 24, 15, '#3f7f8f');
+R(x, 24, 13, 4, 15, '#2f6472');
+R(x, 4, 13, 24, 2, '#5aa0b0');
+for (let i = 0; i < 3; i++) {
+R(x, 6 + i * 8, 17, 5, 4, OUT);
+R(x, 7 + i * 8, 18, 3, 2, '#ffe9a8');
+}
+R(x, 11, 23, 8, 9, OUT);
+R(x, 12, 24, 6, 8, '#7a4a2b');
+R(x, 14, 24, 1, 8, '#5a321c');
+// cloth rolls
+R(x, 20, 22, 8, 7, OUT);
+R(x, 21, 23, 6, 2, '#b57cff');
+R(x, 21, 25, 6, 2, '#5cc8ff');
+R(x, 21, 27, 6, 1, '#f2c14e');
+R(x, 5, 24, 4, 4, '#8a6538');
+R(x, 5, 25, 4, 1, '#c99a5e');
+});
+// Water treatment plant: blue tanks and pipes.
+S.buildings.treatment = make(32, 32, function (x) {
+R(x, 2, 30, 28, 1, SHADOW);
+R(x, 3, 22, 26, 7, OUT);
+R(x, 4, 23, 24, 5, '#9aa4b0');
+R(x, 4, 25, 24, 1, '#7c8794');
+// big tank
+R(x, 4, 9, 11, 15, OUT);
+R(x, 5, 10, 9, 13, '#cfe0ea');
+R(x, 5, 10, 2, 13, '#eef6fa');
+R(x, 5, 15, 9, 1, '#9ab4c4');
+R(x, 5, 19, 9, 1, '#9ab4c4');
+E(x, 9.5, 10, 4, 2, '#8fb9cc');
+R(x, 5, 12, 9, 2, '#6aa8d8');
+// small tank
+R(x, 18, 12, 10, 12, OUT);
+R(x, 19, 13, 8, 10, '#cfe0ea');
+R(x, 19, 13, 2, 10, '#eef6fa');
+R(x, 19, 17, 8, 1, '#9ab4c4');
+R(x, 19, 15, 8, 2, '#6aa8d8');
+// pipes
+R(x, 15, 17, 3, 2, '#5b6470');
+R(x, 11, 27, 2, 3, '#5b6470');
+R(x, 22, 24, 2, 3, '#5b6470');
+E(x, 12, 30, 2, 1, '#3f7fb5');
+E(x, 23, 28, 2, 1, '#3f7fb5');
+// cleaner sparkle
+R(x, 24, 8, 2, 2, '#b9f0c0');
+R(x, 23, 9, 4, 1, '#b9f0c0');
+});
+S.res = {};
+S.res.wheat = make(16, 16, function (x) {
+R(x, 7, 3, 2, 11, '#b8922b');
+R(x, 5, 2, 3, 3, '#f2d24a'); R(x, 9, 2, 3, 3, '#f2d24a');
+R(x, 5, 5, 2, 3, '#e8c84a'); R(x, 10, 5, 2, 3, '#e8c84a');
+R(x, 6, 8, 2, 3, '#d9b43a'); R(x, 9, 8, 2, 3, '#d9b43a');
+R(x, 7, 1, 1, 2, '#fff0a0');
+});
+S.res.corn = make(16, 16, function (x) {
+R(x, 6, 3, 5, 10, '#3b2a20');
+R(x, 7, 4, 3, 8, '#f2d24a');
+R(x, 7, 5, 1, 1, '#b8902a'); R(x, 9, 6, 1, 1, '#b8902a'); R(x, 8, 8, 1, 1, '#b8902a');
+R(x, 4, 6, 3, 7, '#5fa33c');
+R(x, 9, 8, 3, 5, '#4f9a32');
+R(x, 7, 12, 3, 2, '#5fa33c');
+R(x, 7, 2, 3, 2, '#b8922b');
+});
+S.res.carrot = make(16, 16, function (x) {
+R(x, 6, 1, 2, 3, '#5fae4a'); R(x, 9, 1, 2, 3, '#5fae4a'); R(x, 4, 2, 2, 2, '#4f9a3a');
+R(x, 6, 4, 4, 9, '#f08a2e');
+R(x, 7, 4, 1, 8, '#ffb060');
+R(x, 8, 7, 2, 1, '#b85f18'); R(x, 7, 10, 2, 1, '#b85f18');
+R(x, 7, 13, 2, 2, '#c96a1e');
+});
+S.res.potato = make(16, 16, function (x) {
+E(x, 8, 9, 6, 4, '#3b2a20');
+E(x, 8, 9, 5, 3, '#d9b47a');
+R(x, 5, 7, 2, 2, '#b08a50');
+R(x, 9, 10, 2, 1, '#b08a50');
+R(x, 6, 6, 3, 1, '#f0d5a0');
+E(x, 12, 5, 2, 2, '#e8c84a');
+});
+S.res.pumpkin = make(16, 16, function (x) {
+E(x, 8, 9, 6, 5, '#3b2a20');
+E(x, 8, 9, 5, 4, '#f08a2e');
+R(x, 5, 6, 1, 6, '#ffb060');
+R(x, 8, 5, 1, 8, '#d9721e');
+R(x, 11, 6, 1, 6, '#d9721e');
+R(x, 7, 3, 2, 2, '#4f9a32');
+R(x, 9, 2, 2, 1, '#5fae4a');
+});
+S.res.eggs = make(16, 16, function (x) {
+E(x, 5, 9, 3, 4, '#3b2a20'); E(x, 5, 9, 2, 3, '#fdf6e3');
+E(x, 11, 9, 3, 4, '#3b2a20'); E(x, 11, 9, 2, 3, '#fdf6e3');
+E(x, 8, 5, 3, 4, '#3b2a20'); E(x, 8, 5, 2, 3, '#fffaf0');
+R(x, 7, 3, 1, 1, '#ffffff');
+});
+S.res.milk = make(16, 16, function (x) {
+R(x, 5, 2, 6, 2, '#3f7fb5');
+R(x, 4, 4, 8, 11, '#3b2a20');
+R(x, 5, 5, 6, 9, '#f2f6f8');
+R(x, 5, 5, 2, 9, '#ffffff');
+R(x, 5, 8, 6, 3, '#6aa8d8');
+R(x, 6, 9, 4, 1, '#eef6fa');
+});
+S.res.meat = make(16, 16, function (x) {
+E(x, 8, 8, 6, 5, '#3b2a20');
+E(x, 8, 8, 5, 4, '#e0605a');
+E(x, 8, 8, 3, 2, '#f4908a');
+R(x, 11, 3, 3, 3, '#f4ead0');
+R(x, 12, 4, 2, 2, '#e0d2b0');
+R(x, 5, 6, 3, 1, '#f8b0aa');
+});
+S.res.wool = make(16, 16, function (x) {
+E(x, 6, 8, 4, 4, '#3b2a20'); E(x, 11, 8, 4, 4, '#3b2a20'); E(x, 8, 5, 4, 3, '#3b2a20');
+E(x, 6, 8, 3, 3, '#f6f3ea'); E(x, 11, 8, 3, 3, '#f6f3ea'); E(x, 8, 5, 3, 2, '#ffffff');
+R(x, 5, 11, 2, 2, '#d6d0c0'); R(x, 10, 11, 2, 2, '#d6d0c0');
+});
+S.res.flour = make(16, 16, function (x) {
+R(x, 5, 2, 6, 2, '#b8a67e');
+R(x, 3, 4, 10, 11, '#3b2a20');
+R(x, 4, 5, 8, 9, '#f4efe2');
+R(x, 4, 5, 2, 9, '#ffffff');
+R(x, 6, 8, 4, 3, '#d9c8a0');
+R(x, 7, 9, 2, 1, '#8a7650');
+});
+S.res.bread = make(16, 16, function (x) {
+E(x, 8, 9, 6, 4, '#3b2a20');
+E(x, 8, 9, 5, 3, '#d9943f');
+E(x, 8, 7, 4, 2, '#e8b25a');
+R(x, 5, 7, 2, 1, '#a86a2a');
+R(x, 8, 6, 2, 1, '#a86a2a');
+R(x, 11, 8, 2, 1, '#a86a2a');
+R(x, 6, 12, 4, 1, '#b07a30');
+});
+S.res.cheese = make(16, 16, function (x) {
+R(x, 2, 7, 12, 7, '#3b2a20');
+R(x, 3, 8, 10, 5, '#f2c14e');
+R(x, 3, 6, 10, 3, '#ffdf80');
+R(x, 10, 8, 3, 5, '#d9a53a');
+R(x, 5, 9, 2, 2, '#c8962e');
+R(x, 9, 11, 2, 1, '#c8962e');
+R(x, 5, 11, 1, 1, '#c8962e');
+});
+S.res.wood = make(16, 16, function (x) {
+R(x, 2, 5, 12, 4, '#3b2a20');
+R(x, 3, 6, 10, 2, '#8a5a36');
+E(x, 4, 7, 2, 2, '#d9b47a'); E(x, 4, 7, 1, 1, '#a8783e');
+R(x, 3, 10, 12, 4, '#3b2a20');
+R(x, 4, 11, 10, 2, '#a06a3e');
+E(x, 5, 12, 2, 2, '#e8c88a'); E(x, 5, 12, 1, 1, '#b8922b');
+});
+S.res.boards = make(16, 16, function (x) {
+for (let i = 0; i < 3; i++) {
+R(x, 2, 3 + i * 4, 12, 3, '#3b2a20');
+R(x, 3, 4 + i * 4, 10, 1, i === 1 ? '#d9b47a' : '#c99a5e');
+}
+R(x, 10, 4, 1, 1, '#8a6538');
+R(x, 5, 12, 1, 1, '#8a6538');
+R(x, 11, 8, 1, 1, '#8a6538');
+});
+S.res.cloth = make(16, 16, function (x) {
+R(x, 2, 4, 12, 9, '#3b2a20');
+R(x, 3, 5, 10, 7, '#b57cff');
+R(x, 3, 5, 10, 2, '#d0a8ff');
+R(x, 3, 9, 10, 1, '#5cc8ff');
+R(x, 3, 11, 10, 1, '#8f5ce0');
+R(x, 6, 3, 4, 2, '#f2c14e');
+});
+S.res.feed = make(16, 16, function (x) {
+R(x, 4, 2, 8, 2, '#8a6538');
+R(x, 3, 4, 10, 11, '#3b2a20');
+R(x, 4, 5, 8, 9, '#c99a5e');
+R(x, 4, 5, 2, 9, '#e3c14b');
+R(x, 2, 7, 2, 1, '#3b2a20'); R(x, 12, 7, 2, 1, '#3b2a20');
+R(x, 6, 8, 1, 1, '#8a6538'); R(x, 9, 10, 1, 1, '#8a6538'); R(x, 7, 11, 1, 1, '#8a6538');
+});
+S.res.stone = make(16, 16, function (x) {
+E(x, 6, 10, 4, 3, '#3b2a20'); E(x, 6, 10, 3, 2, '#a8a8a8');
+E(x, 11, 9, 4, 4, '#3b2a20'); E(x, 11, 9, 3, 3, '#c0c0c0');
+R(x, 4, 8, 2, 1, '#d8d8d8'); R(x, 10, 6, 2, 1, '#e0e0e0');
+R(x, 8, 12, 3, 2, '#7a7a7a');
+});
+S.res.metal = make(16, 16, function (x) {
+R(x, 2, 6, 12, 6, '#3b2a20');
+R(x, 3, 7, 10, 4, '#9aa4b0');
+R(x, 3, 7, 10, 1, '#cfd8e0');
+R(x, 3, 10, 10, 1, '#6b7480');
+R(x, 5, 8, 2, 1, '#eef6fa');
+R(x, 10, 9, 2, 1, '#5b6470');
+});
+S.icons.hub = make(16, 16, function (x) {
+R(x, 2, 7, 12, 8, OUT);
+R(x, 3, 8, 10, 6, '#e7d4ae');
+R(x, 1, 6, 14, 2, '#b5452f');
+R(x, 3, 4, 10, 2, '#8a3a2f');
+R(x, 5, 3, 6, 1, '#8a3a2f');
+R(x, 6, 10, 4, 4, '#7a4a2b');
+R(x, 4, 9, 2, 2, '#ffd75e');
+R(x, 10, 9, 2, 2, '#ffd75e');
+R(x, 12, 2, 2, 3, '#f2c14e');
+});
+S.icons.harvest = make(32, 32, function (x) {
+// basket
+R(x, 5, 22, 22, 4, OUT);
+R(x, 6, 26, 20, 4, OUT);
+R(x, 6, 23, 20, 3, '#c99a5e');
+R(x, 7, 27, 18, 2, '#a87c46');
+for (let i = 0; i < 5; i++) {
+R(x, 8 + i * 4, 23, 1, 6, '#8a6538');
+}
+R(x, 4, 21, 24, 2, '#8a6538');
+R(x, 8, 12, 4, 10, '#f2d24a');
+R(x, 14, 9, 5, 13, '#e8c84a');
+R(x, 20, 11, 4, 11, '#f2d24a');
+R(x, 8, 12, 2, 2, '#fff0a0');
+R(x, 15, 9, 2, 2, '#fff0a0');
+R(x, 21, 11, 2, 2, '#fff0a0');
+R(x, 12, 17, 2, 5, '#5fa33c');
+R(x, 19, 17, 1, 5, '#5fa33c');
+// arc handle
+R(x, 7, 18, 3, 3, '#8a6538');
+R(x, 22, 18, 3, 3, '#8a6538');
+R(x, 10, 16, 12, 2, '#8a6538');
 });
 })();
 'use strict';
@@ -3538,6 +4698,9 @@ const FLASH_MS = 450;
 const SMOKE = {
 factory: [[22, 2]],
 powerplant: [[7, 2], [21, 2]],
+bakery: [[23, 3]],
+dairy: [[25, 12]],
+textile: [[21, 3]],
 };
 const cache = document.createElement('canvas');
 cache.width = WORLD;
@@ -4002,6 +5165,10 @@ maxX: worldMinX + view.w / zoom,
 maxY: worldMinY + view.h / zoom,
 });
 }
+// city expansion: crops, animals, work progress and night windows
+if (window.ZCExtras && window.ZCExtras.drawWorld) {
+window.ZCExtras.drawWorld(ctx, time, gx0, gy0, gx1, gy1);
+}
 // territory effects (visible plot range)
 const px0 = Math.max(0, Math.floor(worldMinX / PLOT));
 const px1 = Math.min(PN - 1, Math.floor((worldMinX + view.w / zoom) / PLOT));
@@ -4016,6 +5183,8 @@ for (let i = flashes.length - 1; i >= 0; i--) {
 if (!drawFlash(ctx, flashes[i], time)) flashes.splice(i, 1);
 }
 ctx.restore();
+// day and night lighting (js/extras-city.js)
+if (window.ZCExtras && window.ZCExtras.drawScreen) window.ZCExtras.drawScreen(ctx, view, time);
 // price badges on locked plots
 drawLandLabels(ctx, view, state, camera, originX, originY, zoom);
 // soft vignette for depth (rebuilt only when the view size changes)
@@ -4237,6 +5406,2194 @@ closeLife();
 }
 });
 updateLifePanel();
+})();
+'use strict';
+// Single time source of the expansion. A server clock can replace now() later.
+window.ZCTime = {
+now: function () { return Date.now(); },
+};
+window.ZCExtras = (function () {
+const N = CONFIG.mapSize;
+const T = CONFIG.tileSize;
+const Sprites = window.Sprites;
+let ZC = null;
+let state = null;
+let exp = null;
+let savedAt = 0;
+let lastFrameAt = 0;
+let ui = { seed: null, offlineReport: null, notified: {}, questWarmup: false };
+let mods = {
+incomeMult: 1, popMult: 1, marketMult: 1, harvestBonus: 0, growMult: 1, demand: null,
+happiness: 50, attractiveness: 0,
+eco: { air: 0, water: 0, noise: 0, green: 0, score: 100 },
+components: {}, eventHappiness: 0,
+};
+const PROD_RECIPES = {};
+RECIPE_ORDER.forEach(function (r) {
+const b = RECIPES[r].building;
+(PROD_RECIPES[b] = PROD_RECIPES[b] || []).push(r);
+});
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function num(v, d) { return Number.isFinite(v) ? v : d; }
+function fmt(n) { return Math.round(n).toLocaleString('ru-RU'); }
+function fmtTime(ms) {
+const s = Math.max(0, Math.ceil(ms / 1000));
+if (s < 60) return s + ' с';
+const m = Math.floor(s / 60);
+const r = s % 60;
+return m + ' мин' + (r ? ' ' + r + ' с' : '');
+}
+function toast(msg) { if (ZC) ZC.showToast(msg); }
+function saveSoon() { if (ZC) ZC.scheduleSave(); }
+function recompute() { if (ZCExtras.recomputeMods) ZCExtras.recomputeMods(); }
+function isProdTile(t) { return !!(t && PROD_RECIPES[t]); }
+function prodRecipesFor(t) { return (PROD_RECIPES[t] || []).slice(); }
+function orderTemplate(tid) {
+for (let i = 0; i < ORDERS.templates.length; i++) if (ORDERS.templates[i].id === tid) return ORDERS.templates[i];
+return null;
+}
+function eventTemplate(id) {
+for (let i = 0; i < EVENTS.templates.length; i++) if (EVENTS.templates[i].id === id) return EVENTS.templates[i];
+return null;
+}
+function defaultExp() {
+return {
+v: 1,
+inv: {},
+whLevel: 1,
+fields: {},
+animals: {},
+prod: {},
+orders: { list: [], nextAt: 0 },
+quests: { claimed: {} },
+counters: { harvested: {}, collected: {}, orders: 0, fed: 0, sold: 0, collectedProd: 0 },
+rep: 0,
+events: { active: null, nextCheckAt: 0, lastEndAt: 0 },
+settings: { dayNight: true },
+lastSeen: 0,
+};
+}
+function validCell(k) {
+const c = Number(k);
+return Number.isInteger(c) && c >= 0 && c < N * N ? c : -1;
+}
+// Builds a clean expansion state from any saved value (missing, old or broken).
+function mergeExp(raw) {
+const d = defaultExp();
+if (!raw || typeof raw !== 'object') return d;
+if (raw.inv && typeof raw.inv === 'object') {
+RESOURCE_ORDER.forEach(function (r) {
+const v = Math.floor(Number(raw.inv[r]));
+if (v > 0) d.inv[r] = v;
+});
+}
+const wh = Math.floor(Number(raw.whLevel));
+if (wh >= 1 && wh <= WAREHOUSE.levels.length) d.whLevel = wh;
+if (raw.fields && typeof raw.fields === 'object') {
+Object.keys(raw.fields).forEach(function (k) {
+const c = validCell(k);
+const f = raw.fields[k];
+if (c < 0 || !f || !CROPS[f.crop]) return;
+const plantedAt = Number(f.plantedAt);
+const needMs = Number(f.needMs);
+if (!Number.isFinite(plantedAt) || !Number.isFinite(needMs) || needMs <= 0) return;
+d.fields[c] = { crop: f.crop, plantedAt: plantedAt, needMs: Math.max(1000, needMs) };
+});
+}
+if (raw.animals && typeof raw.animals === 'object') {
+Object.keys(raw.animals).forEach(function (k) {
+const c = validCell(k);
+const a = raw.animals[k];
+if (c < 0 || !a) return;
+d.animals[c] = {
+feed: clamp(Math.floor(num(a.feed, 0)), 0, ANIMAL_FEED_CAP),
+cycleEnd: Math.max(0, num(a.cycleEnd, 0)),
+ready: Math.max(0, Math.floor(num(a.ready, 0))),
+};
+});
+}
+if (raw.prod && typeof raw.prod === 'object') {
+Object.keys(raw.prod).forEach(function (k) {
+const c = validCell(k);
+const p = raw.prod[k];
+if (c < 0 || !p) return;
+const queue = [];
+if (Array.isArray(p.queue)) p.queue.forEach(function (it) { const r = it && RECIPES[it.r]; if (r) queue.push({ r: r.id }); });
+let current = null;
+if (p.current && RECIPES[p.current.r]) current = { r: p.current.r, endAt: num(p.current.endAt, 0) };
+const ready = {};
+if (p.ready && typeof p.ready === 'object') {
+Object.keys(p.ready).forEach(function (r) {
+const v = Math.floor(Number(p.ready[r]));
+if (RESOURCES[r] && v > 0) ready[r] = Math.min(PRODUCTION.readyCap, v);
+});
+}
+d.prod[c] = {
+queue: queue.slice(0, PRODUCTION.queueMax),
+current: current,
+ready: ready,
+xpPending: Math.max(0, Math.floor(num(p.xpPending, 0))),
+};
+});
+}
+if (raw.orders && typeof raw.orders === 'object') {
+if (Array.isArray(raw.orders.list)) {
+raw.orders.list.forEach(function (o) {
+if (!o || !orderTemplate(o.tid)) return;
+const need = {};
+Object.keys(o.need || {}).forEach(function (r) {
+const v = Math.floor(Number(o.need[r]));
+if (RESOURCES[r] && v > 0) need[r] = v;
+});
+if (!Object.keys(need).length) return;
+d.orders.list.push({
+oid: String(o.oid || ('o' + d.orders.list.length + '_' + num(o.createdAt, 0))),
+tid: o.tid,
+need: need,
+createdAt: num(o.createdAt, 0),
+expiresAt: num(o.expiresAt, 0),
+});
+});
+d.orders.list = d.orders.list.slice(0, ORDERS.maxActive);
+}
+d.orders.nextAt = Math.max(0, num(raw.orders.nextAt, 0));
+}
+if (raw.quests && raw.quests.claimed && typeof raw.quests.claimed === 'object') {
+QUESTS.forEach(function (q) { if (raw.quests.claimed[q.id]) d.quests.claimed[q.id] = 1; });
+}
+if (raw.counters && typeof raw.counters === 'object') {
+['harvested', 'collected'].forEach(function (grp) {
+const src = raw.counters[grp];
+if (!src || typeof src !== 'object') return;
+Object.keys(src).forEach(function (r) {
+const v = Math.floor(Number(src[r]));
+if (RESOURCES[r] && v > 0) d.counters[grp][r] = v;
+});
+});
+['orders', 'fed', 'sold', 'collectedProd'].forEach(function (key) {
+d.counters[key] = Math.max(0, Math.floor(num(raw.counters[key], 0)));
+});
+}
+d.rep = Math.max(0, Math.floor(num(raw.rep, 0)));
+if (raw.events && typeof raw.events === 'object') {
+const a = raw.events.active;
+if (a && eventTemplate(a.id)) {
+d.events.active = { id: a.id, startedAt: num(a.startedAt, 0), endsAt: num(a.endsAt, 0), product: a.product || null };
+}
+d.events.nextCheckAt = Math.max(0, num(raw.events.nextCheckAt, 0));
+d.events.lastEndAt = Math.max(0, num(raw.events.lastEndAt, 0));
+}
+if (raw.settings && typeof raw.settings === 'object' && typeof raw.settings.dayNight === 'boolean') {
+d.settings.dayNight = raw.settings.dayNight;
+}
+d.lastSeen = Math.max(0, num(raw.lastSeen, 0));
+return d;
+}
+// Keeps animal and production state in sync with the tiles of the map.
+function syncTileStates() {
+const tiles = state.tiles;
+Object.keys(exp.fields).forEach(function (k) { if (tiles[k] !== 'field') delete exp.fields[k]; });
+Object.keys(exp.animals).forEach(function (k) { if (!ANIMALS[tiles[k]]) delete exp.animals[k]; });
+Object.keys(exp.prod).forEach(function (k) { if (!isProdTile(tiles[k])) delete exp.prod[k]; });
+for (let i = 0; i < tiles.length; i++) {
+const t = tiles[i];
+if (ANIMALS[t]) {
+if (!exp.animals[i]) exp.animals[i] = { feed: 0, cycleEnd: 0, ready: 0 };
+} else if (isProdTile(t)) {
+if (!exp.prod[i]) exp.prod[i] = { queue: [], current: null, ready: {}, xpPending: 0 };
+}
+}
+}
+function invCount(res) { return exp.inv[res] || 0; }
+function whCap() { return WAREHOUSE.levels[exp.whLevel - 1].cap; }
+function invUsed() {
+let s = 0;
+for (let i = 0; i < RESOURCE_ORDER.length; i++) {
+const r = RESOURCE_ORDER[i];
+const q = exp.inv[r] || 0;
+if (q) s += q * RESOURCES[r].space;
+}
+return s;
+}
+function invFree() { return Math.max(0, whCap() - invUsed()); }
+function maxFit(res, qty) {
+if (!RESOURCES[res] || !(qty > 0)) return 0;
+return Math.min(qty, Math.floor(invFree() / RESOURCES[res].space));
+}
+// Adds as much as fits into the warehouse. Returns { added, left }.
+function addRes(res, qty) {
+const add = maxFit(res, qty);
+if (add > 0) exp.inv[res] = (exp.inv[res] || 0) + add;
+return { added: add, left: Math.max(0, qty - add) };
+}
+function takeRes(res, qty) {
+const have = exp.inv[res] || 0;
+if (!(qty > 0)) return true;
+if (have < qty) return false;
+if (have === qty) delete exp.inv[res];
+else exp.inv[res] = have - qty;
+return true;
+}
+// A gain with a clear notice when the warehouse is full. Nothing is lost quietly.
+function addResToast(res, qty) {
+const r = addRes(res, qty);
+if (r.left > 0) {
+toast('Склад заполнен: ' + RESOURCES[res].name + ' поместилось ' + r.added + ' из ' + qty + '. Улучшите склад или продайте товар.');
+}
+return r;
+}
+function upgradeInfo() {
+const next = WAREHOUSE.levels[exp.whLevel];
+if (!next) return null;
+return { level: exp.whLevel + 1, cost: next.cost, mats: next.mats || {}, cap: next.cap };
+}
+function upgradeBlockReason() {
+if (!upgradeInfo()) return 'Склад максимального уровня';
+const info = upgradeInfo();
+if (state.money < info.cost) return 'Нужно ' + fmt(info.cost) + ' монет';
+const missing = [];
+Object.keys(info.mats).forEach(function (r) {
+const have = exp.inv[r] || 0;
+if (have < info.mats[r]) missing.push(RESOURCES[r].name + ' ' + (info.mats[r] - have));
+});
+if (missing.length) return 'Не хватает: ' + missing.join(', ');
+return '';
+}
+function upgradeWarehouse() {
+const info = upgradeInfo();
+if (!info) { toast('Склад уже максимального уровня'); return false; }
+const reason = upgradeBlockReason();
+if (reason) { toast(reason); return false; }
+ZC.spendMoney(info.cost);
+Object.keys(info.mats).forEach(function (r) { takeRes(r, info.mats[r]); });
+exp.whLevel = info.level;
+toast('Склад улучшен: ' + info.cap + ' мест (-' + fmt(info.cost) + ')');
+saveSoon();
+return true;
+}
+function fieldInfo(cell, now) {
+const f = exp.fields[cell];
+if (!f) return null;
+const c = CROPS[f.crop];
+if (!c) return null;
+now = now || ZCTime.now();
+const endAt = f.plantedAt + f.needMs;
+const leftMs = Math.max(0, endAt - now);
+const ready = leftMs <= 0;
+const progress = clamp((now - f.plantedAt) / f.needMs, 0, 1);
+const stage = ready ? 3 : Math.min(2, Math.floor(progress * 3));
+return { crop: f.crop, plantedAt: f.plantedAt, needMs: f.needMs, endAt: endAt, leftMs: leftMs, ready: ready, progress: progress, stage: stage, def: c };
+}
+function plantCrop(cell, crop, silent) {
+const now = ZCTime.now();
+const c = CROPS[crop];
+if (!c || state.tiles[cell] !== 'field') {
+if (!silent) toast('Семена сажают только на подготовленное поле');
+return false;
+}
+const fi = fieldInfo(cell, now);
+if (fi) {
+if (fi.ready) return harvestField(cell, silent) > 0;
+if (!silent) toast(c.name + ' растёт: осталось ' + fmtTime(fi.leftMs));
+return false;
+}
+if (c.level > ZC.getLevel()) {
+if (!silent) toast(c.name + ' откроется на уровне ' + c.level);
+return false;
+}
+if (state.money < c.seedCost) {
+if (!silent) toast('Недостаточно денег на семена: нужно ' + c.seedCost);
+return false;
+}
+if (!ZC.spendMoney(c.seedCost)) return false;
+const gm = mods.growMult && mods.growMult > 0 ? mods.growMult : 1;
+exp.fields[cell] = { crop: crop, plantedAt: now, needMs: Math.max(1000, Math.round(c.growMs * gm)) };
+if (!silent) toast('Посажено: ' + c.name + ' (−' + c.seedCost + '). Созреет через ' + fmtTime(exp.fields[cell].needMs));
+saveSoon();
+return true;
+}
+// Moves a ready harvest into the warehouse. Returns null if not ready.
+function harvestCore(cell, now) {
+const fi = fieldInfo(cell, now);
+if (!fi || !fi.ready) return null;
+const c = fi.def;
+const qty = c.yield + (mods.harvestBonus || 0);
+const r = addRes(fi.crop, qty);
+if (r.added <= 0) return { added: 0, left: qty, full: true, res: fi.crop, xp: 0 };
+delete exp.fields[cell];
+exp.counters.harvested[fi.crop] = (exp.counters.harvested[fi.crop] || 0) + r.added;
+return { added: r.added, left: r.left, res: fi.crop, xp: c.xp, crop: fi.crop };
+}
+function harvestField(cell, silent) {
+const now = ZCTime.now();
+const fi = fieldInfo(cell, now);
+if (!fi) {
+if (!silent) toast('Поле пустое. Выберите семена и нажмите на поле, чтобы посадить');
+return 0;
+}
+if (!fi.ready) {
+if (!silent) toast(fi.def.name + ' растёт: осталось ' + fmtTime(fi.leftMs));
+return 0;
+}
+const r = harvestCore(cell, now);
+if (!r || r.full) {
+toast('Склад заполнен: урожай ' + fi.def.name + ' не помещается. Продайте товар или улучшите склад.');
+return 0;
+}
+if (r.left > 0) toast('Склад почти заполнен: ' + fi.def.name + ' поместилось ' + r.added + ' из ' + (r.added + r.left));
+else if (!silent) toast('Собрано: ' + fi.def.name + ' ×' + r.added);
+if (r.xp) ZC.addXp(r.xp);
+saveSoon();
+return r.added;
+}
+function harvestAll() {
+const now = ZCTime.now();
+let total = 0, xp = 0, left = 0, count = 0;
+const by = {};
+Object.keys(exp.fields).forEach(function (k) {
+const r = harvestCore(Number(k), now);
+if (!r) return;
+if (r.added > 0) { total += r.added; xp += r.xp; count++; by[r.res] = (by[r.res] || 0) + r.added; }
+left += r.left;
+});
+if (!count) {
+toast(left > 0 ? 'Склад заполнен: урожай не помещается' : 'Нет готового урожая');
+return 0;
+}
+const names = Object.keys(by).map(function (r) { return RESOURCES[r].name + ' ×' + by[r]; }).join(', ');
+toast('Собрано (' + count + '): ' + names + (left > 0 ? '. Склад заполнился, часть урожая осталась на полях' : ''));
+if (xp) ZC.addXp(xp);
+saveSoon();
+return total;
+}
+// Lazy simulation of one animal building up to "now": feed is eaten when a
+// cycle starts, the product is ready when the cycle ends. Offline time is
+// chained through cycleEnd, so no per-second updates are needed.
+function simulateAnimal(cell, now) {
+const t = state.tiles[cell];
+const def = ANIMALS[t];
+const a = exp.animals[cell];
+if (!def || !a) return;
+now = now || ZCTime.now();
+let guard = 0;
+let cursor = now;
+while (guard++ < 2000) {
+if (a.cycleEnd) {
+if (a.cycleEnd > now) break;
+a.ready = Math.min(def.readyCap, a.ready + def.yield);
+cursor = a.cycleEnd;
+a.cycleEnd = 0;
+}
+if (a.feed < def.feed || a.ready + def.yield > def.readyCap) break;
+a.feed -= def.feed;
+a.cycleEnd = cursor + def.cycleMs;
+if (a.cycleEnd > now) break;
+}
+}
+function tickAnimals(now) {
+if (!exp) return;
+Object.keys(exp.animals).forEach(function (k) {
+const a = exp.animals[k];
+if (a && a.cycleEnd && a.cycleEnd <= now) simulateAnimal(Number(k), now);
+});
+}
+function feedBuilding(cell, silent) {
+const t = state.tiles[cell];
+const def = ANIMALS[t];
+const a = exp.animals[cell];
+if (!def || !a) return 0;
+const now = ZCTime.now();
+simulateAnimal(cell, now);
+if (a.cycleEnd && a.cycleEnd <= now) simulateAnimal(cell, now);
+const need = ANIMAL_FEED_CAP - a.feed;
+if (need <= 0) {
+if (!silent) toast(def.name + ': корм уже есть (' + a.feed + '/' + ANIMAL_FEED_CAP + ')');
+return 0;
+}
+const have = exp.inv.feed || 0;
+if (have <= 0) {
+if (!silent) toast('Нет корма. Купите корм на рынке или сделайте его на мельнице из кукурузы.');
+return 0;
+}
+const give = Math.min(need, have);
+takeRes('feed', give);
+a.feed += give;
+simulateAnimal(cell, now);
+exp.counters.fed = (exp.counters.fed || 0) + 1;
+if (!silent) toast(def.name + ': корм ' + give + ' (запас ' + a.feed + '/' + ANIMAL_FEED_CAP + ')');
+saveSoon();
+return give;
+}
+function feedAll() {
+const now = ZCTime.now();
+let total = 0, buildings = 0, full = 0, capped = 0;
+const cells = Object.keys(exp.animals).map(Number);
+cells.forEach(function (cell) {
+const def = ANIMALS[state.tiles[cell]];
+const a = exp.animals[cell];
+if (!def || !a) return;
+simulateAnimal(cell, now);
+if (a.feed >= ANIMAL_FEED_CAP) { capped++; return; }
+if ((exp.inv.feed || 0) <= 0) { full++; return; }
+const give = feedBuilding(cell, true);
+if (give > 0) { total += give; buildings++; }
+});
+if (buildings > 0) toast('Покормлено зданий: ' + buildings + ', корма: ' + total + (capped ? '. Сытых: ' + capped : '') + (full ? '. Не хватило корма: ' + full : ''));
+else if (capped > 0) toast('Все животные уже сыты');
+else toast('Нет корма. Купите корм на рынке или сделайте его на мельнице из кукурузы.');
+return total;
+}
+// Returns { res, added, left, xp }. Ready products never disappear: what does
+// not fit stays in the building.
+function collectAnimal(cell, silent) {
+const t = state.tiles[cell];
+const def = ANIMALS[t];
+const a = exp.animals[cell];
+if (!def || !a) return { res: null, added: 0, left: 0 };
+const now = ZCTime.now();
+simulateAnimal(cell, now);
+if (a.ready <= 0) {
+if (!silent) toast(def.name + ': продукции пока нет');
+return { res: def.product, added: 0, left: 0 };
+}
+const r = addRes(def.product, a.ready);
+if (r.added > 0) {
+a.ready -= r.added;
+exp.counters.collected[def.product] = (exp.counters.collected[def.product] || 0) + r.added;
+}
+return { res: def.product, added: r.added, left: r.left };
+}
+function collectAllAnimals() {
+let total = 0, left = 0, count = 0;
+const by = {};
+Object.keys(exp.animals).forEach(function (k) {
+const r = collectAnimal(Number(k), true);
+if (r.added > 0) { total += r.added; count++; by[r.res] = (by[r.res] || 0) + r.added; }
+left += r.left;
+});
+if (!count) {
+toast(left > 0 ? 'Склад заполнен: продукция не помещается' : 'Готовой продукции животных нет');
+return 0;
+}
+const names = Object.keys(by).map(function (r) { return RESOURCES[r].name + ' ×' + by[r]; }).join(', ');
+toast('Собрано (' + count + '): ' + names + (left > 0 ? '. Склад заполнился, остаток остался в зданиях' : ''));
+saveSoon();
+return total;
+}
+function haveInputs(rec) {
+return Object.keys(rec.in).every(function (r) { return (exp.inv[r] || 0) >= rec.in[r]; });
+}
+function takeInputs(rec) {
+if (!haveInputs(rec)) return false;
+Object.keys(rec.in).forEach(function (r) { takeRes(r, rec.in[r]); });
+return true;
+}
+function pendingNeed(p) {
+const need = {};
+p.queue.forEach(function (it) {
+const rec = RECIPES[it.r];
+if (!rec) return;
+Object.keys(rec.in).forEach(function (r) { need[r] = (need[r] || 0) + rec.in[r]; });
+});
+return need;
+}
+function prodReadyTotal(p) {
+if (!p) return 0;
+let n = 0;
+Object.keys(p.ready).forEach(function (r) { n += p.ready[r] || 0; });
+return n;
+}
+// Lazy production queue: timestamps chain the operations, including offline.
+function tickProd(cell, now) {
+const p = exp.prod[cell];
+if (!p || !isProdTile(state.tiles[cell])) return;
+now = now || ZCTime.now();
+let guard = 0;
+let cursor = null;
+while (guard++ < 500) {
+if (p.current) {
+if (p.current.endAt > now) break;
+const rec = RECIPES[p.current.r];
+if (!rec) { p.current = null; continue; }
+const cur = p.ready[rec.outRes] || 0;
+if (cur + rec.outQty > PRODUCTION.readyCap) break; // storage of the building is full
+p.ready[rec.outRes] = cur + rec.outQty;
+p.xpPending = (p.xpPending || 0) + (rec.xp || 0);
+cursor = p.current.endAt;
+p.current = null;
+}
+if (!p.queue.length) break;
+const next = p.queue[0];
+const rec = RECIPES[next.r];
+if (!rec) { p.queue.shift(); continue; }
+if ((p.ready[rec.outRes] || 0) + rec.outQty > PRODUCTION.readyCap) break;
+if (!takeInputs(rec)) break; // waits for resources, stays in the queue
+p.queue.shift();
+const startAt = cursor == null ? now : cursor;
+p.current = { r: rec.id, endAt: startAt + rec.timeMs };
+cursor = null;
+if (p.current.endAt > now) break;
+}
+}
+function tickProds(now) {
+if (!exp) return;
+Object.keys(exp.prod).forEach(function (k) { tickProd(Number(k), now); });
+}
+function queueRecipe(cell, rid) {
+const t = state.tiles[cell];
+const rec = RECIPES[rid];
+const p = exp.prod[cell];
+if (!rec || !p || rec.building !== t) return false;
+const now = ZCTime.now();
+tickProd(cell, now);
+if (p.queue.length >= PRODUCTION.queueMax) {
+toast('Очередь заполнена: максимум ' + PRODUCTION.queueMax + ' операций');
+return false;
+}
+// Resources must cover this operation and every operation already waiting.
+// The running operation has already spent its resources.
+const need = pendingNeed(p);
+Object.keys(rec.in).forEach(function (r) { need[r] = (need[r] || 0) + rec.in[r]; });
+const missing = [];
+Object.keys(need).forEach(function (r) {
+const have = exp.inv[r] || 0;
+if (have < need[r]) missing.push(RESOURCES[r].name + ': нужно ' + need[r] + ', есть ' + have);
+});
+if (missing.length) {
+toast('Недостаточно ресурсов — ' + missing.join('; '));
+return false;
+}
+p.queue.push({ r: rid });
+tickProd(cell, now);
+toast(rec.name + ': в очереди');
+saveSoon();
+return true;
+}
+function removeQueued(cell, index) {
+const p = exp.prod[cell];
+if (!p || index < 0 || index >= p.queue.length) return;
+p.queue.splice(index, 1);
+saveSoon();
+}
+function collectProd(cell, silent) {
+const p = exp.prod[cell];
+const out = { added: 0, left: 0, items: {}, xp: 0 };
+if (!p || !isProdTile(state.tiles[cell])) return out;
+tickProd(cell, ZCTime.now());
+Object.keys(p.ready).forEach(function (r) {
+const q = p.ready[r] || 0;
+if (q <= 0) return;
+const res = addRes(r, q);
+if (res.added > 0) {
+p.ready[r] = q - res.added;
+if (p.ready[r] <= 0) delete p.ready[r];
+out.items[r] = res.added;
+out.added += res.added;
+exp.counters.collected[r] = (exp.counters.collected[r] || 0) + res.added;
+}
+out.left += res.left;
+});
+if (out.added > 0) {
+exp.counters.collectedProd = (exp.counters.collectedProd || 0) + 1;
+out.xp = p.xpPending || 0;
+p.xpPending = 0;
+} else if (out.left > 0 && !silent) {
+toast('Склад заполнен: товар остался в здании. Продайте товар или улучшите склад.');
+}
+return out;
+}
+function collectAllProd() {
+let total = 0, left = 0, xp = 0, batches = 0;
+const by = {};
+Object.keys(exp.prod).forEach(function (k) {
+const r = collectProd(Number(k), true);
+if (r.added > 0) {
+total += r.added;
+batches++;
+xp += r.xp;
+Object.keys(r.items).forEach(function (res) { by[res] = (by[res] || 0) + r.items[res]; });
+}
+left += r.left;
+});
+if (!batches) {
+toast(left > 0 ? 'Склад заполнен: товар не помещается' : 'Готового товара на производстве нет');
+return 0;
+}
+const names = Object.keys(by).map(function (r) { return RESOURCES[r].name + ' ×' + by[r]; }).join(', ');
+toast('Забрано (' + batches + '): ' + names + (left > 0 ? '. Склад заполнился, остаток остался в цехах' : ''));
+if (xp) ZC.addXp(xp);
+saveSoon();
+return total;
+}
+function eligibleOrderTemplates(level) {
+return ORDERS.templates.filter(function (t) { return t.level <= level; });
+}
+function makeOrder(tpl, now) {
+const need = {};
+Object.keys(tpl.need).forEach(function (r) { need[r] = tpl.need[r]; });
+return {
+oid: 'o' + now.toString(36) + '_' + Math.floor(Math.random() * 1e6).toString(36),
+tid: tpl.id,
+need: need,
+createdAt: now,
+expiresAt: now + ORDERS.durationMs,
+};
+}
+function addRandomOrder(now) {
+const level = ZC.getLevel();
+const active = {};
+exp.orders.list.forEach(function (o) { active[o.tid] = 1; });
+const pool = eligibleOrderTemplates(level).filter(function (t) { return !active[t.id]; });
+if (!pool.length) return null;
+const tpl = pool[Math.floor(Math.random() * pool.length)];
+const o = makeOrder(tpl, now);
+exp.orders.list.push(o);
+return o;
+}
+function tickOrders(now, silent) {
+const list = exp.orders.list;
+for (let i = list.length - 1; i >= 0; i--) {
+if (list[i].expiresAt <= now) list.splice(i, 1);
+}
+if (exp.orders.nextAt === 0) {
+// First run of the expansion: give a couple of orders that fit the level.
+for (let i = 0; i < ORDERS.initial && list.length < ORDERS.maxActive; i++) addRandomOrder(now);
+exp.orders.nextAt = now + ORDERS.newEveryMs;
+return;
+}
+if (now >= exp.orders.nextAt) {
+exp.orders.nextAt = now + ORDERS.newEveryMs;
+if (list.length < ORDERS.maxActive) {
+const o = addRandomOrder(now);
+if (o && !silent) {
+const tpl = orderTemplate(o.tid);
+toast('Новый заказ: ' + tpl.title);
+}
+}
+}
+}
+function canFulfill(order) {
+if (!order || order.expiresAt <= ZCTime.now()) return false;
+return Object.keys(order.need).every(function (r) { return (exp.inv[r] || 0) >= order.need[r]; });
+}
+function orderReward(order) {
+const tpl = orderTemplate(order.tid);
+if (!tpl) return null;
+let money = tpl.money;
+if (mods.demand && mods.demand.mult > 1 && order.need[mods.demand.product]) {
+money = Math.round(money * mods.demand.mult);
+}
+return { money: money, xp: tpl.xp || 0, rep: tpl.rep || 0, mat: tpl.mat || null, matQty: tpl.matQty || 2, title: tpl.title };
+}
+// Material reward that does not fit is converted to coins, so nothing is lost.
+function grantResReward(res, qty) {
+const r = addRes(res, qty);
+let extra = '';
+if (r.added > 0) extra += ', ' + RESOURCES[res].name + ' ×' + r.added;
+if (r.left > 0) {
+const coins = r.left * RESOURCES[res].sell;
+ZC.addMoney(coins);
+extra += ' (+' + fmt(coins) + ' монет вместо ' + r.left + ' ' + RESOURCES[res].name + ': склад заполнен)';
+}
+return extra;
+}
+function fulfillOrder(oid) {
+const list = exp.orders.list;
+let index = -1;
+for (let i = 0; i < list.length; i++) if (list[i].oid === oid) { index = i; break; }
+if (index < 0) return false;
+const order = list[index];
+const now = ZCTime.now();
+if (order.expiresAt <= now) {
+list.splice(index, 1);
+toast('Заказ уже истёк');
+saveSoon();
+return false;
+}
+if (!canFulfill(order)) {
+const miss = Object.keys(order.need)
+.filter(function (r) { return (exp.inv[r] || 0) < order.need[r]; })
+.map(function (r) { return RESOURCES[r].name + ': нужно ' + order.need[r] + ', есть ' + (exp.inv[r] || 0); });
+toast('Не хватает: ' + miss.join('; '));
+return false;
+}
+const rw = orderReward(order);
+Object.keys(order.need).forEach(function (r) { takeRes(r, order.need[r]); });
+list.splice(index, 1);
+exp.counters.orders = (exp.counters.orders || 0) + 1;
+let extra = '';
+if (rw.mat) extra += grantResReward(rw.mat, rw.matQty);
+if (rw.rep) exp.rep += rw.rep;
+ZC.addMoney(rw.money);
+if (rw.xp) ZC.addXp(rw.xp);
+toast('Заказ выполнен: +' + fmt(rw.money) + ' монет, +' + rw.xp + ' XP' + (rw.rep ? ', +' + rw.rep + ' репутации' : '') + extra);
+recompute();
+saveSoon();
+return true;
+}
+function sellPrice(res) {
+const r = RESOURCES[res];
+if (!r) return 0;
+return Math.max(1, Math.round(r.sell * (MARKET.sellMult || 1) * (mods.marketMult || 1)));
+}
+function sellRes(res, qty) {
+const have = exp.inv[res] || 0;
+const n = qty === 'all' ? have : Math.min(have, Math.floor(qty));
+if (n <= 0) { toast('Нет товара для продажи'); return 0; }
+takeRes(res, n);
+const money = sellPrice(res) * n;
+exp.counters.sold = (exp.counters.sold || 0) + n;
+ZC.addMoney(money);
+toast('Продано: ' + RESOURCES[res].name + ' ×' + n + ' (+' + fmt(money) + ' монет)');
+saveSoon();
+return money;
+}
+function buyCost(res, qty) {
+const r = RESOURCES[res];
+if (!r || !r.buy) return 0;
+return Math.ceil(r.buy * (MARKET.buyMult || 1)) * qty;
+}
+function buyRes(res, qty) {
+const r = RESOURCES[res];
+if (!r || !r.buy) return false;
+const fit = maxFit(res, qty);
+if (fit <= 0) { toast('Склад заполнен: ' + r.name + ' не помещается'); return false; }
+const n = fit;
+const pay = buyCost(res, n);
+if (state.money < pay) { toast('Недостаточно денег: нужно ' + fmt(pay) + ' монет'); return false; }
+ZC.spendMoney(pay);
+addRes(res, n);
+toast('Куплено: ' + r.name + ' ×' + n + ' (−' + fmt(pay) + ' монет)' + (fit < qty ? '. Склад заполнился, куплено меньше' : ''));
+saveSoon();
+return true;
+}
+function countTiles(key) {
+let c = 0;
+const tiles = state.tiles;
+for (let i = 0; i < tiles.length; i++) if (tiles[i] === key) c++;
+return c;
+}
+function questProgress(q) {
+switch (q.type) {
+case 'owned': return countTiles(q.key);
+case 'stat': return (ZC.getStats() && ZC.getStats()[q.key]) || 0;
+case 'harvested': return exp.counters.harvested[q.key] || 0;
+case 'collected': return exp.counters.collected[q.key] || 0;
+case 'collectedProd': return exp.counters.collectedProd || 0;
+case 'orders': return exp.counters.orders || 0;
+case 'whLevel': return exp.whLevel;
+case 'sold': return exp.counters.sold || 0;
+case 'fed': return exp.counters.fed || 0;
+default: return 0;
+}
+}
+// Up to 4 unclaimed quests that fit the city level, in config order.
+function visibleQuests() {
+const level = ZC.getLevel();
+const out = [];
+for (let i = 0; i < QUESTS.length && out.length < 4; i++) {
+const q = QUESTS[i];
+if (q.level > level || exp.quests.claimed[q.id]) continue;
+const progress = Math.min(q.goal, questProgress(q));
+out.push({ q: q, progress: progress, done: progress >= q.goal });
+}
+return out;
+}
+function claimQuest(id) {
+let q = null;
+for (let i = 0; i < QUESTS.length; i++) if (QUESTS[i].id === id) q = QUESTS[i];
+if (!q) return false;
+if (exp.quests.claimed[id]) { toast('Награда уже получена'); return false; }
+if (q.level > ZC.getLevel()) return false;
+if (questProgress(q) < q.goal) { toast('Задание ещё не выполнено'); return false; }
+exp.quests.claimed[id] = 1;
+const rw = q.reward || {};
+let extra = '';
+if (rw.money) ZC.addMoney(rw.money);
+if (rw.rep) exp.rep += rw.rep;
+if (rw.res) {
+Object.keys(rw.res).forEach(function (r) { extra += grantResReward(r, rw.res[r]); });
+}
+if (rw.xp) ZC.addXp(rw.xp);
+toast('Награда за задание «' + q.title + '»: +' + fmt(rw.money || 0) + ' монет, +' + (rw.xp || 0) + ' XP' + (rw.rep ? ', +' + rw.rep + ' репутации' : '') + extra);
+recompute();
+saveSoon();
+return true;
+}
+function notifyQuests() {
+if (!ZC) return;
+const list = visibleQuests();
+if (ui.questWarmup) {
+list.forEach(function (v) { if (v.done) ui.notified[v.q.id] = 1; });
+ui.questWarmup = false;
+return;
+}
+list.forEach(function (v) {
+if (v.done && !ui.notified[v.q.id]) {
+ui.notified[v.q.id] = 1;
+toast('Задание выполнено: ' + v.q.title + '. Награда ждёт в разделе «Город» → «Задания»');
+}
+});
+}
+function isSeedTool(id) { return typeof id === 'string' && id.indexOf('seed_') === 0 && !!CROPS[id.slice(5)]; }
+function seedCrop(id) { return id.slice(5); }
+function isTool(id) { return id === 'harvest' || isSeedTool(id); }
+function addSpecialCard(id, addCard) {
+if (id === 'harvest') {
+addCard('harvest', 'Сбор урожая', 'тяните', Sprites.icons.harvest, null);
+return;
+}
+if (isSeedTool(id)) {
+const crop = seedCrop(id);
+const c = CROPS[crop];
+if (!c) return;
+addCard(id, c.name, '', Sprites.crops[crop][3], c.seedCost, c.level > ZC.getLevel() ? c.level : 0);
+}
+}
+function hintFor(selected, category) {
+if (selected === 'harvest') return 'Сбор урожая: нажмите на готовое поле или проведите пальцем по полям';
+if (isSeedTool(selected)) {
+const c = CROPS[seedCrop(selected)];
+return c.name + ': нажмите или проведите по полю, чтобы посадить (семена ' + c.seedCost + '). Созревает ' + c.time;
+}
+if (!selected && category === 'agro') return 'Поле, семена, животные и сбор урожая. Животных кормят кормом';
+if (!selected && category === 'prod') return 'Постройте цех, затем нажмите на него, чтобы запустить производство';
+return '';
+}
+function onMapTap(gx, gy, cell, current, open, selected) {
+if (!exp) return false;
+if (isSeedTool(selected)) {
+if (!open) { toast('Закрытая территория: сначала купите участок'); return true; }
+if (current !== 'field') { toast('Семена сажают только на поле. Постройте поле во вкладке «Ферма»'); return true; }
+ui.seed = selected;
+const fi = fieldInfo(cell, ZCTime.now());
+if (fi && fi.ready) harvestField(cell, false);
+else if (fi) harvestField(cell, false); // shows "растёт: осталось ..."
+else plantCrop(cell, seedCrop(selected), false);
+return true;
+}
+if (selected === 'harvest') {
+if (!open) { toast('Закрытая территория'); return true; }
+if (current !== 'field') { toast('Урожай собирают с полей'); return true; }
+harvestField(cell, false);
+return true;
+}
+if (!selected && current) {
+if (current === 'field') {
+const fi = fieldInfo(cell, ZCTime.now());
+if (fi) { harvestField(cell, false); return true; }
+let crop = ui.seed && isSeedTool(ui.seed) ? seedCrop(ui.seed) : 'wheat';
+if (CROPS[crop].level > ZC.getLevel()) crop = 'wheat';
+plantCrop(cell, crop, false);
+return true;
+}
+if (ANIMALS[current] || isProdTile(current)) {
+if (window.ZCExtrasUI && ZCExtrasUI.openBuilding) ZCExtrasUI.openBuilding(cell);
+return true;
+}
+}
+return false;
+}
+function onDragCell(gx, gy) {
+if (!exp || !ZC) return;
+const cell = gy * N + gx;
+if (state.tiles[cell] !== 'field') return;
+const sel = ZC.getSelected();
+const now = ZCTime.now();
+const fi = fieldInfo(cell, now);
+if (isSeedTool(sel)) {
+if (fi && fi.ready) harvestField(cell, true);
+else if (!fi) plantCrop(cell, seedCrop(sel), true);
+} else if (sel === 'harvest') {
+if (fi && fi.ready) harvestField(cell, true);
+}
+}
+function onPointerDown() {
+const sel = ZC && ZC.getSelected();
+if (isSeedTool(sel)) { ui.seed = sel; return true; }
+return sel === 'harvest';
+}
+function onTilePlaced(cell, id) {
+if (!exp) return;
+if (ANIMALS[id]) exp.animals[cell] = { feed: 0, cycleEnd: 0, ready: 0 };
+else if (isProdTile(id)) exp.prod[cell] = { queue: [], current: null, ready: {}, xpPending: 0 };
+}
+function onTileRemoved(cell, current) {
+if (!exp) return;
+if (current === 'field') delete exp.fields[cell];
+if (ANIMALS[current]) delete exp.animals[cell];
+if (isProdTile(current)) delete exp.prod[cell];
+}
+function statusSummary() {
+const now = ZCTime.now();
+const tiles = state.tiles;
+let readyFields = 0, growingFields = 0, emptyFields = 0;
+for (let i = 0; i < tiles.length; i++) {
+if (tiles[i] !== 'field') continue;
+const fi = fieldInfo(i, now);
+if (!fi) emptyFields++;
+else if (fi.ready) readyFields++;
+else growingFields++;
+}
+let animalReady = 0, animalHungry = 0, animalBusy = 0, animalCount = 0;
+Object.keys(exp.animals).forEach(function (k) {
+const a = exp.animals[k];
+const def = ANIMALS[tiles[k]];
+if (!def || !a) return;
+animalCount++;
+if (a.ready > 0) animalReady += a.ready;
+if (a.feed < def.feed && !a.cycleEnd) animalHungry++;
+if (a.cycleEnd) animalBusy++;
+});
+let prodReady = 0, prodBusy = 0, prodCount = 0;
+Object.keys(exp.prod).forEach(function (k) {
+const p = exp.prod[k];
+if (!p) return;
+prodCount++;
+prodReady += prodReadyTotal(p);
+if (p.current) prodBusy++;
+});
+let ordersReady = 0;
+exp.orders.list.forEach(function (o) { if (canFulfill(o)) ordersReady++; });
+let questsDone = 0;
+visibleQuests().forEach(function (v) { if (v.done) questsDone++; });
+return {
+readyFields: readyFields, growingFields: growingFields, emptyFields: emptyFields,
+animalReady: animalReady, animalHungry: animalHungry, animalBusy: animalBusy, animalCount: animalCount,
+prodReady: prodReady, prodBusy: prodBusy, prodCount: prodCount,
+ordersReady: ordersReady, ordersCount: exp.orders.list.length, questsDone: questsDone,
+};
+}
+function hasAlert() {
+const s = statusSummary();
+return s.readyFields > 0 || s.animalReady > 0 || s.prodReady > 0 || s.ordersReady > 0 || s.questsDone > 0;
+}
+function onLoad(rawSave) {
+ZC = window.ZC;
+state = ZC.getState();
+exp = mergeExp(rawSave && rawSave.exp);
+savedAt = exp.lastSeen || 0;
+ui.seed = null;
+ui.notified = {};
+ui.offlineReport = null;
+syncTileStates();
+}
+function onChanged() {
+if (!exp || !state) return;
+syncTileStates();
+recompute();
+}
+function frame(now) {
+if (!exp) return;
+if (now - lastFrameAt < 400) return;
+lastFrameAt = now;
+tick();
+if (window.ZCExtrasUI && ZCExtrasUI.onTick) ZCExtrasUI.onTick();
+}
+function tick() {
+if (!exp || !state) return;
+const now = ZCTime.now();
+tickOrders(now, false);
+if (ZCExtrasCity && ZCExtrasCity.tick) ZCExtrasCity.tick(now);
+tickAnimals(now);
+tickProds(now);
+notifyQuests();
+}
+// Called once after the first computeStats of the game. Applies offline progress.
+function onReady() {
+const now = ZCTime.now();
+const elapsedRaw = savedAt ? Math.max(0, now - savedAt) : 0;
+const elapsed = Math.min(elapsedRaw, OFFLINE.maxMs);
+const report = {
+elapsed: elapsed, elapsedRaw: elapsedRaw,
+income: 0, upkeep: 0, net: 0, ticks: 0,
+cropsReady: {}, animalsReady: {}, prodReady: {},
+eventsEnded: [], eventRewards: [], orders: 0, residents: 0,
+};
+// timers: animals and production catch up through their timestamps
+Object.keys(exp.animals).forEach(function (k) { simulateAnimal(Number(k), now); });
+Object.keys(exp.prod).forEach(function (k) { tickProd(Number(k), now); });
+// orders: expire old ones, create initial orders on the first run
+const beforeOrders = exp.orders.list.length;
+tickOrders(now, true);
+report.orders = Math.max(0, exp.orders.list.length - beforeOrders);
+// events that ended while the game was closed
+if (ZCExtrasCity && ZCExtrasCity.offline) ZCExtrasCity.offline(now, report);
+// city income for the time away (capped by OFFLINE.maxMs)
+if (elapsed >= CONFIG.incomeIntervalMs) {
+const st = ZC.getStats();
+const ticks = Math.floor(elapsed / CONFIG.incomeIntervalMs);
+report.ticks = ticks;
+report.income = (st.income || 0) * ticks;
+report.upkeep = (st.upkeep || 0) * ticks;
+report.net = (st.net || 0) * ticks;
+if (report.net) ZC.addMoney(report.net);
+}
+// what is waiting now
+Object.keys(exp.fields).forEach(function (k) {
+const fi = fieldInfo(Number(k), now);
+if (fi && fi.ready) report.cropsReady[fi.crop] = (report.cropsReady[fi.crop] || 0) + 1;
+});
+Object.keys(exp.animals).forEach(function (k) {
+const a = exp.animals[k];
+const d = ANIMALS[state.tiles[k]];
+if (a && d && a.ready > 0) report.animalsReady[d.product] = (report.animalsReady[d.product] || 0) + a.ready;
+});
+Object.keys(exp.prod).forEach(function (k) {
+const p = exp.prod[k];
+if (!p) return;
+Object.keys(p.ready).forEach(function (r) { report.prodReady[r] = (report.prodReady[r] || 0) + p.ready[r]; });
+});
+report.residents = (ZC.getStats() && ZC.getStats().pop) || 0;
+ui.offlineReport = elapsedRaw >= OFFLINE.minShowMs ? report : null;
+ui.questWarmup = true;
+exp.lastSeen = now;
+if (elapsedRaw >= 1000 && ZC.saveNow) ZC.saveNow();
+}
+function save() {
+if (!exp) return null;
+exp.lastSeen = ZCTime.now();
+return exp;
+}
+function popMult() { return mods && Number.isFinite(mods.popMult) ? mods.popMult : 1; }
+function incomeMult() { return mods && Number.isFinite(mods.incomeMult) ? mods.incomeMult : 1; }
+return {
+// lifecycle and hooks
+onLoad: onLoad, onChanged: onChanged, onReady: onReady, frame: frame, tick: tick, save: save,
+onMapTap: onMapTap, onDragCell: onDragCell, onPointerDown: onPointerDown,
+onTilePlaced: onTilePlaced, onTileRemoved: onTileRemoved,
+isTool: isTool, addSpecialCard: addSpecialCard, hintFor: hintFor,
+popMult: popMult, incomeMult: incomeMult,
+// data
+getExp: function () { return exp; },
+getMods: function () { return mods; },
+getUi: function () { return ui; },
+getTime: function () { return savedAt; },
+// inventory
+invCount: invCount, invUsed: invUsed, invCap: whCap, invFree: invFree, maxFit: maxFit,
+addRes: addRes, takeRes: takeRes, addResToast: addResToast,
+upgradeInfo: upgradeInfo, upgradeBlockReason: upgradeBlockReason, upgradeWarehouse: upgradeWarehouse,
+// farm
+fieldInfo: fieldInfo, plantCrop: plantCrop, harvestField: harvestField, harvestAll: harvestAll,
+isSeedTool: isSeedTool, seedCrop: seedCrop,
+// animals
+simulateAnimal: simulateAnimal, feedBuilding: feedBuilding, feedAll: feedAll,
+collectAnimal: collectAnimal, collectAllAnimals: collectAllAnimals,
+// production
+isProdTile: isProdTile, prodRecipesFor: prodRecipesFor, tickProd: tickProd, prodReadyTotal: prodReadyTotal,
+haveInputs: haveInputs, queueRecipe: queueRecipe, removeQueued: removeQueued,
+collectProd: collectProd, collectAllProd: collectAllProd,
+// trade, orders, quests
+orderTemplate: orderTemplate, eventTemplate: eventTemplate,
+canFulfill: canFulfill, orderReward: orderReward, fulfillOrder: fulfillOrder,
+sellPrice: sellPrice, sellRes: sellRes, buyCost: buyCost, buyRes: buyRes,
+visibleQuests: visibleQuests, questProgress: questProgress, claimQuest: claimQuest,
+// status
+statusSummary: statusSummary, hasAlert: hasAlert,
+fmt: fmt, fmtTime: fmtTime,
+};
+})();
+'use strict';
+(function () {
+const Ext = window.ZCExtras;
+if (!Ext) return;
+window.ZCExtrasCity = Ext;
+const N = CONFIG.mapSize;
+const T = CONFIG.tileSize;
+const Sprites = window.Sprites;
+const fmt = Ext.fmt;
+const mods = Ext.getMods();
+let reducedMotion = false;
+try {
+reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+if (mq.addEventListener) mq.addEventListener('change', function (ev) { reducedMotion = !!ev.matches; });
+} catch (err) {
+// no matchMedia support: animations stay on
+}
+let timeOffset = 0; // debug and test helper: shifts the day/night clock only
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function nowMs() { return (window.ZCTime ? ZCTime.now() : Date.now()) + timeOffset; }
+function setTimeOffset(ms) { timeOffset = Number(ms) || 0; }
+function dayNightOn() {
+const exp = Ext.getExp();
+return !exp || !exp.settings || exp.settings.dayNight !== false;
+}
+function setDayNight(on) {
+const exp = Ext.getExp();
+if (!exp) return;
+exp.settings.dayNight = !!on;
+if (window.ZC) ZC.scheduleSave();
+}
+function dayInfo(now) {
+const dn = DAY_NIGHT;
+const phase = (((now % dn.cycleMs) + dn.cycleMs) % dn.cycleMs) / dn.cycleMs;
+const t = dn.transition;
+let night = 0, warm = 0, label = 'День';
+if (phase < 0.42) {
+night = 0; warm = 0; label = 'День';
+} else if (phase < 0.42 + t) {
+const p = (phase - 0.42) / t;
+night = p; warm = 1 - Math.abs(p * 2 - 1); label = 'Вечер';
+} else if (phase < 0.88) {
+night = 1; label = 'Ночь';
+} else {
+const p = (phase - 0.88) / Math.max(0.0001, 1 - 0.88);
+night = 1 - p; warm = 1 - Math.abs(p * 2 - 1); label = 'Утро';
+}
+return { phase: phase, night: clamp(night, 0, 1), warm: clamp(warm, 0, 1), label: label };
+}
+function shareNear(houses, near, radius) {
+const n = houses.length / 2;
+if (!n || near.length < 2) return 0;
+let hit = 0;
+for (let h = 0; h < n; h++) {
+const hx = houses[h * 2], hy = houses[h * 2 + 1];
+for (let k = 0; k < near.length; k += 2) {
+if (Math.abs(hx - near[k]) <= radius && Math.abs(hy - near[k + 1]) <= radius) { hit++; break; }
+}
+}
+return hit / n;
+}
+function activeEvent() {
+const exp = Ext.getExp();
+if (!exp || !exp.events || !exp.events.active) return null;
+const tpl = Ext.eventTemplate(exp.events.active.id);
+if (!tpl) return null;
+return { active: exp.events.active, tpl: tpl };
+}
+// Aggregate model: one pass over the map rebuilds all modifiers.
+function recomputeMods() {
+const exp = Ext.getExp();
+const zc = window.ZC;
+if (!exp || !zc) return;
+const tiles = zc.getState().tiles;
+const eco = { air: 0, water: 0, noise: 0, green: 0, score: 100 };
+const comp = { housing: 0, jobs: 0, health: 0, fun: 0, services: 0, eco: 0 };
+let emAir = 0, emWater = 0, emNoise = 0, clAir = 0, clWater = 0, clNoise = 0;
+let greenPts = 0, pop = 0, jobs = 0;
+const houses = [], hosp = [], fun = [], serv = [];
+for (let i = 0; i < tiles.length; i++) {
+const t = tiles[i];
+if (!t) continue;
+const x = i % N;
+const y = (i - x) / N;
+const e = ECOLOGY.emissions[t];
+if (e) { emAir += e.air || 0; emWater += e.water || 0; emNoise += e.noise || 0; }
+const c = ECOLOGY.cleaning[t];
+if (c) { clAir += c.air || 0; clWater += c.water || 0; clNoise += c.noise || 0; }
+const g = ECOLOGY.green[t];
+if (g) greenPts += g;
+const b = BUILDINGS[t];
+if (b) { pop += b.pop || 0; jobs += b.jobs || 0; }
+if (t === 'house' || t === 'apartment') houses.push(x, y);
+else if (t === 'hospital') hosp.push(x, y);
+else if (t === 'park' || t === 'cafe') fun.push(x, y);
+else if (t === 'shop' || t === 'school') serv.push(x, y);
+}
+const green = clamp(Math.round(greenPts * ECOLOGY.greenScale), 0, 100);
+const div = 1 + Math.min(greenPts, 120) * ECOLOGY.greenDivisor;
+eco.green = green;
+eco.air = clamp(Math.round(Math.max(0, emAir - clAir) * ECOLOGY.scale.air / div), 0, 100);
+eco.water = clamp(Math.round(Math.max(0, emWater - clWater) * ECOLOGY.scale.water / div), 0, 100);
+eco.noise = clamp(Math.round(Math.max(0, emNoise - clNoise) * ECOLOGY.scale.noise / div), 0, 100);
+eco.score = clamp(Math.round(
+HAPPINESS.ecoScoreBase - eco.air * ECOLOGY.score.air - eco.water * ECOLOGY.score.water -
+eco.noise * ECOLOGY.score.noise + eco.green * ECOLOGY.score.green
+), 0, 100);
+const W = HAPPINESS.weights;
+if (pop > 0) {
+comp.housing = W.housing;
+comp.jobs = W.jobs * (jobs > 0 ? Math.min(1, jobs / pop) : 0);
+comp.health = W.health * shareNear(houses, hosp, HAPPINESS.radii.health);
+comp.fun = W.fun * shareNear(houses, fun, HAPPINESS.radii.fun);
+comp.services = W.services * shareNear(houses, serv, HAPPINESS.radii.services);
+}
+comp.eco = W.eco * eco.score / 100;
+let happiness = comp.housing + comp.jobs + comp.health + comp.fun + comp.services + comp.eco;
+let evIncome = 1, market = 1, harvestBonus = 0, grow = 1, demand = null, evHappy = 0;
+const ae = activeEvent();
+if (ae) {
+const ef = ae.tpl.effect || {};
+if (ef.happiness) evHappy += ef.happiness;
+if (ef.incomeMult) evIncome *= ef.incomeMult;
+if (ef.marketMult) market *= ef.marketMult;
+if (ef.harvestBonus) harvestBonus += ef.harvestBonus;
+if (ef.growMult) grow *= ef.growMult;
+if (ef.demandMult) demand = { product: ae.active.product, mult: ef.demandMult };
+}
+happiness = clamp(Math.round(happiness + evHappy), 0, 100);
+const attractiveness = clamp(Math.round(happiness * 0.7 + green * 0.3 + (exp.rep || 0) * 2), 0, 100);
+mods.eco = eco;
+mods.components = comp;
+mods.eventHappiness = evHappy;
+mods.happiness = happiness;
+mods.attractiveness = attractiveness;
+mods.eventIncomeMult = evIncome;
+mods.marketMult = market;
+mods.harvestBonus = harvestBonus;
+mods.growMult = grow;
+mods.demand = demand;
+mods.incomeMult = clamp((1 + (happiness - 50) * HAPPINESS.incomePerPoint) * evIncome, 0.5, 1.6);
+mods.popMult = clamp(1 + (happiness - 50) * HAPPINESS.popPerPoint, 0.7, 1.3);
+}
+Ext.recomputeMods = recomputeMods;
+function descText(tpl, active) {
+if (tpl.id === 'demand' && active.product && RESOURCES[active.product]) {
+return tpl.desc.replace('{product}', RESOURCES[active.product].name.toLowerCase());
+}
+return tpl.desc;
+}
+function hasTile(tiles, type) {
+for (let i = 0; i < tiles.length; i++) if (tiles[i] === type) return true;
+return false;
+}
+function canStartEvent(tpl, level, tiles) {
+if (tpl.level > level) return false;
+if (tpl.require && tpl.require.tile && !hasTile(tiles, tpl.require.tile)) return false;
+return true;
+}
+function pickDemandProduct(level) {
+const pool = EVENTS.demandProducts.filter(function (p) { return (EVENTS.demandLevels[p] || 1) <= level; });
+return pool.length ? pool[Math.floor(Math.random() * pool.length)] : 'wheat';
+}
+function startActive(now, tpl, product, silent) {
+const exp = Ext.getExp();
+const zc = window.ZC;
+const active = { id: tpl.id, startedAt: now, endsAt: now + tpl.durationMs, product: product || null };
+if (tpl.effect && tpl.effect.demandMult && !active.product) active.product = pickDemandProduct(zc.getLevel());
+exp.events.active = active;
+recomputeMods();
+if (!silent) {
+zc.showToast('Событие: ' + tpl.name + '. ' + descText(tpl, active));
+zc.scheduleSave();
+}
+return active;
+}
+function startEvent(now, silent) {
+const zc = window.ZC;
+const level = zc.getLevel();
+const tiles = zc.getState().tiles;
+const pool = EVENTS.templates.filter(function (t) { return canStartEvent(t, level, tiles); });
+if (!pool.length) return null;
+const tpl = pool[Math.floor(Math.random() * pool.length)];
+return startActive(now, tpl, null, silent);
+}
+function finishEvent(active, now, report) {
+const exp = Ext.getExp();
+const zc = window.ZC;
+const tpl = Ext.eventTemplate(active.id);
+exp.events.lastEndAt = active.endsAt || now;
+exp.events.active = null;
+if (tpl && tpl.reward) {
+if (tpl.reward.money) zc.addMoney(tpl.reward.money);
+if (tpl.reward.xp) zc.addXp(tpl.reward.xp);
+if (report) report.eventRewards.push({ name: tpl.name, money: tpl.reward.money || 0, xp: tpl.reward.xp || 0 });
+}
+if (report) report.eventsEnded.push(tpl ? tpl.name : active.id);
+return tpl;
+}
+// Event timers while the game is running. At most one event is active.
+function tick(now) {
+const exp = Ext.getExp();
+const zc = window.ZC;
+if (!exp || !zc) return;
+const ev = exp.events;
+let changed = false;
+if (ev.active && now >= ev.active.endsAt) {
+const tpl = finishEvent(ev.active, now, null);
+let reward = '';
+if (tpl && tpl.reward) {
+const parts = [];
+if (tpl.reward.money) parts.push('+' + fmt(tpl.reward.money) + ' монет');
+if (tpl.reward.xp) parts.push('+' + tpl.reward.xp + ' XP');
+if (parts.length) reward = ' (' + parts.join(', ') + ')';
+}
+zc.showToast('Событие завершилось: ' + (tpl ? tpl.name : '') + reward);
+changed = true;
+}
+if (!ev.active) {
+if (!ev.nextCheckAt) ev.nextCheckAt = now + EVENTS.firstDelayMs;
+if (!ev.lastEndAt) ev.lastEndAt = now - EVENTS.minGapMs;
+if (now >= ev.nextCheckAt) {
+ev.nextCheckAt = now + Math.round(EVENTS.checkMs * (0.75 + Math.random() * 0.5));
+const gapOk = now - ev.lastEndAt >= EVENTS.minGapMs;
+if (gapOk && Math.random() < EVENTS.chance) {
+if (startEvent(now, false)) changed = true;
+}
+}
+}
+if (changed) {
+recomputeMods();
+if (typeof zc.recalc === 'function') zc.recalc();
+else zc.scheduleSave();
+}
+}
+// Events that ended while the game was closed; no new events start offline.
+function offline(now, report) {
+const exp = Ext.getExp();
+const ev = exp.events;
+if (ev.active && now >= ev.active.endsAt) {
+finishEvent(ev.active, now, report);
+}
+if (!ev.nextCheckAt || ev.nextCheckAt < now) ev.nextCheckAt = now + EVENTS.firstDelayMs;
+if (!ev.lastEndAt) ev.lastEndAt = now - EVENTS.minGapMs;
+if (ev.active && ev.active.endsAt > now + EVENTS.templates.length * 3600000) {
+// broken timestamp: drop the event instead of freezing it forever
+ev.active = null;
+}
+recomputeMods();
+}
+const ANIMAL_SPOTS = {
+chicken: [[4, 18], [15, 21], [21, 14]],
+cow: [[3, 15], [15, 16]],
+pig: [[4, 17], [16, 18]],
+sheep: [[3, 16], [16, 17]],
+};
+// Lit windows of every building at night (pixel offsets inside a 32x32 tile).
+const LIGHT_WINDOWS = {
+house: [[9, 16, 4, 4], [19, 16, 4, 4]],
+apartment: [[7, 15, 5, 4], [14, 15, 5, 4], [21, 15, 5, 4], [7, 20, 5, 4], [14, 20, 5, 4], [21, 20, 5, 4]],
+shop: [[8, 18, 5, 4], [18, 18, 5, 4]],
+cafe: [[8, 18, 5, 4], [18, 18, 5, 4]],
+school: [[8, 18, 5, 4], [18, 18, 5, 4]],
+hospital: [[8, 18, 5, 4], [18, 18, 5, 4]],
+factory: [[16, 20, 3, 3], [22, 20, 3, 3]],
+bakery: [[7, 20, 4, 4], [20, 20, 4, 4]],
+dairy: [[8, 17, 3, 3], [14, 17, 3, 3]],
+textile: [[7, 18, 3, 3], [15, 18, 3, 3], [23, 18, 3, 3]],
+mill: [[15, 16, 3, 3]],
+sawmill: [[10, 22, 3, 3]],
+treatment: [[7, 12, 3, 3]],
+coop: [[8, 15, 2, 2]],
+cowshed: [[22, 21, 4, 3]],
+sheepfold: [[8, 15, 2, 2]],
+powerplant: [[10, 20, 4, 3], [18, 20, 4, 3]],
+};
+function drawBar(ctx, x, y, w, p, col) {
+p = clamp(p, 0, 1);
+ctx.fillStyle = 'rgba(20, 14, 9, 0.85)';
+ctx.fillRect(x - 1, y - 1, w + 2, 5);
+ctx.fillStyle = col;
+ctx.fillRect(x, y, Math.max(1, Math.round(w * p)), 3);
+}
+function drawMark(ctx, x, y, col) {
+ctx.fillStyle = '#140f0b';
+ctx.fillRect(x - 1, y - 1, 7, 7);
+ctx.fillStyle = col;
+ctx.fillRect(x, y, 5, 5);
+ctx.fillStyle = '#fff8d8';
+ctx.fillRect(x + 1, y + 1, 1, 1);
+}
+function drawLights(ctx, t, x, y, night, cell, now) {
+const w = LIGHT_WINDOWS[t];
+if (!w) return;
+const flick = reducedMotion ? 1 : (0.85 + 0.15 * Math.sin((now + cell * 97) / 700));
+const a = clamp(night * 0.9 * flick, 0, 0.92).toFixed(2);
+ctx.fillStyle = 'rgba(255, 214, 110, ' + a + ')';
+for (let i = 0; i < w.length; i++) ctx.fillRect(x + w[i][0], y + w[i][1], w[i][2], w[i][3]);
+}
+// Called inside the world transform: crops, animals, work bars and night lights.
+function drawWorld(ctx, time, gx0, gy0, gx1, gy1) {
+const exp = Ext.getExp();
+const zc = window.ZC;
+if (!exp || !zc) return;
+const tiles = zc.getState().tiles;
+const now = nowMs();
+const night = dayNightOn() ? dayInfo(now).night : 0;
+const crops = Sprites.crops || {};
+const animals = Sprites.animals || {};
+for (let gy = gy0; gy <= gy1; gy++) {
+for (let gx = gx0; gx <= gx1; gx++) {
+const cell = gy * N + gx;
+const t = tiles[cell];
+if (!t) continue;
+const x = gx * T, y = gy * T;
+if (t === 'field') {
+const fi = Ext.fieldInfo(cell, now);
+if (fi) {
+const arr = crops[fi.crop];
+if (arr && arr[fi.stage]) {
+const bob = fi.ready && !reducedMotion ? Math.round(Math.sin((time + cell * 37) / 260)) : 0;
+ctx.drawImage(arr[fi.stage], x, y + bob);
+}
+if (fi.ready) {
+const sy = y + 2 + (reducedMotion ? 0 : Math.round(Math.sin((time + cell * 53) / 240)));
+ctx.fillStyle = '#fff3a8';
+ctx.fillRect(x + 26, sy, 3, 3);
+ctx.fillStyle = '#fffdf0';
+ctx.fillRect(x + 27, sy + 1, 1, 1);
+}
+}
+} else if (ANIMALS[t]) {
+const def = ANIMALS[t];
+const a = exp.animals[cell];
+const sp = animals[def.animal];
+if (a && sp) {
+const spots = ANIMAL_SPOTS[def.animal] || [[5, 16], [16, 17]];
+const n = Math.min(def.count, spots.length);
+for (let k = 0; k < n; k++) {
+const bob = reducedMotion ? 0 : Math.round(Math.sin((time + cell * 29 + k * 90) / 320));
+const step = reducedMotion ? 0 : (Math.sin((time + cell * 17 + k * 41) / 900) > 0.5 ? 1 : 0);
+ctx.drawImage(sp, x + spots[k][0] + step, y + spots[k][1] + bob);
+}
+if (a.cycleEnd) {
+const left = Math.max(0, a.cycleEnd - now);
+drawBar(ctx, x + 5, y + 28, 22, 1 - left / def.cycleMs, '#8fe08f');
+} else if (a.feed < def.feed && a.ready + def.yield <= def.readyCap) {
+drawMark(ctx, x + 25, y + 3, '#ff8a6a');
+}
+if (a.ready > 0) drawMark(ctx, x + 3, y + 3, '#ffe27a');
+}
+} else if (Ext.isProdTile(t)) {
+const p = exp.prod[cell];
+if (p) {
+if (p.current && RECIPES[p.current.r]) {
+const rec = RECIPES[p.current.r];
+const left = Math.max(0, p.current.endAt - now);
+drawBar(ctx, x + 5, y + 28, 22, 1 - left / rec.timeMs, '#8fd3ff');
+}
+if (Ext.prodReadyTotal(p) > 0) drawMark(ctx, x + 25, y + 3, '#ffe27a');
+else if (!p.current && p.queue.length) drawMark(ctx, x + 25, y + 3, '#ff8a6a');
+}
+}
+if (night > 0.15) drawLights(ctx, t, x, y, night, cell, now);
+}
+}
+}
+// Full-screen day and night tint, drawn after the world transform is restored.
+function drawScreen(ctx, view) {
+const exp = Ext.getExp();
+if (!exp || !dayNightOn()) return;
+const di = dayInfo(nowMs());
+if (di.night > 0.01) {
+ctx.fillStyle = 'rgba(10, 18, 52, ' + (DAY_NIGHT.nightAlpha * di.night).toFixed(3) + ')';
+ctx.fillRect(0, 0, view.w, view.h);
+}
+if (di.warm > 0.01) {
+ctx.fillStyle = 'rgba(255, 130, 50, ' + (DAY_NIGHT.duskAlpha * di.warm).toFixed(3) + ')';
+ctx.fillRect(0, 0, view.w, view.h);
+}
+}
+// Debug / test helper: starts an event by id immediately.
+function startEventById(id, product) {
+const tpl = Ext.eventTemplate(id);
+const exp = Ext.getExp();
+if (!tpl || !exp) return null;
+return startActive(nowMs(), tpl, product || null, true);
+}
+Ext.tick = tick;
+Ext.offline = offline;
+Ext.eventDesc = descText;
+Ext.drawWorld = drawWorld;
+Ext.drawScreen = drawScreen;
+Ext.dayInfo = dayInfo;
+Ext.dayNightOn = dayNightOn;
+Ext.setDayNight = setDayNight;
+Ext.startEventById = startEventById;
+Ext.setTimeOffset = setTimeOffset;
+Ext.isReducedMotion = function () { return reducedMotion; };
+})();
+'use strict';
+(function () {
+const Ext = window.ZCExtras;
+if (!Ext) return;
+const City = window.ZCExtrasCity;
+const Sprites = window.Sprites;
+const fmt = Ext.fmt;
+const fmtTime = Ext.fmtTime;
+const hubModal = document.getElementById('hub-modal');
+const hubTabsEl = document.getElementById('hub-tabs');
+const hubBody = document.getElementById('hub-body');
+const hubBtn = document.getElementById('hub-btn');
+const hubAlert = document.getElementById('hub-alert');
+const bldModal = document.getElementById('bld-modal');
+const bldTitle = document.getElementById('bld-title');
+const bldBody = document.getElementById('bld-body');
+const offlineModal = document.getElementById('offline-modal');
+const offlineBody = document.getElementById('offline-body');
+const lifeModal = document.getElementById('life-modal');
+const levelsModal = document.getElementById('levels-modal');
+const econModal = document.getElementById('econ-modal');
+let tab = 'farm';
+let bldCell = -1;
+let lastRender = 0;
+let offlineShown = false;
+const TABS = [
+{ id: 'farm', name: 'Ферма' },
+{ id: 'stock', name: 'Склад' },
+{ id: 'prod', name: 'Производство' },
+{ id: 'orders', name: 'Заказы' },
+{ id: 'market', name: 'Рынок' },
+{ id: 'quests', name: 'Задания' },
+{ id: 'events', name: 'События' },
+{ id: 'eco', name: 'Город' },
+];
+function esc(s) {
+return String(s).replace(/[&<>"]/g, function (c) {
+return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+});
+}
+function ico(res) {
+return '<canvas class="hx-ico" data-ico="' + res + '" width="16" height="16"></canvas>';
+}
+function money(n) { return fmt(n) + ' монет'; }
+function toast(msg) { if (window.ZC) window.ZC.showToast(msg); }
+function paintIcons(root) {
+if (!root) return;
+root.querySelectorAll('canvas[data-ico]').forEach(function (c) {
+const sp = Sprites.res && Sprites.res[c.dataset.ico];
+if (!sp) return;
+const x = c.getContext('2d');
+x.imageSmoothingEnabled = false;
+x.clearRect(0, 0, c.width, c.height);
+x.drawImage(sp, 0, 0);
+});
+}
+function renderFarm() {
+const exp = Ext.getExp();
+const st = Ext.statusSummary();
+const now = window.ZCTime.now();
+const level = window.ZC.getLevel();
+let h = '';
+h += '<div class="hx-card">' +
+'<div class="hx-head"><span class="hx-name">Поля и урожай</span><span class="hx-pill">готово: ' + st.readyFields + '</span></div>' +
+'<div class="hx-sub">Растёт: ' + st.growingFields + ' · готово к сбору: ' + st.readyFields + ' · пустых: ' + st.emptyFields + '. Выберите семена во вкладке «Ферма» внизу и нажмите на поле или проведите пальцем по нескольким полям.</div>' +
+'<div class="hx-actions">' +
+'<button type="button" class="hx-btn small" data-act="build-tool:field">Построить поле (15)</button>' +
+'<button type="button" class="hx-btn small gold" data-act="harvest-all"' + (st.readyFields ? '' : ' disabled') + '>Собрать всё готовое</button>' +
+'</div></div>';
+h += '<div class="hx-card"><div class="hx-head"><span class="hx-name">Культуры</span></div><div class="hx-list">';
+CROP_ORDER.forEach(function (id) {
+const c = CROPS[id];
+const locked = c.level > level;
+let planted = 0;
+Object.keys(exp.fields).forEach(function (k) { if (exp.fields[k].crop === id) planted++; });
+h += '<div class="hx-item">' + ico(id) +
+'<div class="hx-item-main"><div class="hx-item-name">' + esc(c.name) + (planted ? ' <span class="hx-pill">' + planted + ' на полях</span>' : '') + '</div>' +
+'<div class="hx-sub">Рост: ' + c.time + ' · урожай: ' + c.yield + ' шт. · цена продажи ' + c.sell + ' · семена ' + c.seedCost + '</div></div>' +
+(locked
+? '<button type="button" class="hx-btn small" disabled>Ур. ' + c.level + '</button>'
+: '<button type="button" class="hx-btn small" data-act="seed:' + id + '">Посадить</button>') +
+'</div>';
+});
+h += '</div></div>';
+const cells = Object.keys(exp.animals).map(Number);
+h += '<div class="hx-card"><div class="hx-head"><span class="hx-name">Животные</span><span class="hx-pill">корм в складе: ' + (exp.inv.feed || 0) + '</span></div>' +
+'<div class="hx-sub">' + (cells.length
+? 'Готово продукции: ' + st.animalReady + ' · работают: ' + st.animalBusy + ' · ждут корм: ' + st.animalHungry
+: 'Животноводческих зданий пока нет. Курятник откроется на уровне 2, коровник — на 3.') + '</div>' +
+'<div class="hx-actions">' +
+'<button type="button" class="hx-btn small" data-act="feed-all"' + (cells.length ? '' : ' disabled') + '>Покормить всех</button>' +
+'<button type="button" class="hx-btn small gold" data-act="collect-animals-all"' + (st.animalReady ? '' : ' disabled') + '>Собрать всю продукцию</button>' +
+'</div>';
+if (cells.length) {
+h += '<div class="hx-list">';
+cells.forEach(function (cell) {
+const t = window.ZC.getState().tiles[cell];
+const def = ANIMALS[t];
+const a = exp.animals[cell];
+if (!def || !a) return;
+const status = a.cycleEnd
+? 'работают · ' + fmtTime(Math.max(0, a.cycleEnd - now))
+: (a.feed >= def.feed ? 'готовы начать' : 'нужен корм');
+h += '<div class="hx-item">' + ico(def.product) +
+'<div class="hx-item-main"><div class="hx-item-name">' + esc(def.name) + '</div>' +
+'<div class="hx-sub">Корм: ' + a.feed + '/' + ANIMAL_FEED_CAP + ' · готово: ' + a.ready + ' · ' + status + '</div></div>' +
+'<div class="hx-actions">' +
+'<button type="button" class="hx-btn small" data-act="feed:' + cell + '">Покормить</button>' +
+'<button type="button" class="hx-btn small gold" data-act="collect-animal:' + cell + '"' + (a.ready > 0 ? '' : ' disabled') + '>Собрать</button>' +
+'</div></div>';
+});
+h += '</div>';
+}
+h += '</div>';
+return h;
+}
+function renderStock() {
+const exp = Ext.getExp();
+const used = Ext.invUsed();
+const cap = Ext.invCap();
+const pct = Math.round(used / cap * 100);
+const info = Ext.upgradeInfo();
+const reason = Ext.upgradeBlockReason();
+let h = '<div class="hx-card">' +
+'<div class="hx-head"><span class="hx-name">Склад · уровень ' + exp.whLevel + '</span><span class="hx-pill">' + used + ' / ' + cap + ' мест</span></div>' +
+'<div class="hx-bar"><i style="width:' + Math.min(100, pct) + '%"></i></div>' +
+'<div class="hx-sub">Каждый товар занимает своё число мест. Когда склад заполнен, урожай и товар не пропадают: они остаются на полях и в зданиях, пока не освободится место.</div>';
+if (info) {
+const mats = Object.keys(info.mats).map(function (r) {
+const have = exp.inv[r] || 0;
+return esc(RESOURCES[r].name) + ' ' + have + '/' + info.mats[r];
+});
+h += '<div class="hx-sub">Улучшение до уровня ' + info.level + ': +' + (info.cap - cap) + ' мест · ' + money(info.cost) + (mats.length ? ' · ' + mats.join(', ') : '') + '</div>' +
+'<div class="hx-actions"><button type="button" class="hx-btn gold" data-act="wh-up"' + (reason ? ' disabled' : '') + '>' + (reason || 'Улучшить склад') + '</button></div>';
+} else {
+h += '<div class="hx-sub">Склад максимального уровня.</div>';
+}
+h += '</div>';
+let any = false;
+['agro', 'prod', 'build'].forEach(function (cat) {
+const rows = RESOURCE_ORDER.filter(function (r) { return RESOURCES[r].cat === cat && (exp.inv[r] || 0) > 0; });
+if (!rows.length) return;
+any = true;
+h += '<div class="hx-card"><div class="hx-head"><span class="hx-name">' + RES_CAT_NAMES[cat] + '</span></div><div class="hx-list">';
+rows.forEach(function (r) {
+const d = RESOURCES[r];
+const q = exp.inv[r];
+h += '<div class="hx-item">' + ico(r) +
+'<div class="hx-item-main"><div class="hx-item-name">' + esc(d.name) + '</div><div class="hx-sub">Займёт ' + (d.space * q) + ' мест</div></div>' +
+'<div class="hx-qty">' + q + '</div></div>';
+});
+h += '</div></div>';
+});
+if (!any) h += '<div class="hx-card"><div class="hx-sub">Склад пуст. Соберите урожай, продукцию животных или товар из цехов.</div></div>';
+return h;
+}
+function renderProd() {
+const exp = Ext.getExp();
+const st = Ext.statusSummary();
+const cells = Object.keys(exp.prod).map(Number);
+const now = window.ZCTime.now();
+let h = '<div class="hx-card"><div class="hx-head"><span class="hx-name">Производство</span><span class="hx-pill">готово: ' + st.prodReady + '</span></div>' +
+'<div class="hx-sub">' + (cells.length
+? 'Работает цехов: ' + st.prodBusy + ' из ' + cells.length + '. Нажмите на здание на карте или на «Управление», чтобы открыть его окно.'
+: 'Производственных зданий пока нет. Мельница откроется на уровне 2, пекарня — на 3.') + '</div>' +
+'<div class="hx-actions"><button type="button" class="hx-btn gold" data-act="collect-prod-all"' + (st.prodReady ? '' : ' disabled') + '>Забрать всё готовое</button></div></div>';
+cells.forEach(function (cell) {
+const t = window.ZC.getState().tiles[cell];
+const p = exp.prod[cell];
+const b = BUILDINGS[t];
+if (!b || !p) return;
+let status;
+if (p.current && RECIPES[p.current.r]) {
+const rec = RECIPES[p.current.r];
+status = 'готовится ' + rec.name + ': ' + fmtTime(Math.max(0, p.current.endAt - now));
+} else if (p.queue.length) {
+status = 'ждёт ресурсы для очереди';
+} else {
+status = 'свободно';
+}
+const ready = Ext.prodReadyTotal(p);
+const readyText = Object.keys(p.ready).map(function (r) { return RESOURCES[r].name + ' ×' + p.ready[r]; }).join(', ');
+h += '<div class="hx-item"><div class="hx-item-main"><div class="hx-item-name">' + esc(b.name) + (ready ? ' <span class="hx-pill">готово: ' + ready + '</span>' : '') + '</div>' +
+'<div class="hx-sub">' + esc(status) + (readyText ? ' · ' + esc(readyText) : '') + ' · очередь: ' + p.queue.length + '</div></div>' +
+'<div class="hx-actions">' +
+'<button type="button" class="hx-btn small" data-act="open-building:' + cell + '">Управление</button>' +
+'<button type="button" class="hx-btn small gold" data-act="collect-prod:' + cell + '"' + (ready ? '' : ' disabled') + '>Забрать</button>' +
+'</div></div>';
+});
+return h;
+}
+function renderOrders() {
+const exp = Ext.getExp();
+const now = window.ZCTime.now();
+let h = '<div class="hx-card"><div class="hx-head"><span class="hx-name">Доска заказов</span><span class="hx-pill">репутация: ' + (exp.rep || 0) + '</span></div>' +
+'<div class="hx-sub">Заказы появляются по уровню города. За выполнение дают монеты, опыт, репутацию и иногда материалы. Всего выполнено: ' + (exp.counters.orders || 0) + '.</div></div>';
+if (!exp.orders.list.length) {
+h += '<div class="hx-card"><div class="hx-sub">Сейчас заказов нет. Новый может появиться через ' + fmtTime(Math.max(0, exp.orders.nextAt - now)) + '.</div></div>';
+return h;
+}
+exp.orders.list.forEach(function (o) {
+const tpl = Ext.orderTemplate(o.tid);
+if (!tpl) return;
+const rw = Ext.orderReward(o);
+const ok = Ext.canFulfill(o);
+let needs = '';
+Object.keys(o.need).forEach(function (r) {
+const have = exp.inv[r] || 0;
+const need = o.need[r];
+needs += '<span class="hx-need ' + (have >= need ? 'ok' : 'bad') + '">' + ico(r) + ' ' + esc(RESOURCES[r].name) + ' ' + Math.min(have, need) + '/' + need + '</span>';
+});
+const rewardParts = ['+' + fmt(rw.money) + ' монет'];
+if (rw.xp) rewardParts.push('+' + rw.xp + ' XP');
+if (rw.rep) rewardParts.push('+' + rw.rep + ' реп.');
+if (rw.mat) rewardParts.push(esc(RESOURCES[rw.mat].name) + ' ×' + rw.matQty);
+h += '<div class="hx-card"><div class="hx-head"><span class="hx-name">' + esc(tpl.title) + '</span><span class="hx-pill' + (o.expiresAt - now < 120000 ? ' hx-bad' : '') + '">' + fmtTime(Math.max(0, o.expiresAt - now)) + '</span></div>' +
+'<div class="hx-needs">' + needs + '</div>' +
+'<div class="hx-sub">Награда: ' + rewardParts.join(' · ') + '</div>' +
+'<div class="hx-actions"><button type="button" class="hx-btn gold" data-act="order:' + esc(o.oid) + '"' + (ok ? '' : ' disabled') + '>' + (ok ? 'Выполнить' : 'Не хватает товара') + '</button></div></div>';
+});
+return h;
+}
+function renderMarket() {
+const exp = Ext.getExp();
+const mult = Ext.getMods().marketMult || 1;
+let h = '<div class="hx-card"><div class="hx-head"><span class="hx-name">Рынок</span><span class="hx-pill">монет: ' + fmt(window.ZC.getState().money) + '</span></div>' +
+'<div class="hx-sub">Продавайте выращенное и произведённое. Древесину, корм, камень и металл можно купить для производства и улучшений.' +
+(mult !== 1 ? ' Сейчас цены продажи ×' + mult.toFixed(2) + '.' : '') + '</div></div>';
+let any = false;
+RESOURCE_ORDER.forEach(function (r) {
+const d = RESOURCES[r];
+const q = exp.inv[r] || 0;
+if (q <= 0 && !d.buy) return;
+any = true;
+let btns = '';
+if (q > 0) {
+btns += '<button type="button" class="hx-btn small" data-act="sell:' + r + ':1">Продать 1</button>' +
+'<button type="button" class="hx-btn small gold" data-act="sell:' + r + ':all">Продать всё (' + fmt(Ext.sellPrice(r) * q) + ')</button>';
+}
+if (d.buy) {
+btns += '<button type="button" class="hx-btn small" data-act="buy:' + r + ':1">Купить 1 (' + Ext.buyCost(r, 1) + ')</button>' +
+'<button type="button" class="hx-btn small" data-act="buy:' + r + ':10">Купить 10 (' + Ext.buyCost(r, 10) + ')</button>';
+}
+h += '<div class="hx-item">' + ico(r) +
+'<div class="hx-item-main"><div class="hx-item-name">' + esc(d.name) + '</div>' +
+'<div class="hx-sub">В складе: ' + q + ' · продажа: ' + Ext.sellPrice(r) + (d.buy ? ' · покупка: ' + Ext.buyCost(r, 1) : '') + '</div></div>' +
+'<div class="hx-actions">' + btns + '</div></div>';
+});
+if (!any) h += '<div class="hx-card"><div class="hx-sub">На рынке пока нечего продавать и покупать.</div></div>';
+return h;
+}
+function renderQuests() {
+const exp = Ext.getExp();
+const list = Ext.visibleQuests();
+const claimedCount = Object.keys(exp.quests.claimed).length;
+let h = '<div class="hx-card"><div class="hx-head"><span class="hx-name">Задания города</span><span class="hx-pill">выполнено: ' + claimedCount + '</span></div>' +
+'<div class="hx-sub">Новые задания появляются по мере развития города. Награду можно получить один раз.</div></div>';
+if (!list.length) {
+h += '<div class="hx-card"><div class="hx-sub">Все доступные задания выполнены. Новые откроются на следующих уровнях города.</div></div>';
+return h;
+}
+list.forEach(function (v) {
+const q = v.q;
+const pct = Math.round(v.progress / q.goal * 100);
+const rw = q.reward || {};
+const parts = [];
+if (rw.money) parts.push('+' + fmt(rw.money) + ' монет');
+if (rw.xp) parts.push('+' + rw.xp + ' XP');
+if (rw.rep) parts.push('+' + rw.rep + ' реп.');
+if (rw.res) Object.keys(rw.res).forEach(function (r) { parts.push(esc(RESOURCES[r].name) + ' ×' + rw.res[r]); });
+h += '<div class="hx-card"><div class="hx-head"><span class="hx-name">' + esc(q.title) + '</span><span class="hx-pill' + (v.done ? ' hx-ok' : '') + '">' + v.progress + ' / ' + q.goal + '</span></div>' +
+'<div class="hx-sub">' + esc(q.desc) + '</div>' +
+'<div class="hx-bar"><i style="width:' + pct + '%"></i></div>' +
+'<div class="hx-sub">Награда: ' + parts.join(' · ') + '</div>' +
+'<div class="hx-actions"><button type="button" class="hx-btn' + (v.done ? ' gold' : '') + '" data-act="quest:' + q.id + '"' + (v.done ? '' : ' disabled') + '>' + (v.done ? 'Получить награду' : 'В процессе') + '</button></div></div>';
+});
+return h;
+}
+function renderEvents() {
+const exp = Ext.getExp();
+const level = window.ZC.getLevel();
+const tiles = window.ZC.getState().tiles;
+const now = window.ZCTime.now();
+const ev = exp.events;
+let h = '';
+if (ev.active) {
+const tpl = Ext.eventTemplate(ev.active.id);
+if (tpl) {
+h += '<div class="hx-card"><div class="hx-head"><span class="hx-name">' + esc(tpl.name) + '</span><span class="hx-pill">' + fmtTime(Math.max(0, ev.active.endsAt - now)) + '</span></div>' +
+'<div class="hx-sub">' + esc(Ext.eventDesc ? Ext.eventDesc(tpl, ev.active) : tpl.desc) + '</div></div>';
+}
+} else {
+h += '<div class="hx-card"><div class="hx-head"><span class="hx-name">Сейчас событий нет</span></div>' +
+'<div class="hx-sub">События случаются время от времени, когда город развивается. Одно событие идёт за раз, между ними есть пауза. Следующая проверка скоро.</div></div>';
+}
+h += '<div class="hx-card"><div class="hx-head"><span class="hx-name">Возможные события</span></div><div class="hx-list">';
+EVENTS.templates.forEach(function (tpl) {
+const tile = tpl.require && tpl.require.tile;
+const title = tpl.id === 'demand' ? tpl.name + ' на товар' : tpl.name;
+const ok = tpl.level <= level && (!tile || tiles.indexOf(tile) >= 0);
+const cond = 'Уровень ' + tpl.level + (tile ? ' · нужна ' + (BUILDINGS[tile] ? BUILDINGS[tile].name.toLowerCase() : tile) : '');
+h += '<div class="hx-item"><div class="hx-item-main"><div class="hx-item-name">' + esc(title) + '</div>' +
+'<div class="hx-sub">' + esc(tpl.desc.replace('{product}', 'выбранный товар')) + '</div>' +
+'<div class="hx-sub">' + esc(cond) + ' · длительность ' + fmtTime(tpl.durationMs) + '</div></div>' +
+'<span class="hx-pill' + (ok ? ' hx-ok' : '') + '">' + (ok ? 'доступно' : 'закрыто') + '</span></div>';
+});
+h += '</div></div>';
+return h;
+}
+function renderEco() {
+const exp = Ext.getExp();
+const mods = Ext.getMods();
+const di = City && City.dayInfo ? City.dayInfo(window.ZCTime.now()) : { night: 0, warm: 0, label: 'День' };
+const on = City && City.dayNightOn ? City.dayNightOn() : true;
+function metric(label, val, badHigh) {
+const pct = Math.max(0, Math.min(100, Math.round(val)));
+let col = '#8fe08f';
+if (badHigh) col = pct > 60 ? '#ff8a6a' : (pct > 30 ? '#f2c14e' : '#8fe08f');
+return '<div class="hx-metric"><div class="hx-metric-head"><span>' + label + '</span><b>' + pct + '</b></div>' +
+'<div class="hx-bar"><i style="width:' + pct + '%;background:' + col + '"></i></div></div>';
+}
+let h = '<div class="hx-card"><div class="hx-head"><span class="hx-name">Город</span><span class="hx-pill">' + esc(di.label) + '</span></div>' +
+metric('Счастье жителей', mods.happiness, false) +
+metric('Привлекательность', mods.attractiveness, false) +
+'<div class="hx-sub">Счастье влияет на доход города (±5%) и на число жителей (±10%). Репутация: ' + (exp.rep || 0) + '. ' +
+(mods.happiness >= 65 ? 'Жители довольны городом.' : (mods.happiness < 40 ? 'Жители недовольны: постройте парки, больницу и уменьшите загрязнение.' : 'Жители оценивают город средне.')) + '</div></div>';
+h += '<div class="hx-card"><div class="hx-head"><span class="hx-name">Экология</span></div>' +
+metric('Загрязнение воздуха', mods.eco.air, true) +
+metric('Загрязнение воды', mods.eco.water, true) +
+metric('Шум', mods.eco.noise, true) +
+metric('Озеленение', mods.eco.green, false) +
+'<div class="hx-sub">Заводы, электростанция, цеха, животноводство и дороги загрязняют город. Деревья, парки, поля и очистные сооружения улучшают экологию. Строить промышленность рядом с жильём не запрещено — просто следите за последствиями.</div></div>';
+const c = mods.components || {};
+const parts = [
+['Жильё', c.housing, HAPPINESS.weights.housing],
+['Работа', c.jobs, HAPPINESS.weights.jobs],
+['Здоровье', c.health, HAPPINESS.weights.health],
+['Развлечения', c.fun, HAPPINESS.weights.fun],
+['Услуги', c.services, HAPPINESS.weights.services],
+['Экология', c.eco, HAPPINESS.weights.eco],
+];
+h += '<div class="hx-card"><div class="hx-head"><span class="hx-name">Из чего складывается счастье</span></div>';
+parts.forEach(function (p) {
+h += '<div class="hx-sub hx-row"><span>' + p[0] + '</span><span>' + (p[1] || 0).toFixed(1) + ' / ' + p[2] + '</span></div>';
+});
+if (mods.eventHappiness) h += '<div class="hx-sub hx-row"><span>События</span><span>+' + mods.eventHappiness + '</span></div>';
+h += '</div>';
+h += '<div class="hx-card"><div class="hx-head"><span class="hx-name">Смена дня и ночи</span></div>' +
+'<div class="hx-row"><span class="hx-sub">Дневное, вечернее и ночное освещение; ночью светятся окна зданий</span>' +
+'<button type="button" class="life-switch' + (on ? ' on' : '') + '" data-act="daynight" role="switch" aria-checked="' + (on ? 'true' : 'false') + '" aria-label="Смена дня и ночи"><span></span></button></div></div>';
+return h;
+}
+function buildTabs() {
+hubTabsEl.innerHTML = '';
+TABS.forEach(function (t) {
+const b = document.createElement('button');
+b.type = 'button';
+b.className = 'hub-tab';
+b.dataset.tab = t.id;
+b.textContent = t.name;
+b.addEventListener('click', function () {
+tab = t.id;
+hubBody.scrollTop = 0;
+renderHub();
+});
+hubTabsEl.appendChild(b);
+});
+}
+function renderHub() {
+if (!hubModal || hubModal.hidden) return;
+let html = '';
+if (tab === 'farm') html = renderFarm();
+else if (tab === 'stock') html = renderStock();
+else if (tab === 'prod') html = renderProd();
+else if (tab === 'orders') html = renderOrders();
+else if (tab === 'market') html = renderMarket();
+else if (tab === 'quests') html = renderQuests();
+else if (tab === 'events') html = renderEvents();
+else html = renderEco();
+hubBody.innerHTML = html;
+paintIcons(hubBody);
+if (hubTabsEl) {
+hubTabsEl.querySelectorAll('.hub-tab').forEach(function (b) {
+b.classList.toggle('active', b.dataset.tab === tab);
+});
+}
+}
+function openHub(which) {
+if (which) tab = which;
+[lifeModal, levelsModal, econModal].forEach(function (m) { if (m) m.hidden = true; });
+if (bldModal) bldModal.hidden = true;
+bldCell = -1;
+if (!hubModal) return;
+hubModal.hidden = false;
+renderHub();
+}
+function closeHub() {
+if (hubModal) hubModal.hidden = true;
+}
+function toggleHub() {
+if (!hubModal) return;
+if (hubModal.hidden) openHub();
+else closeHub();
+}
+function needText(rid) {
+const rec = RECIPES[rid];
+return Object.keys(rec.in).map(function (r) { return RESOURCES[r].name + ' ' + rec.in[r]; }).join(', ');
+}
+function outText(rec) {
+return Object.keys(rec.out).map(function (r) { return RESOURCES[r].name + ' ' + rec.out[r]; }).join(', ');
+}
+function canQueueCheck(p, rec) {
+const exp = Ext.getExp();
+if (p.queue.length >= PRODUCTION.queueMax) return false;
+const need = {};
+p.queue.forEach(function (it) {
+const r2 = RECIPES[it.r];
+if (!r2) return;
+Object.keys(r2.in).forEach(function (k) { need[k] = (need[k] || 0) + r2.in[k]; });
+});
+Object.keys(rec.in).forEach(function (k) { need[k] = (need[k] || 0) + rec.in[k]; });
+return Object.keys(need).every(function (k) { return (exp.inv[k] || 0) >= need[k]; });
+}
+function renderBuilding() {
+if (bldCell < 0 || !bldModal) return;
+const tiles = window.ZC.getState().tiles;
+const t = tiles[bldCell];
+const exp = Ext.getExp();
+const now = window.ZCTime.now();
+let html = '';
+if (ANIMALS[t] && exp.animals[bldCell]) {
+const def = ANIMALS[t];
+const a = exp.animals[bldCell];
+bldTitle.textContent = def.name.toUpperCase();
+const busyLeft = a.cycleEnd ? Math.max(0, a.cycleEnd - now) : 0;
+let status;
+if (a.cycleEnd) status = 'Производство идёт: осталось ' + fmtTime(busyLeft);
+else if (a.ready + def.yield > def.readyCap) status = 'Место для продукции заполнено — соберите её';
+else if (a.feed >= def.feed) status = 'Готовы начать производство';
+else status = 'Нужен корм';
+const pct = a.cycleEnd ? Math.round((1 - busyLeft / def.cycleMs) * 100) : 0;
+html += '<div class="hx-card"><div class="hx-head"><span class="hx-name">' + esc(def.name) + '</span><span class="hx-pill">' + ico(def.product) + ' ' + esc(def.productName) + '</span></div>' +
+'<div class="hx-sub">' + esc(status) + '</div>' +
+(a.cycleEnd ? '<div class="hx-bar"><i style="width:' + Math.max(0, Math.min(100, pct)) + '%"></i></div>' : '') +
+'<div class="hx-sub">Корм в здании: ' + a.feed + ' / ' + ANIMAL_FEED_CAP + '. Один цикл: ' + def.feed + ' корма → ' + def.yield + ' ' + esc(def.productName.toLowerCase()) + ' за ' + fmtTime(def.cycleMs) + '.</div>' +
+'<div class="hx-sub">Готово продукции: <b>' + a.ready + '</b> / ' + def.readyCap + ' · корм в складе: ' + (exp.inv.feed || 0) + '</div>' +
+'<div class="hx-actions">' +
+'<button type="button" class="hx-btn" data-act="feed:' + bldCell + '">Покормить</button>' +
+'<button type="button" class="hx-btn gold" data-act="collect-animal:' + bldCell + '"' + (a.ready > 0 ? '' : ' disabled') + '>Собрать (' + a.ready + ')</button>' +
+'</div>' +
+'<div class="hx-sub">Без корма производство останавливается, но животные не погибают.</div></div>';
+} else if (Ext.isProdTile(t) && exp.prod[bldCell]) {
+const p = exp.prod[bldCell];
+const b = BUILDINGS[t];
+bldTitle.textContent = b.name.toUpperCase();
+html += '<div class="hx-card"><div class="hx-head"><span class="hx-name">' + esc(b.name) + '</span><span class="hx-pill">очередь: ' + p.queue.length + ' / ' + PRODUCTION.queueMax + '</span></div>';
+if (p.current && RECIPES[p.current.r]) {
+const rec = RECIPES[p.current.r];
+const left = Math.max(0, p.current.endAt - now);
+const pct = Math.round((1 - left / rec.timeMs) * 100);
+html += '<div class="hx-sub">Готовится: ' + esc(rec.name) + ' · осталось ' + fmtTime(left) + '</div>' +
+'<div class="hx-bar"><i style="width:' + Math.max(0, Math.min(100, pct)) + '%"></i></div>';
+} else if (p.queue.length) {
+html += '<div class="hx-sub hx-bad">Очередь ждёт ресурсы: ' + esc(needText(p.queue[0].r)) + '</div>';
+} else {
+html += '<div class="hx-sub">Здание свободно. Выберите, что производить.</div>';
+}
+if (p.queue.length) {
+html += '<div class="hx-sub">Очередь:</div><div class="hx-list">';
+p.queue.forEach(function (it, idx) {
+const rec = RECIPES[it.r];
+if (!rec) return;
+html += '<div class="hx-item"><div class="hx-item-main"><div class="hx-item-name">' + esc(rec.name) + '</div>' +
+'<div class="hx-sub">' + esc(needText(it.r)) + ' → ' + esc(outText(rec)) + ' · ' + fmtTime(rec.timeMs) + '</div></div>' +
+'<button type="button" class="hx-btn small" data-act="prod-remove:' + bldCell + ':' + idx + '">Убрать</button></div>';
+});
+html += '</div>';
+}
+html += '<div class="hx-sub">Рецепты — можно запускать несколько операций подряд:</div><div class="hx-list">';
+Ext.prodRecipesFor(t).forEach(function (rid) {
+const rec = RECIPES[rid];
+const can = canQueueCheck(p, rec);
+html += '<div class="hx-item">' + ico(rec.outRes) +
+'<div class="hx-item-main"><div class="hx-item-name">' + esc(rec.name) + '</div>' +
+'<div class="hx-sub">' + esc(needText(rid)) + ' → ' + esc(outText(rec)) + ' за ' + fmtTime(rec.timeMs) + ' · +' + rec.xp + ' XP</div></div>' +
+'<button type="button" class="hx-btn small" data-act="prod-add:' + bldCell + ':' + rid + '"' + (can ? '' : ' disabled') + '>Запустить</button></div>';
+});
+html += '</div>';
+const readyRows = Object.keys(p.ready).map(function (r) { return ico(r) + ' ' + esc(RESOURCES[r].name) + ' ×' + p.ready[r]; }).join(' · ');
+html += '<div class="hx-sub">Готово к выдаче: ' + (readyRows || 'пока ничего') + '</div>' +
+'<div class="hx-actions"><button type="button" class="hx-btn gold" data-act="collect-prod:' + bldCell + '"' + (Ext.prodReadyTotal(p) ? '' : ' disabled') + '>Забрать готовое</button></div>' +
+'<div class="hx-sub">Если склад заполнен, готовый товар остаётся в здании и не пропадает. Если ресурсов не хватает, операция не запускается.</div></div>';
+}
+bldBody.innerHTML = html;
+paintIcons(bldBody);
+}
+function openBuilding(cell) {
+bldCell = cell;
+if (hubModal) hubModal.hidden = true;
+[lifeModal, levelsModal, econModal].forEach(function (m) { if (m) m.hidden = true; });
+if (!bldModal) return;
+bldModal.hidden = false;
+renderBuilding();
+}
+function closeBuilding() {
+bldCell = -1;
+if (bldModal) bldModal.hidden = true;
+}
+function buildOffline(r) {
+const ui = Ext.getUi();
+ui.lastOffline = r;
+let h = '<div class="hx-card"><div class="hx-head"><span class="hx-name">Вас не было ' + fmtTime(Math.min(r.elapsedRaw, OFFLINE.maxMs)) + '</span>' +
+(r.elapsedRaw > OFFLINE.maxMs ? '<span class="hx-pill">учтено не больше 24 ч</span>' : '') + '</div>';
+if (r.elapsedRaw > OFFLINE.maxMs) {
+h += '<div class="hx-sub">Офлайн-прогресс считается не больше чем за ' + Math.round(OFFLINE.maxMs / 3600000) + ' часа.</div>';
+}
+h += '</div>';
+const lines = [];
+if (r.ticks > 0) {
+lines.push(['Доход города', '+' + fmt(r.income) + ' монет', r.income > 0 ? 'hx-ok' : '']);
+lines.push(['Расходы на содержание', '−' + fmt(r.upkeep) + ' монет', r.upkeep > 0 ? 'hx-bad' : '']);
+lines.push(['Итого за ' + r.ticks + ' выплат', (r.net >= 0 ? '+' : '−') + fmt(Math.abs(r.net)) + ' монет', r.net >= 0 ? 'hx-ok' : 'hx-bad']);
+}
+const crops = Object.keys(r.cropsReady);
+if (crops.length) lines.push(['Готовый урожай на полях', crops.map(function (c) { return CROPS[c].name + ' ×' + r.cropsReady[c]; }).join(', ') + ' — соберите его', 'hx-ok']);
+const an = Object.keys(r.animalsReady);
+if (an.length) lines.push(['Продукция животных', an.map(function (x) { return RESOURCES[x].name + ' ×' + r.animalsReady[x]; }).join(', '), 'hx-ok']);
+const pr = Object.keys(r.prodReady);
+if (pr.length) lines.push(['Готовый товар в цехах', pr.map(function (x) { return RESOURCES[x].name + ' ×' + r.prodReady[x]; }).join(', '), 'hx-ok']);
+if (r.orders > 0) lines.push(['Новые заказы', r.orders + ' шт.', 'hx-ok']);
+if (r.eventsEnded && r.eventsEnded.length) lines.push(['Завершившиеся события', r.eventsEnded.join(', '), '']);
+if (r.eventRewards && r.eventRewards.length) {
+lines.push(['Награды за события', r.eventRewards.map(function (e) {
+return e.name + ': +' + fmt(e.money) + ' монет' + (e.xp ? ', +' + e.xp + ' XP' : '');
+}).join('; '), 'hx-ok']);
+}
+lines.push(['Жителей в городе', String(r.residents), '']);
+if (!lines.length) {
+h += '<div class="hx-card"><div class="hx-sub">За это время ничего не изменилось.</div></div>';
+} else {
+h += '<div class="hx-card"><div class="hx-list">';
+lines.forEach(function (l) {
+h += '<div class="hx-off-line"><span>' + esc(l[0]) + '</span><b class="' + l[2] + '">' + esc(l[1]) + '</b></div>';
+});
+h += '</div></div>';
+}
+h += '<div class="hx-sub">Время идёт, даже когда игра закрыта: растут культуры, работают животные и цеха, начисляется доход города. Расчёт ограничен 24 часами.</div>';
+offlineBody.innerHTML = h;
+paintIcons(offlineBody);
+offlineModal.hidden = false;
+}
+function closeOffline() {
+if (offlineModal) offlineModal.hidden = true;
+}
+function checkOffline() {
+const ui = Ext.getUi();
+if (ui.offlineReport && !offlineShown) {
+offlineShown = true;
+const rep = ui.offlineReport;
+ui.offlineReport = null;
+buildOffline(rep);
+}
+}
+function handleAction(act) {
+if (!act) return;
+const parts = act.split(':');
+const name = parts[0];
+if (name === 'harvest-all') Ext.harvestAll();
+else if (name === 'build-tool') { closeHub(); window.ZC.selectTool(parts[1]); return; }
+else if (name === 'seed') {
+closeHub();
+const id = 'seed_' + parts[1];
+Ext.getUi().seed = id;
+window.ZC.selectTool(id);
+return;
+}
+else if (name === 'wh-up') Ext.upgradeWarehouse();
+else if (name === 'feed-all') Ext.feedAll();
+else if (name === 'feed') Ext.feedBuilding(Number(parts[1]), false);
+else if (name === 'collect-animals-all') Ext.collectAllAnimals();
+else if (name === 'collect-animal') {
+const r = Ext.collectAnimal(Number(parts[1]), false);
+if (r.added > 0) toast('Собрано: ' + RESOURCES[r.res].name + ' ×' + r.added + (r.left > 0 ? '. Склад заполнен, остаток остался в здании' : ''));
+else if (r.left > 0) toast('Склад заполнен: продукция осталась в здании');
+}
+else if (name === 'collect-prod-all') Ext.collectAllProd();
+else if (name === 'collect-prod') {
+const r = Ext.collectProd(Number(parts[1]), false);
+if (r.added > 0) {
+const t = Object.keys(r.items).map(function (k) { return RESOURCES[k].name + ' ×' + r.items[k]; }).join(', ');
+toast('Забрано: ' + t + (r.left > 0 ? '. Склад заполнен, остаток остался в здании' : ''));
+if (r.xp) window.ZC.addXp(r.xp);
+} else if (r.left > 0) toast('Склад заполнен: товар остался в здании');
+}
+else if (name === 'prod-add') Ext.queueRecipe(Number(parts[1]), parts[2]);
+else if (name === 'prod-remove') Ext.removeQueued(Number(parts[1]), Number(parts[2]));
+else if (name === 'order') Ext.fulfillOrder(parts[1]);
+else if (name === 'sell') Ext.sellRes(parts[1], parts[2] === 'all' ? 'all' : Number(parts[2]));
+else if (name === 'buy') Ext.buyRes(parts[1], Number(parts[2]));
+else if (name === 'quest') Ext.claimQuest(parts[1]);
+else if (name === 'open-building') { openBuilding(Number(parts[1])); return; }
+else if (name === 'daynight') { if (window.ZCExtrasCity) window.ZCExtrasCity.setDayNight(!window.ZCExtrasCity.dayNightOn()); }
+else return;
+if (window.ZC) {
+window.ZC.scheduleSave();
+if (window.ZC.refreshHUD) window.ZC.refreshHUD();
+}
+updateAlert();
+if (bldModal && !bldModal.hidden) renderBuilding();
+if (hubModal && !hubModal.hidden) renderHub();
+}
+function onBodyClick(e) {
+const btn = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
+if (!btn || btn.disabled) return;
+handleAction(btn.dataset.act);
+}
+function updateAlert() {
+if (!hubAlert) return;
+hubAlert.hidden = !Ext.hasAlert();
+}
+function onTick() {
+checkOffline();
+updateAlert();
+const now = performance.now();
+if (hubModal && !hubModal.hidden && now - lastRender > 900) {
+lastRender = now;
+renderHub();
+} else if (bldModal && !bldModal.hidden && now - lastRender > 900) {
+lastRender = now;
+renderBuilding();
+}
+}
+Ext.onTickFrame = function () {  };
+window.ZCExtrasUI = {
+onTick: onTick,
+openBuilding: openBuilding,
+openHub: openHub,
+closeHub: closeHub,
+closeBuilding: closeBuilding,
+getTab: function () { return tab; },
+};
+if (hubBtn) {
+hubBtn.addEventListener('click', toggleHub);
+const c = document.getElementById('icon-hub');
+if (c && Sprites.icons.hub) {
+const x = c.getContext('2d');
+x.imageSmoothingEnabled = false;
+x.clearRect(0, 0, c.width, c.height);
+x.drawImage(Sprites.icons.hub, 0, 0);
+}
+}
+const hubClose = document.getElementById('hub-close');
+if (hubClose) hubClose.addEventListener('click', closeHub);
+if (hubModal) hubModal.addEventListener('click', function (e) { if (e.target === hubModal) closeHub(); });
+const bldClose = document.getElementById('bld-close');
+if (bldClose) bldClose.addEventListener('click', closeBuilding);
+if (bldModal) bldModal.addEventListener('click', function (e) { if (e.target === bldModal) closeBuilding(); });
+const offOk = document.getElementById('offline-ok');
+if (offOk) offOk.addEventListener('click', closeOffline);
+const offClose = document.getElementById('offline-close');
+if (offClose) offClose.addEventListener('click', closeOffline);
+if (offlineModal) offlineModal.addEventListener('click', function (e) { if (e.target === offlineModal) closeOffline(); });
+if (hubBody) hubBody.addEventListener('click', onBodyClick);
+if (bldBody) bldBody.addEventListener('click', onBodyClick);
+buildTabs();
+['levels-btn', 'level-badge', 'econ-btn', 'life-btn'].forEach(function (id) {
+const el = document.getElementById(id);
+if (el) el.addEventListener('click', function () { closeHub(); closeBuilding(); });
+});
+window.addEventListener('keydown', function (e) {
+if (e.ctrlKey || e.metaKey || e.altKey) return;
+const tag = e.target && e.target.tagName;
+if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+const k = e.key;
+const modalOpen = (hubModal && !hubModal.hidden) || (bldModal && !bldModal.hidden) || (offlineModal && !offlineModal.hidden);
+if (k === 'g' || k === 'G' || k === 'п' || k === 'П') {
+e.preventDefault();
+e.stopImmediatePropagation();
+if (bldModal && !bldModal.hidden) closeBuilding();
+toggleHub();
+} else if (k === 'Escape' && modalOpen) {
+e.preventDefault();
+e.stopImmediatePropagation();
+if (offlineModal && !offlineModal.hidden) closeOffline();
+else if (bldModal && !bldModal.hidden) closeBuilding();
+else closeHub();
+} else if (modalOpen && (k === 'l' || k === 'L' || k === 'д' || k === 'Д' || k === 'k' || k === 'K' || k === 'л' || k === 'Л' || k === 'j' || k === 'J' || k === 'о' || k === 'О')) {
+closeHub();
+closeBuilding();
+}
+});
+// Run the expansion tick on the game's own animation clock.
+const Renderer = window.GameRenderer;
+if (Renderer && typeof Renderer.draw === 'function') {
+const baseDraw = Renderer.draw;
+Renderer.draw = function () {
+Ext.frame(performance.now());
+return baseDraw.apply(this, arguments);
+};
+}
 })();
 'use strict';
 (function () {
