@@ -11,7 +11,7 @@ const path = require('path');
 const root = __dirname;
 const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8');
 
-const JS_FILES = ['js/config.js', 'js/config-exp.js', 'js/sprites.js', 'js/life-sprites.js', 'js/extras-sprites.js', 'js/storage.js', 'js/storage-cloud.js', 'js/life.js', 'js/render.js', 'js/life-ui.js', 'js/extras-core.js', 'js/extras-city.js', 'js/extras-ui.js', 'js/game.js', 'js/game-loop.js'];
+const JS_FILES = ['js/config.js', 'js/config-exp.js', 'js/sprites.js', 'js/life-sprites.js', 'js/extras-sprites.js', 'js/storage.js', 'js/storage-cloud.js', 'js/auth.js', 'js/life.js', 'js/render.js', 'js/life-ui.js', 'js/extras-core.js', 'js/extras-city.js', 'js/extras-ui.js', 'js/game.js', 'js/game-loop.js'];
 
 // Small safe minifier: drops block comments and indentation, keeps code readable enough.
 function compact(src) {
