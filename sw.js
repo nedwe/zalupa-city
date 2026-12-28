@@ -1,13 +1,21 @@
 /* Zalupa City — service worker. */
 'use strict';
 
-const CACHE_VERSION = 'zalupa-city-pwa-v1';
+const CACHE_VERSION = 'zalupa-city-pwa-v2';
 const PRECACHE_URLS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './fonts/CHylV-3HFUT7aC4iv1TxGDR9Jn0Eiw.woff2',
+  './fonts/CHylV-3HFUT7aC4iv1TxGDR9JnMEi1lR.woff2',
+  './fonts/CHylV-3HFUT7aC4iv1TxGDR9JnkEi1lR.woff2',
+  './fonts/e3t4euO8T-267oIAQAu6jDQyK3nRivN04w.woff2',
+  './fonts/e3t4euO8T-267oIAQAu6jDQyK3nVivM.woff2',
+  './fonts/e3t4euO8T-267oIAQAu6jDQyK3nWivN04w.woff2',
+  './fonts/e3t4euO8T-267oIAQAu6jDQyK3nYivN04w.woff2',
+  './fonts/e3t4euO8T-267oIAQAu6jDQyK3nbivN04w.woff2'
 ];
 
 self.addEventListener('install', function (event) {
