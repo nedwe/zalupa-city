@@ -1,7 +1,7 @@
 /* Zalupa City — service worker. */
 'use strict';
 
-const CACHE_VERSION = 'zalupa-city-pwa-v2';
+const CACHE_VERSION = 'zalupa-city-pwa-v3';
 const PRECACHE_URLS = [
   './',
   './index.html',
