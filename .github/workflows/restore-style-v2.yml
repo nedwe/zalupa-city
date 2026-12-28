@@ -1,0 +1,38 @@
+name: Restore full CSS from preview
+on:
+  push:
+    paths:
+      - '.github/workflows/restore-style-v2.yml'
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Copy CSS from preview
+        run: |
+          curl -sL "https://zalupa-city-ugu6yf-preview.freebuff.site/" -o /tmp/preview.html
+          python3 - <<'PY'
+          import re
+          html=open('/tmp/preview.html',encoding='utf-8').read()
+          m=re.search(r'<style>(.*?)</style>', html, re.S)
+          css=m.group(1) if m else ''
+          assert len(css)>10000, 'preview css too small: '+str(len(css))
+          open('css/style.css','w',encoding='utf-8').write(css)
+          open('css/life.css','w',encoding='utf-8').write('')
+          open('css/extras.css','w',encoding='utf-8').write('')
+          open('css/fonts.css','w',encoding='utf-8').write('')
+          print('css bytes', len(css))
+          PY
+          node build.js
+      - name: Commit
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add css index.html
+          git commit -m 'Restore full pixel-art CSS from preview' || echo 'no changes'
+          git push
