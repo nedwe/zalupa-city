@@ -23,7 +23,7 @@ function compact(src) {
     .join('\n');
 }
 
-let css = compact(read('css/style.css')) + '\n' + compact(read('css/life.css')) + '\n' + compact(read('css/extras.css'));
+let css = compact(read('css/fonts.css')) + '\n' + compact(read('css/style.css')) + '\n' + compact(read('css/life.css')) + '\n' + compact(read('css/extras.css'));
 let js = compact(JS_FILES.map((f) => read(f)).join('\n'));
 
 // A literal </script> inside inline JS would close the script tag early.
