@@ -243,6 +243,45 @@ return true;
 }
 return false;
 }
+/* ---------------- reset progress ---------------- */
+// Starts a brand new city. Only the current player's save is replaced: the
+// local copy and the cloud row of this player (guest key or account token).
+// Other players are not touched. The new save gets a fresh savedAt, so an old
+// city cannot win on the next load.
+async function resetCity() {
+if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; }
+if (popupTimer) { clearTimeout(popupTimer); popupTimer = null; }
+levelupEl.hidden = true;
+levelQueue.length = 0;
+state.money = CONFIG.startMoney;
+state.tiles = new Array(N * N).fill(null);
+state.owned = defaultOwned();
+level = 1;
+xp = 0;
+xpCells = [];
+selected = null;
+hover = null;
+needsLevelRestore = false;
+brokeWarned = false;
+lastTick = performance.now();
+// Full reset of the expansion block: warehouse, fields, animals, production,
+// orders, quests, counters, reputation, events.
+if (window.ZCExtras && ZCExtras.onLoad) ZCExtras.onLoad(null);
+if (window.ZCExtras && ZCExtras.onChanged) ZCExtras.onChanged();
+stats = computeStats();
+// Drop a queued old cloud save so it cannot upload the old city after reset.
+if (window.GameCloud && typeof GameCloud.clearPending === 'function') GameCloud.clearPending();
+GameRenderer.invalidate();
+applyTheme();
+buildCards();
+fitCamera();
+updateHUD();
+applySelection();
+if (typeof window.ZC === 'object' && window.ZC && typeof ZC.refreshHUD === 'function') ZC.refreshHUD();
+await saveNow();
+return true;
+}
+
 /* ---------------- main loop ---------------- */
 function loop(now) {
 if (now - lastTick >= CONFIG.incomeIntervalMs) {
@@ -253,7 +292,7 @@ const next = state.money + net;
 if (next < 0) {
 state.money = 0;
 if (!brokeWarned) {
-brokeWarned = true;
+brokeWarned = false;
 showToast('Не хватает денег на содержание');
 }
 } else {
@@ -314,6 +353,8 @@ updateHUD();
 applySelection();
 lastTick = performance.now();
 requestAnimationFrame(loop);
+window.ZC.ready = true;
+try { window.dispatchEvent(new Event('zc-ready')); } catch (err) { /* old browsers */ }
 }
 // Public API for the city expansion modules and tests.
 window.ZC = {
@@ -353,6 +394,7 @@ clearTool: clearTool,
 recalc: function () { changed(); },
 scheduleSave: scheduleSave,
 saveNow: saveNow,
+resetProgress: resetCity,
 invalidate: function () { GameRenderer.invalidate(); },
 refreshHUD: updateHUD,
 };
