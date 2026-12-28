@@ -40,3 +40,4 @@ const html = template
 
 fs.writeFileSync(path.join(root, 'index.html'), html);
 console.log('index.html built: ' + html.length + ' bytes');
+// trigger rebuild
