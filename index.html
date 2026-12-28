@@ -7270,6 +7270,162 @@ setZoomAt(view.w / 2, view.h / 2, camera.zoom * 1.25);
 setZoomAt(view.w / 2, view.h / 2, camera.zoom / 1.25);
 }
 });
+function addCard(id, name, sub, sprite, price, lockLevel) {
+const card = document.createElement('button');
+card.type = 'button';
+card.className = 'build-card' + (lockLevel ? ' locked' : '');
+card.dataset.tool = id;
+if (lockLevel) card.dataset.lockLevel = String(lockLevel);
+const thumbWrap = document.createElement('span');
+thumbWrap.className = 'build-thumb-wrap';
+const thumb = document.createElement('canvas');
+thumb.className = 'build-thumb';
+thumb.width = 32;
+thumb.height = 32;
+const tc = thumb.getContext('2d');
+tc.imageSmoothingEnabled = false;
+if (sprite) tc.drawImage(sprite, 0, 0);
+thumbWrap.appendChild(thumb);
+if (lockLevel) {
+const lock = document.createElement('canvas');
+lock.className = 'lock-badge';
+lock.width = 16;
+lock.height = 16;
+const lc = lock.getContext('2d');
+lc.imageSmoothingEnabled = false;
+lc.drawImage(Sprites.icons.lock, 0, 0);
+thumbWrap.appendChild(lock);
+}
+card.appendChild(thumbWrap);
+const label = document.createElement('span');
+label.className = 'build-name';
+label.textContent = name;
+card.appendChild(label);
+const cost = document.createElement('span');
+cost.className = 'build-cost';
+if (lockLevel) {
+cost.textContent = 'Ур. ' + lockLevel;
+} else if (price != null) {
+const ic = document.createElement('canvas');
+ic.className = 'cost-icon';
+ic.width = 16;
+ic.height = 16;
+const icc = ic.getContext('2d');
+icc.imageSmoothingEnabled = false;
+icc.drawImage(Sprites.icons.money, 0, 0);
+cost.appendChild(ic);
+const p = document.createElement('span');
+p.className = 'cost-num';
+p.textContent = String(price);
+cost.appendChild(p);
+} else {
+cost.textContent = sub;
+}
+card.appendChild(cost);
+card.addEventListener('click', function () {
+if (lockLevel) {
+showToast(name + ' откроется на уровне ' + lockLevel + ' «' + levelDef(lockLevel).name + '»');
+return;
+}
+selectTool(id);
+});
+barEl.appendChild(card);
+}
+function buildTabs() {
+tabsEl.innerHTML = '';
+CATEGORIES.forEach(function (c) {
+const tab = document.createElement('button');
+tab.type = 'button';
+tab.className = 'build-tab';
+tab.dataset.cat = c.id;
+tab.textContent = c.name;
+tab.addEventListener('click', function () {
+if (activeCategory === c.id) return;
+activeCategory = c.id;
+buildCards();
+updateHUD();
+applySelection();
+});
+tabsEl.appendChild(tab);
+});
+}
+function buildCards() {
+barEl.innerHTML = '';
+barEl.scrollLeft = 0;
+const cat = CATEGORIES.filter(function (c) { return c.id === activeCategory; })[0] || CATEGORIES[0];
+cat.buildings.forEach(function (id) {
+if (id === 'demolish') {
+addCard('demolish', 'Снести', '50%', Sprites.icons.bulldozer, null);
+return;
+}
+if (id === 'expand') {
+addCard('expand', 'Расширить территорию', '', Sprites.icons.land, nextPlotPrice());
+return;
+}
+const b = BUILDINGS[id];
+if (!b) {
+if (window.ZCExtras && ZCExtras.addSpecialCard) ZCExtras.addSpecialCard(id, addCard);
+return;
+}
+const sprite = id === 'road' ? Sprites.icons.road : Sprites.buildings[id];
+const locked = !buildingUnlocked(id);
+addCard(id, b.name, '', sprite, b.cost, locked ? b.level : 0);
+});
+}
+function drawIcon(id, sprite) {
+const c = document.getElementById(id);
+const x = c.getContext('2d');
+x.imageSmoothingEnabled = false;
+x.clearRect(0, 0, c.width, c.height);
+x.drawImage(sprite, 0, 0);
+}
+async function saveNow() {
+const ok = await GameStorage.save({
+version: CONFIG.saveVersion,
+mapSize: N,
+money: state.money,
+tiles: state.tiles,
+owned: state.owned,
+level: level,
+xp: xp,
+xpCells: xpCells.slice(),
+exp: window.ZCExtras && ZCExtras.save ? ZCExtras.save() : undefined,
+});
+if (ok) flashSaved();
+}
+function scheduleSave() {
+if (saveTimer) clearTimeout(saveTimer);
+saveTimer = setTimeout(function () {
+saveTimer = null;
+saveNow();
+}, 250);
+}
+document.addEventListener('visibilitychange', function () {
+if (document.hidden && saveTimer) {
+clearTimeout(saveTimer);
+saveTimer = null;
+saveNow();
+}
+});
+// Save on leaving the page, so offline progress starts from the real exit time.
+window.addEventListener('pagehide', function () { saveNow(); });
+window.addEventListener('beforeunload', function () { saveNow(); });
+// Builds the owned-plot list for an old save that has no land data:
+// the starting block is open, and every plot with a building is open too,
+// so no existing city or building is ever lost.
+function ownedFromTiles() {
+const arr = defaultOwned();
+for (let i = 0; i < state.tiles.length; i++) {
+if (!state.tiles[i]) continue;
+const x = i % N;
+const y = (i - x) / N;
+arr[Math.floor(y / P) * PN + Math.floor(x / P)] = 1;
+}
+return arr;
+}
+function applyOwned(saved) {
+let arr = null;
+if (saved && Array.isArray(�X�z���G!j����z�(��ky�r��Ӣ��v�^���v�(�����bv�����s\~'�v�]��h}���|�̤�)���յ��й���������	�%�����ٕ�̵���͔������ٕ��1��ѕ��Ƞ������������͕1�ٕ�̤�)��ٕ��5���������ٕ��1��ѕ��Ƞ����������չ�ѥ��������)������хɝ�Ѐ��􁱕ٕ��5����������͕1�ٕ�̠��)���)���յ��й���������	�%���������Ѹ������ٕ��1��ѕ��Ƞ��������������������)���յ��й���������	�%�����������͔������ٕ��1��ѕ��Ƞ������������͕�������)����5���������ٕ��1��ѕ��Ƞ����������չ�ѥ��������)������хɝ�Ѐ��􁕍��5����������͕�����䠤�)���(���Q������������͕́���䁉䁥�́���ѽ���͍�����ȁѡ��ѥ���聄�х��ѡ�Ё���͕�(���ѡ����ٕ��������Ё��Ё���͔��Ё�䁅������и)���յ��й���������	�%�����ٕ������������ٕ��1��ѕ��Ƞ������������͕1�ٕ�A������)����Ёٕͅ���݅�Ё���MѽɅ����������)����M�ٔ�ٕͅ���(�����䁕����ͥ���ɕ�ѽɔ���́��ф�����а�ѡ��������є���������́�����х�̸)����ݥ���ܹi��Ʌ̀���i��Ʌ̹��1�����i��Ʌ̹��1����ٕͅ���)����ݥ���ܹi��Ʌ̀���i��Ʌ̹����������i��Ʌ̹�����������)�х�̀􁍽���ѕMх�̠��)���������1�ٕ�I��ѽɔ���)�����1�ٕ�U�����͔��)͍���ձ�M�ٔ��쀼���ѽɔ�ѡ�����Ʌѕ����ٕ������a@����ѡ����܁ٔͅ���ɵ��)�)����ݥ���ܹi��Ʌ̀���i��Ʌ̹��I���䤁i��Ʌ̹��I����ٕͅ���)���I����ɕȹ��م����є���)�����Q�������)�ե���ɑ̠��)����ѕ!U���)�����M����ѥ�����)����Q�������ə�ɵ�������ܠ��)ɕ�Օ������ѥ��Ʌ���������)ݥ���ܹi�ɕ������Ք�)����ݥ���ܹ�����э�ٕ�С��܁ٕ�Р�錵ɕ��䜤��􁍅э�����Ȥ�쀼�������ɽ�͕�̀����)�(���AՉ����A$���ȁѡ�����䁕����ͥ������ձ�́����ѕ��̸)ݥ���ܹi���)���Mхє聙չ�ѥ�������ɕ��ɸ��хє���)���Mх��聙չ�ѥ�������ɕ��ɸ��х�����)���1�ٕ�聙չ�ѥ�������ɕ��ɸ���ٕ����)���a�聙չ�ѥ�������ɕ��ɸ������)���M����ѕ�聙չ�ѥ�������ɕ��ɸ�͕���ѕ����)������Ʉ聙չ�ѥ�������ɕ��ɸ�����Ʉ���)���Y���聙չ�ѥ�������ɕ��ɸ�٥�����)���5����聙չ�ѥ��������)����Ё؀�5�Ѡ�ɽչ�����)�����ؤ�ɕ��ɸ�)�хє�������5�Ѡ��������хє�����䀬�ؤ�)����؀������ɽ��]�ɹ���􁙅�͔�)����ѕ!U���)͍���ձ�M�ٔ���)��)�����5����聙չ�ѥ��������)����Ё؀�5�Ѡ�������5�Ѡ�ɽչ������)�����хє��������ؤ�ɕ��ɸ����͔�)�хє�����䀴���)����ѕ!U���)͍���ձ�M�ٔ���)ɕ��ɸ���Ք�)��)���a�聙չ�ѥ��������)��������ɕ��ɸ�)�����5�Ѡ�ɽչ�����)�����1�ٕ�U����Ք��)����ѕ!U���)͍���ձ�M�ٔ���)��)͡��Q�����͡��Q���а)͕����Q����͕����Q����)�����Q���聍����Q����)ɕ����聙չ�ѥ������쁍�����������)͍���ձ�M�ٔ�͍���ձ�M�ٔ�)ٕͅ9���ٕͅ9�ܰ)ɕ͕�Aɽ�ɕ���ɕ͕����)��م����є聙չ�ѥ����������I����ɕȹ��م����є�����)ɕ�ɕ͡!U�����ѕ!U�)��)���Р��)�����(
 'use strict';
 window.ZCTutorial = (function () {
 const STORE = 'zalupa-city-tutorial-v1';
