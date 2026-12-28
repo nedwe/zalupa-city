@@ -160,4 +160,243 @@ return arr;
 }
 function applyOwned(saved) {
 let arr = null;
-if (saved && Array.isArray(ÖX§zÎôÛG!j»ºÔázÚ(•©ky§r­©Ó¢·švØ^š·švÚ(–‹­¦ëbvø·ÐÐÓs\~'¥vË]¢ëh}û·®|áÌ¤ì)‘½Õµ•¹Ð¹•Ñ±•µ•¹Ñ	å% ±•Ù•±Ìµ±½Í”œ¤¹…‘‘Ù•¹Ñ1¥ÍÑ•¹•È ±¥¬œ°±½Í•1•Ù•±Ì¤ì)±•Ù•±Í5½‘…±°¹…‘‘Ù•¹Ñ1¥ÍÑ•¹•È ±¥¬œ°™Õ¹Ñ¥½¸€¡”¤ì)¥˜€¡”¹Ñ…É•Ð€ôôô±•Ù•±Í5½‘…±°¤±½Í•1•Ù•±Ì ¤ì)ô¤ì)‘½Õµ•¹Ð¹•Ñ±•µ•¹Ñ	å% •½¸µ‰Ñ¸œ¤¹…‘‘Ù•¹Ñ1¥ÍÑ•¹•È ±¥¬œ°½Á•¹½¹½µä¤ì)‘½Õµ•¹Ð¹•Ñ±•µ•¹Ñ	å% •½¸µ±½Í”œ¤¹…‘‘Ù•¹Ñ1¥ÍÑ•¹•È ±¥¬œ°±½Í•½¹½µä¤ì)•½¹5½‘…±°¹…‘‘Ù•¹Ñ1¥ÍÑ•¹•È ±¥¬œ°™Õ¹Ñ¥½¸€¡”¤ì)¥˜€¡”¹Ñ…É•Ð€ôôô•½¹5½‘…±°¤±½Í•½¹½µä ¤ì)ô¤ì(¼¼Q¡”Á½ÁÕÀ±½Í•Ì½¹±ä‰ä¥ÑÌ‰ÕÑÑ½¸°Í…Á”½ÈÑ¡”Ñ¥µ•Èè„Ñ…ÀÑ¡…Ð…ÕÍ•(¼¼Ñ¡”±•Ù•°µÕÀµÕÍÐ¹½Ð±½Í”¥Ð‰ä…¥‘•¹Ð¸)‘½Õµ•¹Ð¹•Ñ±•µ•¹Ñ	å% ±•Ù•±ÕÀµ½¬œ¤¹…‘‘Ù•¹Ñ1¥ÍÑ•¹•È ±¥¬œ°±½Í•1•Ù•±A½ÁÕÀ¤ì)½¹ÍÐÍ…Ù•€ô…Ý…¥Ð…µ•MÑ½É…”¹±½… ¤ì)±½…‘M…Ù”¡Í…Ù•¤ì(¼¼¥Ñä•áÁ…¹Í¥½¸èÉ•ÍÑ½É”¥ÑÌ‘…Ñ„™¥ÉÍÐ°Ñ¡•¸½µÁÕÑ”µ½‘¥™¥•ÉÌ…¹ÍÑ…ÑÌ¸)¥˜€¡Ý¥¹‘½Ü¹iáÑÉ…Ì€˜˜iáÑÉ…Ì¹½¹1½…¤iáÑÉ…Ì¹½¹1½…¡Í…Ù•¤ì)¥˜€¡Ý¥¹‘½Ü¹iáÑÉ…Ì€˜˜iáÑÉ…Ì¹½¹¡…¹•¤iáÑÉ…Ì¹½¹¡…¹• ¤ì)ÍÑ…ÑÌ€ô½µÁÕÑ•MÑ…ÑÌ ¤ì)¥˜€¡¹••‘Í1•Ù•±I•ÍÑ½É”¤ì)¡•­1•Ù•±UÀ¡™…±Í”¤ì)Í¡•‘Õ±•M…Ù” ¤ì€¼¼ÍÑ½É”Ñ¡”µ¥É…Ñ•±•Ù•°…¹a@¥¸Ñ¡”¹•ÜÍ…Ù”™½Éµ…Ð)ô)¥˜€¡Ý¥¹‘½Ü¹iáÑÉ…Ì€˜˜iáÑÉ…Ì¹½¹I•…‘ä¤iáÑÉ…Ì¹½¹I•…‘ä¡Í…Ù•¤ì)…µ•I•¹‘•É•È¹¥¹Ù…±¥‘…Ñ” ¤ì)…ÁÁ±åQ¡•µ” ¤ì)‰Õ¥±‘…É‘Ì ¤ì)ÕÁ‘…Ñ•!U ¤ì)…ÁÁ±åM•±•Ñ¥½¸ ¤ì)±…ÍÑQ¥¬€ôÁ•É™½Éµ…¹”¹¹½Ü ¤ì)É•ÅÕ•ÍÑ¹¥µ…Ñ¥½¹É…µ”¡±½½À¤ì)Ý¥¹‘½Ü¹i¹É•…‘ä€ôÑÉÕ”ì)ÑÉäìÝ¥¹‘½Ü¹‘¥ÍÁ…Ñ¡Ù•¹Ð¡¹•ÜÙ•¹Ð éŒµÉ•…‘äœ¤¤ìô…Ñ €¡•ÉÈ¤ì€¼¨½±‰É½ÝÍ•ÉÌ€¨¼ô)ô(¼¼AÕ‰±¥ŒA$™½ÈÑ¡”¥Ñä•áÁ…¹Í¥½¸µ½‘Õ±•Ì…¹Ñ•ÍÑÌ¸)Ý¥¹‘½Ü¹i€ôì)•ÑMÑ…Ñ”è™Õ¹Ñ¥½¸€ ¤ìÉ•ÑÕÉ¸ÍÑ…Ñ”ìô°)•ÑMÑ…ÑÌè™Õ¹Ñ¥½¸€ ¤ìÉ•ÑÕÉ¸ÍÑ…ÑÌìô°)•Ñ1•Ù•°è™Õ¹Ñ¥½¸€ ¤ìÉ•ÑÕÉ¸±•Ù•°ìô°)•ÑaÀè™Õ¹Ñ¥½¸€ ¤ìÉ•ÑÕÉ¸áÀìô°)•ÑM•±•Ñ•è™Õ¹Ñ¥½¸€ ¤ìÉ•ÑÕÉ¸Í•±•Ñ•ìô°)•Ñ…µ•É„è™Õ¹Ñ¥½¸€ ¤ìÉ•ÑÕÉ¸…µ•É„ìô°)•ÑY¥•Üè™Õ¹Ñ¥½¸€ ¤ìÉ•ÑÕÉ¸Ù¥•Üìô°)…‘‘5½¹•äè™Õ¹Ñ¥½¸€¡¤ì)½¹ÍÐØ€ô5…Ñ ¹É½Õ¹¡¤ì)¥˜€ …Ø¤É•ÑÕÉ¸ì)ÍÑ…Ñ”¹µ½¹•ä€ô5…Ñ ¹µ…à À°ÍÑ…Ñ”¹µ½¹•ä€¬Ø¤ì)¥˜€¡Ø€ø€À¤‰É½­•]…É¹•€ô™…±Í”ì)ÕÁ‘…Ñ•!U ¤ì)Í¡•‘Õ±•M…Ù” ¤ì)ô°)ÍÁ•¹‘5½¹•äè™Õ¹Ñ¥½¸€¡¤ì)½¹ÍÐØ€ô5…Ñ ¹µ…à À°5…Ñ ¹É½Õ¹¡¤¤ì)¥˜€¡ÍÑ…Ñ”¹µ½¹•ä€ðØ¤É•ÑÕÉ¸™…±Í”ì)ÍÑ…Ñ”¹µ½¹•ä€´ôØì)ÕÁ‘…Ñ•!U ¤ì)Í¡•‘Õ±•M…Ù” ¤ì)É•ÑÕÉ¸ÑÉÕ”ì)ô°)…‘‘aÀè™Õ¹Ñ¥½¸€¡¸¤ì)¥˜€ …¸¤É•ÑÕÉ¸ì)áÀ€¬ô5…Ñ ¹É½Õ¹¡¸¤ì)¡•­1•Ù•±UÀ¡ÑÉÕ”¤ì)ÕÁ‘…Ñ•!U ¤ì)Í¡•‘Õ±•M…Ù” ¤ì)ô°)Í¡½ÝQ½…ÍÐèÍ¡½ÝQ½…ÍÐ°)Í•±•ÑQ½½°èÍ•±•ÑQ½½°°)±•…ÉQ½½°è±•…ÉQ½½°°)É•…±Œè™Õ¹Ñ¥½¸€ ¤ì¡…¹• ¤ìô°)Í¡•‘Õ±•M…Ù”èÍ¡•‘Õ±•M…Ù”°)Í…Ù•9½ÜèÍ…Ù•9½Ü°)É•Í•ÑAÉ½É•ÍÌèÉ•Í•Ñ¥Ñä°)¥¹Ù…±¥‘…Ñ”è™Õ¹Ñ¥½¸€ ¤ì…µ•I•¹‘•É•È¹¥¹Ù…±¥‘…Ñ” ¤ìô°)É•™É•Í¡!UèÕÁ‘…Ñ•!U°)ôì)¥¹¥Ð ¤ì)ô¤ ¤ì(
+if (saved && Array.isArray(saved.owned) && saved.owned.length === PN * PN) {
+arr = saved.owned.map(function (v) { return v ? 1 : 0; });
+} else {
+arr = defaultOwned();
+}
+state.owned = arr;
+// Safety net: a plot that already holds a building is always open.
+for (let i = 0; i < state.tiles.length; i++) {
+if (!state.tiles[i]) continue;
+const x = i % N;
+const y = (i - x) / N;
+state.owned[Math.floor(y / P) * PN + Math.floor(x / P)] = 1;
+}
+}
+function xpFromCity() {
+let total = 0;
+for (let i = 0; i < state.tiles.length; i++) {
+const t = state.tiles[i];
+if (t && BUILDINGS[t]) total += BUILDINGS[t].xp || 0;
+}
+const start = CONFIG.landStartPlots * CONFIG.landStartPlots;
+total += Math.max(0, ownedCount() - start) * CONFIG.landXp;
+return total;
+}
+function cellsWithBuildings() {
+const arr = [];
+for (let i = 0; i < state.tiles.length; i++) if (state.tiles[i]) arr.push(i);
+return arr;
+}
+// Restores level, XP and the list of cells that already gave build XP.
+// Saves v1-v3 get XP for the city that already exists, so nothing is lost;
+// their level is then restored without extra rewards (see init).
+function applyProgress(saved) {
+const isNew = saved && saved.version >= 4 && Number.isFinite(saved.xp) && Number.isFinite(saved.level);
+if (isNew) {
+xp = Math.max(0, Math.floor(saved.xp));
+level = clamp(Math.floor(saved.level), 1, CITY_LEVELS.length);
+const seen = {};
+xpCells = [];
+if (Array.isArray(saved.xpCells)) {
+for (let i = 0; i < saved.xpCells.length; i++) {
+const c = saved.xpCells[i];
+if (Number.isInteger(c) && c >= 0 && c < N * N && !seen[c]) {
+seen[c] = 1;
+xpCells.push(c);
+}
+}
+}
+return false;
+}
+xp = xpFromCity();
+level = 1;
+xpCells = cellsWithBuildings();
+return true;
+}
+function loadSave(saved) {
+if (!saved || !Number.isFinite(saved.money) || !Array.isArray(saved.tiles)) return false;
+const oldSize = CONFIG.legacyMapSize;
+if (saved.version === 1 && saved.tiles.length === oldSize * oldSize) {
+// Old 30x30 save: place the city in the middle of the new map.
+const merged = new Array(N * N).fill(null);
+const off = Math.floor((N - oldSize) / 2);
+for (let y = 0; y < oldSize; y++) {
+for (let x = 0; x < oldSize; x++) {
+merged[(y + off) * N + (x + off)] = cleanTile(saved.tiles[y * oldSize + x]);
+}
+}
+state.tiles = merged;
+state.money = Math.max(0, Math.floor(saved.money));
+applyOwned(saved);
+needsLevelRestore = applyProgress(saved);
+return true;
+}
+if (saved.tiles.length === N * N &&
+(saved.version === CONFIG.saveVersion || (saved.mapSize === N && Number.isFinite(saved.version)))) {
+state.tiles = saved.tiles.map(cleanTile);
+state.money = Math.max(0, Math.floor(saved.money));
+applyOwned(saved);
+needsLevelRestore = applyProgress(saved);
+return true;
+}
+return false;
+}
+/* ---------------- reset progress ---------------- */
+// Starts a brand new city. Only the current player's save is replaced: the
+// local copy and the cloud row of this player (guest key or account token).
+// Other players are not touched. The new save gets a fresh savedAt, so an old
+// city cannot win on the next load.
+async function resetCity() {
+if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; }
+if (popupTimer) { clearTimeout(popupTimer); popupTimer = null; }
+levelupEl.hidden = true;
+levelQueue.length = 0;
+state.money = CONFIG.startMoney;
+state.tiles = new Array(N * N).fill(null);
+state.owned = defaultOwned();
+level = 1;
+xp = 0;
+xpCells = [];
+selected = null;
+hover = null;
+needsLevelRestore = false;
+brokeWarned = false;
+lastTick = performance.now();
+// Full reset of the expansion block: warehouse, fields, animals, production,
+// orders, quests, counters, reputation, events.
+if (window.ZCExtras && ZCExtras.onLoad) ZCExtras.onLoad(null);
+if (window.ZCExtras && ZCExtras.onChanged) ZCExtras.onChanged();
+stats = computeStats();
+// Drop a queued old cloud save so it cannot upload the old city after reset.
+if (window.GameCloud && typeof GameCloud.clearPending === 'function') GameCloud.clearPending();
+GameRenderer.invalidate();
+applyTheme();
+buildCards();
+fitCamera();
+updateHUD();
+applySelection();
+if (typeof window.ZC === 'object' && window.ZC && typeof ZC.refreshHUD === 'function') ZC.refreshHUD();
+await saveNow();
+return true;
+}
+
+/* ---------------- main loop ---------------- */
+function loop(now) {
+if (now - lastTick >= CONFIG.incomeIntervalMs) {
+lastTick = now;
+const net = stats.net;
+if (net !== 0) {
+const next = state.money + net;
+if (next < 0) {
+state.money = 0;
+if (!brokeWarned) {
+brokeWarned = false;
+showToast('ÐÐµ Ñ…Ð²Ð°Ñ‚Ð°ÐµÑ‚ Ð´ÐµÐ½ÐµÐ³ Ð½Ð° ÑÐ¾Ð´ÐµÑ€Ð¶Ð°Ð½Ð¸Ðµ');
+}
+} else {
+state.money = next;
+brokeWarned = false;
+}
+flashMoneyTick(net);
+updateHUD();
+scheduleSave();
+}
+}
+GameRenderer.draw(ctx, view, state, camera, hover, selected, now);
+requestAnimationFrame(loop);
+}
+/* ---------------- init ---------------- */
+async function init() {
+drawIcon('icon-money', Sprites.icons.money);
+drawIcon('icon-pop', Sprites.icons.person);
+drawIcon('icon-income', Sprites.icons.income);
+drawIcon('icon-econ', Sprites.icons.chart);
+buildTabs();
+buildCards();
+resize();
+window.addEventListener('resize', resize);
+window.addEventListener('orientationchange', function () {
+setTimeout(resize, 150);
+});
+fitCamera();
+document.getElementById('levels-btn').addEventListener('click', openLevels);
+document.getElementById('level-badge').addEventListener('click', openLevels);
+document.getElementById('levels-close').addEventListener('click', closeLevels);
+levelsModalEl.addEventListener('click', function (e) {
+if (e.target === levelsModalEl) closeLevels();
+});
+document.getElementById('econ-btn').addEventListener('click', openEconomy);
+document.getElementById('econ-close').addEventListener('click', closeEconomy);
+econModalEl.addEventListener('click', function (e) {
+if (e.target === econModalEl) closeEconomy();
+});
+// The popup closes only by its button, Escape or the timer: a tap that caused
+// the level-up must not close it by accident.
+document.getElementById('levelup-ok').addEventListener('click', closeLevelPopup);
+const saved = await GameStorage.load();
+loadSave(saved);
+// City expansion: restore its data first, then compute modifiers and stats.
+if (window.ZCExtras && ZCExtras.onLoad) ZCExtras.onLoad(saved);
+if (window.ZCExtras && ZCExtras.onChanged) ZCExtras.onChanged();
+stats = computeStats();
+if (needsLevelRestore) {
+checkLevelUp(false);
+scheduleSave(); // store the migrated level and XP in the new save format
+}
+if (window.ZCExtras && ZCExtras.onReady) ZCExtras.onReady(saved);
+GameRenderer.invalidate();
+applyTheme();
+buildCards();
+updateHUD();
+applySelection();
+lastTick = performance.now();
+requestAnimationFrame(loop);
+window.ZC.ready = true;
+try { window.dispatchEvent(new Event('zc-ready')); } catch (err) { /* old browsers */ }
+}
+// Public API for the city expansion modules and tests.
+window.ZC = {
+getState: function () { return state; },
+getStats: function () { return stats; },
+getLevel: function () { return level; },
+getXp: function () { return xp; },
+getSelected: function () { return selected; },
+getCamera: function () { return camera; },
+getView: function () { return view; },
+addMoney: function (d) {
+const v = Math.round(d);
+if (!v) return;
+state.money = Math.max(0, state.money + v);
+if (v > 0) brokeWarned = false;
+updateHUD();
+scheduleSave();
+},
+spendMoney: function (d) {
+const v = Math.max(0, Math.round(d));
+if (state.money < v) return false;
+state.money -= v;
+updateHUD();
+scheduleSave();
+return true;
+},
+addXp: function (n) {
+if (!n) return;
+xp += Math.round(n);
+checkLevelUp(true);
+updateHUD();
+scheduleSave();
+},
+showToast: showToast,
+selectTool: selectTool,
+clearTool: clearTool,
+recalc: function () { changed(); },
+scheduleSave: scheduleSave,
+saveNow: saveNow,
+resetProgress: resetCity,
+invalidate: function () { GameRenderer.invalidate(); },
+refreshHUD: updateHUD,
+};
+init();
+})();
