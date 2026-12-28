@@ -4,13 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#1a130e">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Zalupa City">
   <title>Zalupa City</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
   <!-- GAME_CSS -->
 </head>
 <body>
+  <div id="pwa-splash" class="pwa-splash" aria-hidden="true">
+    <div class="pwa-splash-logo">ZALUPA <span>CITY</span></div>
+    <div class="pwa-splash-sub">Загрузка…</div>
+  </div>
   <div id="game-root">
     <canvas id="game-canvas"></canvas>
 
@@ -47,6 +58,7 @@
         </div>
         <button type="button" id="levels-btn" class="level-open" title="Все уровни и требования">Уровни</button>
         <button type="button" id="account-btn" class="account-btn" title="Вход и регистрация по нику и паролю">Войти</button>
+        <button type="button" id="install-app-btn" class="account-btn" hidden>Установить приложение</button>
       </div>
       <div id="save-status">Сохранено</div>
     </header>
