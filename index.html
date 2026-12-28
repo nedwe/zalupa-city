@@ -4,1296 +4,128 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#1a130e">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Zalupa City">
   <title>Zalupa City</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
   <style>
-:root {
---ink: #140f0b;
---wood: #2a1f17;
---wood-2: #3a2b20;
---gold: #f2c14e;
---gold-2: #ffd97a;
---gold-dark: #a8781f;
---text: #fdf3dd;
---muted: #c9b48f;
---lvl-accent: #f2c14e;
---lvl-accent2: #ffe9a8;
---lvl-glow: rgba(242, 193, 78, 0.45);
-}
-* {
-box-sizing: border-box;
--webkit-tap-highlight-color: transparent;
-}
-html, body {
-margin: 0;
-padding: 0;
-height: 100%;
-overflow: hidden;
-background: #22331f;
-color: var(--text);
-font-family: 'Pixelify Sans', 'Trebuchet MS', sans-serif;
--webkit-user-select: none;
-user-select: none;
-touch-action: none;
-overscroll-behavior: none;
-}
-#game-root {
-position: fixed;
-inset: 0;
-overflow: hidden;
-}
-#game-canvas {
-position: absolute;
-inset: 0;
-width: 100%;
-height: 100%;
-display: block;
-image-rendering: pixelated;
-touch-action: none;
-cursor: grab;
-}
-#hud {
-position: absolute;
-top: 0;
-left: 0;
-right: 0;
-display: flex;
-flex-direction: column;
-align-items: stretch;
-gap: 6px;
-padding: calc(8px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) 7px calc(12px + env(safe-area-inset-left));
-background: linear-gradient(180deg, rgba(26, 18, 12, 0.96), rgba(26, 18, 12, 0.84));
-border-bottom: 3px solid var(--ink);
-box-shadow: 0 3px 0 var(--lvl-glow), 0 6px 0 rgba(0, 0, 0, 0.3);
-z-index: 5;
-pointer-events: none;
-}
-#hud-top {
-display: flex;
-align-items: center;
-gap: 10px;
-min-width: 0;
-}
-.hud-logo {
-font-family: 'Press Start 2P', monospace;
-font-size: 12px;
-letter-spacing: 1px;
-color: var(--lvl-accent2);
-text-shadow: 2px 2px 0 #7a3d12, 0 0 8px var(--lvl-glow);
-white-space: nowrap;
-}
-.hud-logo span {
-color: var(--lvl-accent);
-}
-#hud-level {
-display: flex;
-align-items: center;
-gap: 8px;
-min-width: 0;
-pointer-events: auto;
-}
-.level-badge {
-flex: none;
-display: flex;
-align-items: center;
-gap: 6px;
-padding: 2px 8px 2px 3px;
-background: #1a130e;
-border: 3px solid var(--ink);
-box-shadow: inset 0 0 0 2px var(--lvl-accent), 0 2px 0 rgba(0, 0, 0, 0.4);
-color: var(--lvl-accent2);
-font-family: inherit;
-cursor: pointer;
-border-radius: 0;
-touch-action: manipulation;
-white-space: nowrap;
-}
-.level-badge:active {
-transform: translateY(1px);
-}
-#level-num {
-display: inline-flex;
-align-items: center;
-justify-content: center;
-width: 22px;
-height: 22px;
-font-family: 'Press Start 2P', monospace;
-font-size: 11px;
-color: #1a130e;
-background: var(--lvl-accent);
-box-shadow: 0 0 8px var(--lvl-glow);
-flex: none;
-}
-#level-name {
-font-size: 16px;
-font-weight: 700;
-line-height: 1;
-text-shadow: 1px 1px 0 #000;
-}
-#xp-wrap {
-flex: 1 1 auto;
-min-width: 0;
-display: flex;
-align-items: center;
-gap: 7px;
-}
-#xp-bar {
-flex: 1 1 auto;
-min-width: 36px;
-height: 14px;
-background: #120d09;
-border: 2px solid #0d0906;
-box-shadow: inset 0 0 0 1px #3a2b20;
-overflow: hidden;
-}
-#xp-fill {
-width: 0%;
-height: 100%;
-background: linear-gradient(180deg, var(--lvl-accent2), var(--lvl-accent) 55%, var(--lvl-accent));
-box-shadow: 0 0 8px var(--lvl-glow);
-transition: width 0.35s steps(8);
-}
-#xp-text {
-flex: none;
-font-family: 'Press Start 2P', monospace;
-font-size: 9px;
-color: var(--lvl-accent2);
-text-shadow: 1px 1px 0 #000;
-white-space: nowrap;
-}
-.level-open {
-flex: none;
-padding: 5px 9px 4px;
-background: linear-gradient(180deg, #4d3a2b, #33251b);
-border: 3px solid var(--ink);
-box-shadow: inset 0 0 0 2px var(--lvl-accent), 0 2px 0 #140f0b;
-color: var(--lvl-accent2);
-font-family: inherit;
-font-size: 14px;
-font-weight: 700;
-line-height: 1;
-cursor: pointer;
-border-radius: 0;
-touch-action: manipulation;
-white-space: nowrap;
-}
-.level-open:active {
-transform: translateY(1px);
-}
-.hud-stats {
-display: flex;
-gap: 8px;
-margin-left: auto;
-align-items: center;
-}
-.stat {
-display: flex;
-align-items: center;
-gap: 6px;
-background: #1a130e;
-border: 3px solid var(--ink);
-box-shadow: inset 0 0 0 2px #5b422c, 0 2px 0 rgba(0, 0, 0, 0.4);
-padding: 3px 10px 3px 6px;
-min-width: 84px;
-font-family: 'Press Start 2P', monospace;
-font-size: 11px;
-color: var(--gold-2);
-text-shadow: 1px 1px 0 #000;
-}
-#stat-pop {
-color: #a9e8ff;
-}
-#stat-income {
-color: #7fe08f;
-}
-#stat-income.neg {
-color: #ff8a6b;
-}
-#stat-income.pos {
-color: #7fe08f;
-}
-.stat-icon {
-width: 20px;
-height: 20px;
-image-rendering: pixelated;
-flex: none;
-}
-#save-status {
-position: absolute;
-top: calc(100% + 6px);
-left: 50%;
-transform: translateX(-50%) translateY(-4px);
-background: #14281a;
-color: #9cf08f;
-border: 2px solid #0a160d;
-box-shadow: 0 0 0 2px #2f6b3a;
-padding: 3px 10px;
-font-size: 14px;
-font-weight: 600;
-border-radius: 2px;
-opacity: 0;
-transition: opacity 0.25s, transform 0.25s;
-white-space: nowrap;
-}
-#save-status.show {
-opacity: 1;
-transform: translateX(-50%) translateY(0);
-}
-#zoom-controls {
-position: absolute;
-right: calc(10px + env(safe-area-inset-right));
-top: 50%;
-transform: translateY(-50%);
-display: flex;
-flex-direction: column;
-gap: 8px;
-z-index: 6;
-}
-.px-btn {
-width: 46px;
-height: 46px;
-padding: 0;
-font-family: 'Press Start 2P', monospace;
-font-size: 16px;
-line-height: 1;
-color: var(--gold-2);
-background: linear-gradient(180deg, #4d3a2b, #33251b);
-border: 3px solid var(--ink);
-box-shadow: inset 0 0 0 2px #6b4f34, 0 3px 0 #140f0b;
-cursor: pointer;
-border-radius: 0;
-touch-action: manipulation;
-}
-.px-btn:active {
-transform: translateY(2px);
-box-shadow: inset 0 0 0 2px #6b4f34, 0 1px 0 #140f0b;
-}
-#toast {
-position: absolute;
-left: 50%;
-bottom: 236px;
-transform: translateX(-50%) translateY(8px);
-background: rgba(20, 14, 10, 0.94);
-border: 3px solid var(--ink);
-box-shadow: 0 0 0 2px var(--gold-dark), 0 4px 0 rgba(0, 0, 0, 0.4);
-color: var(--text);
-padding: 8px 14px;
-font-size: 16px;
-font-weight: 600;
-line-height: 1.25;
-text-align: center;
-white-space: normal;
-opacity: 0;
-pointer-events: none;
-transition: opacity 0.18s, transform 0.18s;
-z-index: 8;
-max-width: calc(100vw - 24px);
-}
-#toast.show {
-opacity: 1;
-transform: translateX(-50%) translateY(0);
-}
-#build-panel {
-position: absolute;
-left: 50%;
-bottom: calc(10px + env(safe-area-inset-bottom));
-transform: translateX(-50%);
-width: min(calc(100vw - 16px), 900px);
-background: linear-gradient(180deg, #33251b, #241a12);
-border: 3px solid var(--ink);
-box-shadow: inset 0 0 0 3px #5b422c, 0 0 0 3px #0d0906, 0 5px 0 rgba(0, 0, 0, 0.4);
-padding: 8px 8px 6px;
-z-index: 7;
-}
-#expand-info {
-display: none;
-justify-content: space-between;
-align-items: center;
-gap: 8px;
-margin-bottom: 6px;
-padding: 3px 8px;
-background: #1a130e;
-border: 2px solid #17110c;
-box-shadow: inset 0 0 0 2px #4a3626;
-color: var(--muted);
-font-size: 14px;
-font-weight: 600;
-line-height: 1.2;
-white-space: nowrap;
-}
-#expand-info.show {
-display: flex;
-}
-#expand-info b {
-color: var(--gold-2);
-font-family: 'Press Start 2P', monospace;
-font-size: 10px;
-font-weight: 400;
-text-shadow: 1px 1px 0 #000;
-}
-#build-tabs {
-display: flex;
-gap: 4px;
-margin-bottom: 6px;
-}
-.build-tab {
-flex: 1 1 0;
-min-width: 0;
-padding: 6px 4px 5px;
-background: #2a1e15;
-border: 3px solid #17110c;
-box-shadow: inset 0 0 0 2px #4a3626;
-color: var(--muted);
-font-family: inherit;
-font-size: 14px;
-font-weight: 700;
-line-height: 1;
-white-space: nowrap;
-cursor: pointer;
-border-radius: 0;
-touch-action: manipulation;
-}
-.build-tab.active {
-background: #5b422c;
-color: var(--gold-2);
-box-shadow: inset 0 0 0 2px var(--gold), 0 2px 0 #120d09;
-}
-#build-bar {
-display: flex;
-gap: 6px;
-overflow-x: auto;
-overflow-y: hidden;
-padding: 2px 2px 6px;
-scrollbar-width: thin;
-scrollbar-color: var(--gold-dark) #1a130e;
--webkit-overflow-scrolling: touch;
-touch-action: pan-x;
-}
-#build-bar::-webkit-scrollbar {
-height: 6px;
-}
-#build-bar::-webkit-scrollbar-track {
-background: #1a130e;
-}
-#build-bar::-webkit-scrollbar-thumb {
-background: var(--gold-dark);
-}
-.build-card {
-flex: none;
-width: 88px;
-display: flex;
-flex-direction: column;
-align-items: center;
-gap: 2px;
-padding: 5px 4px 4px;
-background: #3f2f22;
-border: 3px solid #17110c;
-box-shadow: inset 0 0 0 2px #5b422c, 0 3px 0 #120d09;
-color: var(--text);
-font-family: inherit;
-cursor: pointer;
-border-radius: 0;
-touch-action: manipulation;
-transition: transform 0.08s;
-}
-.build-card:hover {
-background: #4a3828;
-}
-.build-card.selected {
-background: #58412a;
-box-shadow: inset 0 0 0 2px var(--gold), 0 4px 0 #120d09, 0 0 12px rgba(242, 193, 78, 0.45);
-transform: translateY(-3px);
-}
-.build-card.disabled {
-opacity: 0.5;
-}
-.build-thumb {
-width: 44px;
-height: 44px;
-image-rendering: pixelated;
-pointer-events: none;
-}
-.build-thumb-wrap {
-position: relative;
-display: block;
-width: 44px;
-height: 44px;
-flex: none;
-}
-.lock-badge {
-position: absolute;
-right: -5px;
-bottom: -3px;
-width: 19px;
-height: 19px;
-image-rendering: pixelated;
-pointer-events: none;
-}
-.build-card.locked {
-background: #2a2119;
-}
-.build-card.locked:hover {
-background: #2f251c;
-}
-.build-card.locked .build-thumb {
-opacity: 0.4;
-filter: grayscale(0.8);
-}
-.build-card.locked .build-name {
-color: var(--muted);
-}
-.build-card.locked .build-cost {
-color: #cdb583;
-}
-.build-name {
-font-size: 13px;
-font-weight: 700;
-line-height: 1.05;
-text-align: center;
-min-height: 27px;
-max-width: 100%;
-display: flex;
-align-items: center;
-overflow-wrap: break-word;
-}
-.build-cost {
-display: flex;
-align-items: center;
-justify-content: center;
-gap: 3px;
-font-family: 'Press Start 2P', monospace;
-font-size: 9px;
-color: var(--gold-2);
-text-shadow: 1px 1px 0 #000;
-min-height: 16px;
-white-space: nowrap;
-}
-.cost-icon {
-width: 14px;
-height: 14px;
-image-rendering: pixelated;
-flex: none;
-}
-#build-hint {
-text-align: center;
-font-size: 13px;
-color: var(--muted);
-padding-top: 1px;
-line-height: 1.15;
-min-height: 16px;
-}
-.modal {
-position: absolute;
-inset: 0;
-z-index: 20;
-display: flex;
-align-items: center;
-justify-content: center;
-padding: 14px;
-background: rgba(10, 7, 5, 0.78);
-}
-.modal[hidden] {
-display: none;
-}
-.modal-panel {
-width: min(100%, 540px);
-max-height: 100%;
-display: flex;
-flex-direction: column;
-background: linear-gradient(180deg, #33251b, #241a12);
-border: 3px solid var(--ink);
-box-shadow: inset 0 0 0 3px var(--lvl-accent), 0 0 0 3px #0d0906, 0 8px 0 rgba(0, 0, 0, 0.45);
-}
-.modal-head {
-flex: none;
-display: flex;
-align-items: center;
-justify-content: space-between;
-gap: 8px;
-padding: 8px 8px 8px 12px;
-background: #1a130e;
-border-bottom: 3px solid var(--ink);
-box-shadow: 0 3px 0 var(--lvl-glow);
-}
-.modal-title {
-font-family: 'Press Start 2P', monospace;
-font-size: 11px;
-color: var(--lvl-accent2);
-text-shadow: 2px 2px 0 #000;
-}
-.modal-close {
-width: 34px;
-height: 34px;
-font-size: 14px;
-flex: none;
-}
-.levels-list {
-overflow-y: auto;
-padding: 10px;
-display: flex;
-flex-direction: column;
-gap: 8px;
-touch-action: pan-y;
--webkit-overflow-scrolling: touch;
-user-select: text;
-scrollbar-width: thin;
-scrollbar-color: var(--gold-dark) #1a130e;
-}
-.levels-list::-webkit-scrollbar {
-width: 8px;
-}
-.levels-list::-webkit-scrollbar-track {
-background: #1a130e;
-}
-.levels-list::-webkit-scrollbar-thumb {
-background: var(--gold-dark);
-}
-.level-row {
-padding: 8px 10px;
-background: #2a1e15;
-border: 3px solid #17110c;
-box-shadow: inset 0 0 0 2px #4a3626;
-}
-.level-row.done {
-opacity: 0.85;
-}
-.level-row.current {
-background: #3a2a1c;
-box-shadow: inset 0 0 0 2px var(--lvl-accent), 0 0 12px var(--lvl-glow);
-}
-.level-row-head {
-display: flex;
-align-items: center;
-gap: 8px;
-flex-wrap: wrap;
-}
-.level-row-num {
-display: inline-flex;
-align-items: center;
-justify-content: center;
-width: 24px;
-height: 24px;
-flex: none;
-font-family: 'Press Start 2P', monospace;
-font-size: 11px;
-color: #1a130e;
-background: #6b4f34;
-}
-.level-row.current .level-row-num {
-background: var(--lvl-accent);
-box-shadow: 0 0 8px var(--lvl-glow);
-}
-.level-row-name {
-font-size: 19px;
-font-weight: 700;
-line-height: 1;
-color: var(--text);
-}
-.level-row.current .level-row-name {
-color: var(--lvl-accent2);
-}
-.level-row-state {
-margin-left: auto;
-padding: 4px 6px;
-font-family: 'Press Start 2P', monospace;
-font-size: 8px;
-white-space: nowrap;
-color: var(--muted);
-background: #1a130e;
-border: 2px solid #0d0906;
-}
-.level-row.current .level-row-state {
-color: #1a130e;
-background: var(--lvl-accent);
-border-color: var(--ink);
-}
-.level-row.done .level-row-state {
-color: #9cf08f;
-}
-.level-row-desc {
-margin-top: 4px;
-font-size: 14px;
-line-height: 1.2;
-color: var(--muted);
-}
-.level-line {
-margin-top: 5px;
-font-size: 15px;
-line-height: 1.3;
-color: var(--text);
-}
-.level-line .lbl {
-color: var(--muted);
-}
-.req-item {
-display: inline-block;
-margin-right: 8px;
-white-space: nowrap;
-}
-.req-item.ok {
-color: #9cf08f;
-}
-.req-item.no {
-color: #ff9c8a;
-}
-.reward-line {
-color: var(--gold-2);
-}
-.reward-unlock {
-color: var(--lvl-accent2);
-}
-.levelup {
-position: absolute;
-inset: 0;
-z-index: 30;
-display: flex;
-align-items: center;
-justify-content: center;
-padding: 18px;
-background: rgba(8, 6, 4, 0.74);
-}
-.levelup[hidden] {
-display: none;
-}
-.levelup-card {
-position: relative;
-width: min(100%, 380px);
-padding: 18px 16px 16px;
-text-align: center;
-overflow: hidden;
-background: linear-gradient(180deg, #3c2b1d, #241911);
-border: 4px solid var(--ink);
-box-shadow: inset 0 0 0 3px var(--lvl-accent), 0 0 0 4px #0d0906, 0 0 0 7px var(--lvl-accent2), 0 0 40px var(--lvl-glow), 0 10px 0 rgba(0, 0, 0, 0.45);
-animation: lvl-card-in 0.45s steps(6) both;
-}
-@keyframes lvl-card-in {
-0% { transform: scale(0.5) translateY(30px); opacity: 0; }
-60% { transform: scale(1.06) translateY(-4px); opacity: 1; }
-100% { transform: scale(1) translateY(0); opacity: 1; }
-}
-.levelup-confetti {
-position: absolute;
-inset: 0;
-overflow: hidden;
-pointer-events: none;
-}
-.confetti-px {
-position: absolute;
-top: -12px;
-width: 6px;
-height: 6px;
-animation-name: lvl-fall;
-animation-timing-function: linear;
-animation-fill-mode: forwards;
-}
-@keyframes lvl-fall {
-0% { transform: translateY(0) rotate(0deg); opacity: 1; }
-85% { opacity: 1; }
-100% { transform: translateY(440px) rotate(180deg); opacity: 0; }
-}
-.levelup-kicker {
-position: relative;
-font-family: 'Press Start 2P', monospace;
-font-size: 9px;
-letter-spacing: 1px;
-color: var(--lvl-accent);
-text-shadow: 1px 1px 0 #000;
-animation: lvl-blink 0.7s steps(2) infinite;
-}
-@keyframes lvl-blink {
-0%, 100% { opacity: 1; }
-50% { opacity: 0.55; }
-}
-.levelup-badge {
-position: relative;
-display: inline-block;
-margin-top: 10px;
-padding: 5px 10px 4px;
-font-family: 'Press Start 2P', monospace;
-font-size: 11px;
-color: #1a130e;
-background: var(--lvl-accent);
-box-shadow: 0 3px 0 #0d0906;
-}
-.levelup-name {
-position: relative;
-margin-top: 10px;
-font-family: 'Press Start 2P', monospace;
-font-size: 20px;
-line-height: 1.25;
-color: var(--lvl-accent2);
-text-shadow: 3px 3px 0 #000, 0 0 14px var(--lvl-glow);
-animation: lvl-name-in 0.5s 0.15s steps(5) both;
-}
-@keyframes lvl-name-in {
-0% { transform: translateY(14px) scale(0.85); opacity: 0; }
-100% { transform: none; opacity: 1; }
-}
-.levelup-rewards {
-position: relative;
-margin-top: 12px;
-display: flex;
-flex-direction: column;
-gap: 5px;
-font-size: 16px;
-font-weight: 700;
-line-height: 1.2;
-color: var(--text);
-}
-.levelup-rewards .reward-line {
-padding: 5px 8px;
-background: #1a130e;
-border: 2px solid #0d0906;
-box-shadow: inset 0 0 0 2px #4a3626;
-animation: lvl-reward-in 0.35s steps(4) both;
-}
-@keyframes lvl-reward-in {
-0% { transform: translateX(-12px); opacity: 0; }
-100% { transform: none; opacity: 1; }
-}
-.levelup-ok {
-position: relative;
-margin-top: 14px;
-padding: 10px 22px 9px;
-font-family: 'Press Start 2P', monospace;
-font-size: 11px;
-color: #1a130e;
-background: linear-gradient(180deg, var(--lvl-accent2), var(--lvl-accent));
-border: 3px solid var(--ink);
-box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.35), 0 4px 0 #0d0906;
-cursor: pointer;
-border-radius: 0;
-touch-action: manipulation;
-}
-.levelup-ok:active {
-transform: translateY(2px);
-box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.35), 0 2px 0 #0d0906;
-}
-.hud-icon-btn {
-position: relative;
-flex: none;
-display: flex;
-align-items: center;
-justify-content: center;
-width: 34px;
-height: 34px;
-padding: 0;
-background: #1a130e;
-border: 3px solid var(--ink);
-box-shadow: inset 0 0 0 2px var(--lvl-accent), 0 2px 0 rgba(0, 0, 0, 0.4);
-cursor: pointer;
-border-radius: 0;
-pointer-events: auto;
-touch-action: manipulation;
-}
-.hud-icon-btn:active {
-transform: translateY(1px);
-}
-.econ-alert {
-position: absolute;
-top: -5px;
-right: -5px;
-width: 10px;
-height: 10px;
-background: #ff6b4d;
-border: 2px solid #140f0b;
-box-shadow: 0 0 6px rgba(255, 107, 77, 0.8);
-animation: lvl-blink 1s steps(2) infinite;
-}
-.econ-alert[hidden] {
-display: none;
-}
-#money-value,
-#pop-value,
-#income-value {
-display: inline-block;
-}
-.bump {
-animation: px-bump 0.36s steps(4);
-}
-@keyframes px-bump {
-0% { transform: scale(1); }
-35% { transform: scale(1.18); }
-100% { transform: scale(1); }
-}
-.money-float {
-position: absolute;
-z-index: 9;
-transform: translateX(-50%);
-font-family: 'Press Start 2P', monospace;
-font-size: 10px;
-text-shadow: 2px 2px 0 #000;
-pointer-events: none;
-white-space: nowrap;
-animation: money-float 1.15s steps(8) forwards;
-}
-.money-float.pos {
-color: #9cf08f;
-}
-.money-float.neg {
-color: #ff9c8a;
-}
-@keyframes money-float {
-0% { transform: translate(-50%, 0) scale(0.8); opacity: 0; }
-15% { transform: translate(-50%, 4px) scale(1.1); opacity: 1; }
-100% { transform: translate(-50%, 30px) scale(1); opacity: 0; }
-}
-.econ-panel {
-width: min(100%, 560px);
-}
-.econ-body {
-overflow-y: auto;
-padding: 10px;
-display: flex;
-flex-direction: column;
-gap: 8px;
-touch-action: pan-y;
--webkit-overflow-scrolling: touch;
-user-select: text;
-scrollbar-width: thin;
-scrollbar-color: var(--gold-dark) #1a130e;
-}
-.econ-body::-webkit-scrollbar {
-width: 8px;
-}
-.econ-body::-webkit-scrollbar-track {
-background: #1a130e;
-}
-.econ-body::-webkit-scrollbar-thumb {
-background: var(--gold-dark);
-}
-.econ-net {
-padding: 8px 10px 9px;
-text-align: center;
-background: #1a130e;
-border: 3px solid #17110c;
-box-shadow: inset 0 0 0 2px #4a3626;
-}
-.econ-net.pos {
-box-shadow: inset 0 0 0 2px #3f8a4f, 0 0 12px rgba(127, 224, 143, 0.25);
-}
-.econ-net.neg {
-box-shadow: inset 0 0 0 2px #a84a3a, 0 0 12px rgba(255, 138, 107, 0.25);
-}
-.econ-net-label {
-font-family: 'Press Start 2P', monospace;
-font-size: 8px;
-letter-spacing: 1px;
-color: var(--muted);
-}
-.econ-net-val {
-display: inline-block;
-margin-top: 6px;
-font-family: 'Press Start 2P', monospace;
-font-size: 22px;
-line-height: 1.15;
-color: var(--gold-2);
-text-shadow: 2px 2px 0 #000;
-}
-.econ-net.pos .econ-net-val {
-color: #9cf08f;
-}
-.econ-net.neg .econ-net-val {
-color: #ff9c8a;
-}
-.econ-net-sub {
-margin-top: 6px;
-font-size: 14px;
-color: var(--muted);
-}
-.econ-grid {
-display: grid;
-grid-template-columns: 1fr 1fr;
-gap: 8px;
-}
-.econ-tile {
-min-width: 0;
-padding: 7px 8px 8px;
-background: #2a1e15;
-border: 3px solid #17110c;
-box-shadow: inset 0 0 0 2px #4a3626;
-}
-.econ-tile-top {
-display: flex;
-align-items: center;
-gap: 5px;
-}
-.econ-icon {
-width: 16px;
-height: 16px;
-image-rendering: pixelated;
-flex: none;
-}
-.econ-tile-label {
-font-size: 13px;
-font-weight: 700;
-line-height: 1.05;
-color: var(--muted);
-}
-.econ-tile-val {
-display: inline-block;
-margin-top: 3px;
-font-family: 'Press Start 2P', monospace;
-font-size: 16px;
-line-height: 1.2;
-color: var(--gold-2);
-text-shadow: 1px 1px 0 #000;
-}
-.econ-tile-sub {
-margin-top: 3px;
-font-size: 12px;
-line-height: 1.1;
-color: var(--muted);
-}
-.econ-tile.blue .econ-tile-val {
-color: #a9e8ff;
-}
-.econ-tile.green .econ-tile-val {
-color: #9cf08f;
-}
-.econ-tile.red .econ-tile-val {
-color: #ffb09c;
-}
-.econ-tile.ok .econ-tile-val {
-color: #9cf08f;
-}
-.econ-tile.warn {
-box-shadow: inset 0 0 0 2px #ff6b4d, 0 0 10px rgba(255, 107, 77, 0.3);
-}
-.econ-tile.warn .econ-tile-val {
-color: #ff8a6b;
-}
-.econ-jobs {
-padding: 8px 10px 9px;
-background: #2a1e15;
-border: 3px solid #17110c;
-box-shadow: inset 0 0 0 2px #4a3626;
-}
-.econ-jobs-head {
-display: flex;
-justify-content: space-between;
-align-items: center;
-gap: 8px;
-font-size: 14px;
-font-weight: 700;
-color: var(--text);
-}
-.econ-jobs-head b {
-font-family: 'Press Start 2P', monospace;
-font-size: 9px;
-font-weight: 400;
-color: var(--gold-2);
-text-shadow: 1px 1px 0 #000;
-white-space: nowrap;
-}
-.econ-bar {
-margin-top: 6px;
-height: 14px;
-background: #120d09;
-border: 2px solid #0d0906;
-box-shadow: inset 0 0 0 1px #3a2b20;
-overflow: hidden;
-}
-#econ-bar-fill {
-width: 0%;
-height: 100%;
-background: linear-gradient(180deg, #a9f0a4, #5cc56e 55%, #4aa85c);
-transition: width 0.35s steps(8);
-}
-#econ-bar-fill.low {
-background: linear-gradient(180deg, #ffd09c, #ff9d4d 55%, #d97a2b);
-}
-.econ-note {
-margin-top: 6px;
-font-size: 13px;
-line-height: 1.25;
-color: var(--muted);
-}
-.econ-section-title {
-margin-top: 2px;
-font-family: 'Press Start 2P', monospace;
-font-size: 8px;
-letter-spacing: 1px;
-color: var(--lvl-accent2);
-text-shadow: 1px 1px 0 #000;
-}
-.econ-breakdown {
-display: flex;
-flex-direction: column;
-gap: 5px;
-}
-.econ-row {
-padding: 5px 8px 6px;
-background: #2a1e15;
-border: 2px solid #17110c;
-box-shadow: inset 0 0 0 2px #3c2c1f;
-}
-.econ-row-name {
-font-size: 14px;
-font-weight: 700;
-line-height: 1.1;
-color: var(--text);
-}
-.econ-row-count {
-font-family: 'Press Start 2P', monospace;
-font-size: 8px;
-font-weight: 400;
-color: var(--gold-2);
-}
-.econ-row-nums {
-margin-top: 3px;
-display: flex;
-flex-wrap: wrap;
-gap: 3px 10px;
-font-size: 12px;
-font-weight: 600;
-line-height: 1.2;
-}
-.er {
-white-space: nowrap;
-}
-.er-jobs,
-.er-pop {
-color: #a9e8ff;
-}
-.er-inc {
-color: #9cf08f;
-}
-.er-up {
-color: #ffb09c;
-}
-.er-net {
-color: var(--gold-2);
-font-weight: 700;
-}
-.er-net.pos {
-color: #9cf08f;
-}
-.er-net.neg {
-color: #ff8a6b;
-}
-.econ-empty {
-padding: 8px;
-font-size: 14px;
-color: var(--muted);
-text-align: center;
-}
-@media (max-width: 640px) {
-#hud {
-gap: 6px;
-padding-top: calc(6px + env(safe-area-inset-top));
-padding-bottom: 6px;
-}
-#hud-top {
-gap: 6px;
-}
-.hud-logo {
-font-size: 9px;
-}
-#hud-level {
-gap: 5px;
-}
-#level-name {
-font-size: 14px;
-}
-#xp-text {
-font-size: 8px;
-}
-.level-open {
-font-size: 13px;
-padding: 5px 7px 4px;
-}
-.hud-stats {
-gap: 5px;
-}
-.stat {
-font-size: 10px;
-min-width: 62px;
-padding: 3px 7px 3px 5px;
-gap: 4px;
-}
-#stat-income {
-min-width: 54px;
-}
-.stat-icon {
-width: 18px;
-height: 18px;
-}
-.hud-icon-btn {
-width: 32px;
-height: 32px;
-}
-#build-panel {
-width: calc(100vw - 12px);
-bottom: calc(6px + env(safe-area-inset-bottom));
-padding: 6px 6px 4px;
-}
-.build-card {
-width: 80px;
-}
-.build-thumb {
-width: 40px;
-height: 40px;
-}
-.build-name {
-font-size: 12px;
-}
-#build-hint {
-font-size: 12px;
-}
-#toast {
-bottom: 252px;
-font-size: 15px;
-}
-.build-tab {
-padding: 6px 2px 5px;
-font-size: 13px;
-}
-#expand-info {
-font-size: 13px;
-padding: 2px 6px;
-margin-bottom: 5px;
-}
-#expand-info b {
-font-size: 9px;
-}
-.px-btn {
-width: 42px;
-height: 42px;
-font-size: 14px;
-}
-}
-@media (max-width: 420px) {
-#hud {
-gap: 4px;
-padding-left: calc(8px + env(safe-area-inset-left));
-padding-right: calc(8px + env(safe-area-inset-right));
-}
-.hud-logo {
-font-size: 8px;
-letter-spacing: 0;
-}
-#hud-level {
-gap: 4px;
-}
-.level-badge {
-gap: 4px;
-padding: 2px 5px 2px 2px;
-}
-#level-num {
-width: 19px;
-height: 19px;
-font-size: 9px;
-}
-#level-name {
-font-size: 12px;
-}
-#xp-wrap {
-gap: 4px;
-}
-#xp-text {
-font-size: 7px;
-}
-.level-open {
-font-size: 12px;
-padding: 4px 5px 3px;
-}
-.hud-stats {
-gap: 4px;
-}
-.stat {
-font-size: 9px;
-min-width: 0;
-padding: 3px 5px 3px 4px;
-gap: 3px;
-}
-#stat-income {
-min-width: 0;
-}
-.stat-icon {
-width: 16px;
-height: 16px;
-}
-.hud-icon-btn {
-width: 28px;
-height: 28px;
-border-width: 2px;
-}
-.econ-grid {
-gap: 6px;
-}
-.econ-tile {
-padding: 6px 6px 7px;
-}
-.econ-tile-label {
-font-size: 12px;
-}
-.econ-tile-val {
-font-size: 13px;
-}
-.econ-net-val {
-font-size: 18px;
-}
-.econ-jobs-head {
-font-size: 13px;
-}
-.econ-jobs-head b {
-font-size: 8px;
-}
-.modal-title {
-font-size: 9px;
-}
-.build-tab {
-font-size: 12px;
-padding: 5px 1px 4px;
-gap: 0;
-}
-#expand-info {
-font-size: 12px;
-padding: 2px 4px;
-gap: 4px;
-margin-bottom: 4px;
-}
-#expand-info b {
-font-size: 8px;
-}
-}
-@media (max-width: 350px) {
-.hud-logo {
-display: none;
-}
-#level-name {
-font-size: 11px;
-}
-#xp-bar {
-min-width: 14px;
-}
-#xp-text {
-font-size: 6px;
-}
-.level-open {
-font-size: 11px;
-}
-}
-@media (max-height: 480px) {
-#build-hint {
-display: none;
-}
-.build-name {
-min-height: 0;
-}
-.build-card {
-width: 74px;
-}
-.build-thumb {
-width: 34px;
-height: 34px;
-}
-#build-panel {
-padding: 4px 6px 3px;
-}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#1a130e;font-family:'Pixelify Sans',system-ui,sans-serif;color:#f4e6c8}
+canvas{display:block;image-rendering:pixelated;image-rendering:crisp-edges}
+#game-root{position:fixed;inset:0}
+#game-canvas{position:absolute;inset:0;width:100%;height:100%}
+#hud{position:fixed;top:0;left:0;right:0;z-index:10;pointer-events:none}
+#hud-top{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;background:linear-gradient(180deg,rgba(26,19,14,.92),rgba(26,19,14,0));pointer-events:auto}
+.hud-logo{font-family:'Press Start 2P',monospace;font-size:12px;color:#f4c542;text-shadow:2px 2px #000}
+.hud-logo span{color:#e87a3a}
+.hud-stats{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.stat{display:flex;align-items:center;gap:4px;background:rgba(0,0,0,.55);border:1px solid #5a3a22;border-radius:6px;padding:3px 6px;font-size:12px}
+.stat-icon{width:16px;height:16px}
+#hud-level{display:flex;align-items:center;gap:6px;padding:4px 10px 8px;pointer-events:auto;flex-wrap:wrap}
+.level-badge{background:rgba(0,0,0,.55);border:1px solid #f4c542;border-radius:6px;padding:3px 8px;color:#f4c542;font-size:11px;cursor:pointer}
+.level-badge:hover{background:rgba(244,197,66,.15)}
+#xp-wrap{flex:1;min-width:80px;display:flex;align-items:center;gap:4px}
+#xp-bar{flex:1;height:8px;background:rgba(0,0,0,.5);border:1px solid #5a3a22;border-radius:4px;overflow:hidden}
+#xp-fill{height:100%;background:linear-gradient(90deg,#e87a3a,#f4c542);width:0}
+#xp-text{font-size:10px;white-space:nowrap}
+.hud-icon-btn{background:rgba(0,0,0,.55);border:1px solid #5a3a22;border-radius:6px;padding:3px 6px;color:#f4e6c8;cursor:pointer;font-size:12px}
+.hud-icon-btn:hover{background:rgba(244,197,66,.15)}
+.econ-alert{display:inline-block;width:8px;height:8px;background:#e84a3a;border-radius:50%;margin-left:4px;vertical-align:middle}
+.hub-alert{display:inline-block;width:8px;height:8px;background:#e84a3a;border-radius:50%;margin-left:4px;vertical-align:middle}
+.account-btn{background:rgba(0,0,0,.55);border:1px solid #5a3a22;border-radius:6px;padding:3px 8px;color:#f4e6c8;cursor:pointer;font-size:11px}
+.account-btn:hover{background:rgba(244,197,66,.15)}
+#save-status{position:fixed;top:4px;right:10px;font-size:10px;color:#9a8a6a;z-index:11;pointer-events:none}
+#zoom-controls{position:fixed;right:10px;bottom:90px;display:flex;flex-direction:column;gap:6px;z-index:9}
+#zoom-controls button{width:34px;height:34px;background:rgba(0,0,0,.6);border:1px solid #5a3a22;border-radius:6px;color:#f4e6c8;font-size:18px;cursor:pointer}
+#zoom-controls button:hover{background:rgba(244,197,66,.15)}
+.px-btn{background:rgba(0,0,0,.6);border:1px solid #5a3a22;border-radius:6px;color:#f4e6c8;cursor:pointer}
+.px-icon-btn{width:34px;height:34px;display:flex;align-items:center;justify-content:center;padding:0}
+#build-panel{position:fixed;bottom:0;left:0;right:0;z-index:10;background:linear-gradient(180deg,rgba(26,19,14,0),rgba(26,19,14,.95) 20%);padding:8px 10px 10px;pointer-events:auto}
+#expand-info{display:flex;gap:12px;font-size:11px;color:#9a8a6a;margin-bottom:4px}
+#build-tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px}
+.build-tab{background:rgba(0,0,0,.55);border:1px solid #5a3a22;border-radius:6px;padding:4px 8px;color:#f4e6c8;font-size:11px;cursor:pointer}
+.build-tab.active{background:rgba(244,197,66,.25);border-color:#f4c542;color:#f4c542}
+.build-tab:hover{background:rgba(244,197,66,.15)}
+#build-bar{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.build-card{min-width:76px;background:rgba(0,0,0,.55);border:1px solid #5a3a22;border-radius:6px;padding:4px;cursor:pointer;text-align:center;font-size:10px;color:#f4e6c8;flex-shrink:0}
+.build-card:hover{background:rgba(244,197,66,.15)}
+.build-card.selected{border-color:#f4c542;background:rgba(244,197,66,.2)}
+.build-card canvas{width:32px;height:32px;display:block;margin:0 auto 2px}
+.build-card .cost{color:#f4c542;font-size:9px}
+#build-hint{font-size:11px;color:#9a8a6a;margin-top:2px}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:12px}
+.modal[hidden]{display:none}
+.modal-panel{background:#2a1d14;border:2px solid #5a3a22;border-radius:10px;max-width:460px;width:100%;max-height:85vh;display:flex;flex-direction:column;overflow:hidden}
+.modal-head{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid #5a3a22}
+.modal-title{font-family:'Press Start 2P',monospace;font-size:11px;color:#f4c542}
+.modal-close{width:28px;height:28px;font-size:16px}
+.modal-body,.hub-body,.econ-body,.life-body{padding:12px;overflow-y:auto;flex:1}
+.hub-tabs{display:flex;gap:4px;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid #5a3a22}
+.hub-tab{background:rgba(0,0,0,.4);border:1px solid #5a3a22;border-radius:6px;padding:4px 8px;color:#f4e6c8;font-size:10px;cursor:pointer}
+.hub-tab.active{background:rgba(244,197,66,.25);border-color:#f4c542;color:#f4c542}
+.hub-card{background:rgba(0,0,0,.35);border:1px solid #5a3a22;border-radius:8px;padding:10px;margin-bottom:8px}
+.hx-card{background:rgba(0,0,0,.35);border:1px solid #5a3a22;border-radius:8px;padding:10px;margin-bottom:8px}
+.hx-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.hx-name{font-size:13px;color:#f4c542}
+.hx-sub{font-size:11px;color:#9a8a6a;margin-bottom:6px;line-height:1.4}
+.hx-pill{font-size:9px;padding:2px 6px;border-radius:4px;background:rgba(0,0,0,.5);color:#9a8a6a}
+.hx-pill.hx-ok{background:rgba(60,160,80,.25);color:#7adf8a}
+.hx-pill.hx-bad{background:rgba(200,60,60,.25);color:#ff8a8a}
+.hx-actions{display:flex;gap:6px;flex-wrap:wrap}
+.hx-btn{background:rgba(0,0,0,.55);border:1px solid #5a3a22;border-radius:6px;padding:5px 10px;color:#f4e6c8;font-size:11px;cursor:pointer}
+.hx-btn.gold{background:rgba(244,197,66,.25);border-color:#f4c542;color:#f4c542}
+.hx-btn.danger{background:rgba(200,60,60,.25);border-color:#e84a3a;color:#ff8a8a}
+.hx-btn.small{padding:3px 8px;font-size:10px}
+.hx-btn:disabled{opacity:.5;cursor:not-allowed}
+.tut-warn{background:rgba(200,60,60,.15);border:1px solid #e84a3a;border-radius:6px;padding:8px;font-size:11px;color:#ff8a8a;margin-bottom:6px}
+.levelup{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center}
+.levelup[hidden]{display:none}
+.levelup-card{background:#2a1d14;border:2px solid #f4c542;border-radius:12px;padding:20px;text-align:center;max-width:320px}
+.levelup-kicker{font-family:'Press Start 2P',monospace;font-size:10px;color:#f4c542;margin-bottom:8px}
+.levelup-badge{font-family:'Press Start 2P',monospace;font-size:16px;color:#f4c542;margin-bottom:4px}
+.levelup-name{font-size:14px;color:#f4e6c8;margin-bottom:8px}
+.levelup-rewards{font-size:11px;color:#9a8a6a;margin-bottom:12px}
+.levelup-ok{background:#f4c542;border:none;border-radius:6px;padding:8px 16px;color:#1a130e;font-weight:700;cursor:pointer}
+.offline-row{display:flex;justify-content:space-between;padding:4px 0;font-size:12px;border-bottom:1px solid rgba(90,58,34,.4)}
+.auth-input{width:100%;padding:8px;border:1px solid #5a3a22;border-radius:6px;background:rgba(0,0,0,.4);color:#f4e6c8;font-size:12px;margin-bottom:8px}
+.auth-btn{background:#f4c542;border:none;border-radius:6px;padding:8px 12px;color:#1a130e;font-weight:700;cursor:pointer;width:100%}
+#toast{position:fixed;bottom:120px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.85);border:1px solid #f4c542;border-radius:6px;padding:8px 14px;color:#f4e6c8;font-size:12px;z-index:70;pointer-events:none;opacity:0;transition:opacity .2s}
+#toast.show{opacity:1}
+.pwa-splash{position:fixed;inset:0;z-index:100;background:#1a130e;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .4s ease}
+.pwa-splash-hidden{opacity:0;pointer-events:none}
+.pwa-splash-logo{font-family:'Press Start 2P',monospace;font-size:24px;color:#f4c542;text-shadow:3px 3px #000;letter-spacing:2px}
+.pwa-splash-logo span{color:#e87a3a}
+.pwa-splash-sub{margin-top:12px;font-size:12px;color:#9a8a6a}
+#tut-root{position:fixed;inset:0;z-index:80;pointer-events:none}
+#tut-spot{position:fixed;border:2px solid #f4c542;border-radius:6px;box-shadow:0 0 0 9999px rgba(0,0,0,.55);pointer-events:none;transition:all .15s ease}
+#tut-card{position:fixed;pointer-events:auto;background:#2a1d14;border:2px solid #f4c542;border-radius:10px;padding:12px;max-width:360px;width:calc(100vw - 24px);box-shadow:0 8px 24px rgba(0,0,0,.6)}
+#tut-card.folded{max-height:44px;overflow:hidden}
+#tut-card.folded .tut-text,#tut-card.folded .tut-action,#tut-card.folded .tut-foot{display:none}
+.tut-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;font-size:10px;color:#9a8a6a}
+.tut-top-right{display:flex;gap:6px}
+.tut-count{color:#f4c542}
+.tut-skip{background:none;border:none;color:#9a8a6a;font-size:10px;cursor:pointer;text-decoration:underline}
+.tut-skip:hover{color:#f4e6c8}
+.tut-title{font-family:'Press Start 2P',monospace;font-size:11px;color:#f4c542;margin-bottom:6px}
+.tut-text{font-size:12px;color:#f4e6c8;line-height:1.5;margin-bottom:8px}
+.tut-action{font-size:11px;color:#9a8a6a;margin-bottom:8px;padding:6px;background:rgba(0,0,0,.3);border-radius:6px}
+.tut-action.done{color:#7adf8a;background:rgba(60,160,80,.15)}
+.tut-foot{display:flex;justify-content:space-between;gap:6px}
+#tut-hint-layer{position:fixed;inset:0;pointer-events:none;z-index:75}
+.tut-hint-dot{position:absolute;pointer-events:auto;width:18px;height:18px;border-radius:50%;background:#f4c542;color:#1a130e;border:none;font-family:'Press Start 2P',monospace;font-size:9px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+#tut-tip{position:fixed;pointer-events:auto;background:#2a1d14;border:1px solid #f4c542;border-radius:8px;padding:8px;font-size:11px;color:#f4e6c8;line-height:1.4;z-index:85;box-shadow:0 4px 12px rgba(0,0,0,.6)}
+@media (max-width:720px){
+.hud-logo{font-size:10px}
+.stat{font-size:10px;padding:2px 4px}
+#build-card{min-width:64px}
+#zoom-controls{bottom:110px}
 }
 .px-icon-btn {
 display: flex;
@@ -1478,448 +310,30 @@ left: 23px;
 font-size: 13px;
 }
 }
-.px-icon-btn {
-position: relative;
-}
-.hub-alert {
-position: absolute;
-top: 3px;
-right: 3px;
-width: 10px;
-height: 10px;
-background: #ffd24a;
-border: 2px solid #140f0b;
-pointer-events: none;
-}
-.hub-alert[hidden] {
-display: none;
-}
-.hub-panel {
-width: min(100%, 560px);
-max-height: 100%;
-}
-.hub-tabs {
-flex: none;
-display: flex;
-gap: 4px;
-padding: 6px 8px;
-overflow-x: auto;
-overflow-y: hidden;
-background: #1a130e;
-border-bottom: 3px solid var(--ink);
-touch-action: pan-x;
--webkit-overflow-scrolling: touch;
-scrollbar-width: thin;
-scrollbar-color: var(--gold-dark) #1a130e;
-}
-.hub-tabs::-webkit-scrollbar {
-height: 6px;
-}
-.hub-tabs::-webkit-scrollbar-track {
-background: #1a130e;
-}
-.hub-tabs::-webkit-scrollbar-thumb {
-background: var(--gold-dark);
-}
-.hub-tab {
-flex: none;
-padding: 8px 9px;
-background: #2a1e15;
-border: 3px solid #17110c;
-box-shadow: inset 0 0 0 2px #4a3626;
-color: var(--muted);
-font-family: inherit;
-font-size: 14px;
-font-weight: 700;
-line-height: 1;
-white-space: nowrap;
-cursor: pointer;
-border-radius: 0;
-touch-action: manipulation;
-}
-.hub-tab.active {
-background: #5b422c;
-color: var(--gold-2);
-box-shadow: inset 0 0 0 2px var(--gold), 0 2px 0 #120d09;
-}
-.hub-body {
-overflow-y: auto;
-padding: 10px;
-display: flex;
-flex-direction: column;
-gap: 8px;
-touch-action: pan-y;
--webkit-overflow-scrolling: touch;
-user-select: text;
-scrollbar-width: thin;
-scrollbar-color: var(--gold-dark) #1a130e;
-}
-.hub-body::-webkit-scrollbar {
-width: 8px;
-}
-.hub-body::-webkit-scrollbar-track {
-background: #1a130e;
-}
-.hub-body::-webkit-scrollbar-thumb {
-background: var(--gold-dark);
-}
-.hub-foot {
-flex: none;
-padding: 8px 10px 10px;
-display: flex;
-justify-content: center;
-border-top: 3px solid var(--ink);
-}
-.hx-card {
-padding: 8px 10px;
-background: #2a1e15;
-border: 3px solid #17110c;
-box-shadow: inset 0 0 0 2px #4a3626;
-display: flex;
-flex-direction: column;
-gap: 6px;
-}
-.hx-head {
-display: flex;
-align-items: center;
-justify-content: space-between;
-gap: 8px;
-flex-wrap: wrap;
-}
-.hx-name {
-font-size: 16px;
-font-weight: 700;
-line-height: 1.15;
-color: var(--text);
-}
-.hx-sub {
-font-size: 13px;
-line-height: 1.3;
-color: var(--muted);
-}
-.hx-row {
-display: flex;
-align-items: center;
-justify-content: space-between;
-gap: 10px;
-}
-.hx-list {
-display: flex;
-flex-direction: column;
-gap: 6px;
-}
-.hx-item {
-display: flex;
-align-items: center;
-gap: 8px;
-flex-wrap: wrap;
-padding: 6px 8px;
-background: #33251b;
-border: 2px solid #17110c;
-}
-.hx-item-main {
-flex: 1 1 120px;
-min-width: 0;
-}
-.hx-item-name {
-font-size: 14px;
-font-weight: 700;
-line-height: 1.2;
-color: var(--text);
-}
-.hx-ico {
-width: 24px;
-height: 24px;
-flex: none;
-image-rendering: pixelated;
-}
-.hx-qty {
-font-size: 16px;
-font-weight: 700;
-color: var(--gold-2);
-}
-.hx-pill {
-display: inline-flex;
-align-items: center;
-gap: 4px;
-padding: 3px 6px;
-background: #1a130e;
-border: 2px solid #17110c;
-box-shadow: inset 0 0 0 1px #4a3626;
-font-size: 12px;
-font-weight: 700;
-color: var(--lvl-accent2);
-white-space: nowrap;
-}
-.hx-pill .hx-ico {
-width: 16px;
-height: 16px;
-}
-.hx-ok {
-color: #8fe08f;
-}
-.hx-bad {
-color: #ff8a6a;
-}
-.hx-bar {
-height: 12px;
-background: #120d09;
-border: 2px solid #17110c;
-overflow: hidden;
-}
-.hx-bar > i {
-display: block;
-height: 100%;
-background: linear-gradient(180deg, #ffe27a, #f2c14e);
-}
-.hx-actions {
-display: flex;
-gap: 6px;
-flex-wrap: wrap;
-}
-.hx-btn {
-min-height: 38px;
-padding: 7px 10px;
-background: linear-gradient(180deg, #4d3a2b, #33251b);
-border: 3px solid var(--ink);
-box-shadow: inset 0 0 0 2px #6b4f34, 0 2px 0 #140f0b;
-color: var(--gold-2);
-font-family: inherit;
-font-size: 14px;
-font-weight: 700;
-line-height: 1.1;
-cursor: pointer;
-border-radius: 0;
-touch-action: manipulation;
-}
-.hx-btn:active {
-transform: translateY(1px);
-}
-.hx-btn.small {
-min-height: 36px;
-padding: 6px 8px;
-font-size: 13px;
-}
-.hx-btn.gold {
-background: linear-gradient(180deg, #ffe9a8, var(--gold));
-color: #2a1a0c;
-box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.45), 0 0 10px var(--lvl-glow), 0 2px 0 #0d0906;
-}
-.hx-btn:disabled,
-.hx-btn.disabled {
-opacity: 0.5;
-cursor: default;
-transform: none;
-}
-.hx-needs {
-display: flex;
-gap: 6px;
-flex-wrap: wrap;
-}
-.hx-need {
-display: inline-flex;
-align-items: center;
-gap: 4px;
-padding: 3px 6px;
-background: #1a130e;
-border: 2px solid #17110c;
-font-size: 13px;
-font-weight: 700;
-}
-.hx-need.ok {
-color: #8fe08f;
-}
-.hx-need.bad {
-color: #ff8a6a;
-}
-.hx-need .hx-ico {
-width: 16px;
-height: 16px;
-}
-.hx-metric {
-display: flex;
-flex-direction: column;
-gap: 3px;
-}
-.hx-metric-head {
-display: flex;
-justify-content: space-between;
-font-size: 13px;
-font-weight: 700;
-color: var(--text);
-}
-.hx-off-line {
-display: flex;
-justify-content: space-between;
-align-items: baseline;
-gap: 10px;
-padding: 5px 0;
-border-bottom: 1px solid #17110c;
-font-size: 14px;
-color: var(--text);
-}
-.hx-off-line:last-child {
-border-bottom: 0;
-}
-.hx-off-line span {
-color: var(--muted);
-}
-.hx-off-line b {
-text-align: right;
-}
-.account-btn {
-flex: none;
-max-width: 96px;
-overflow: hidden;
-text-overflow: ellipsis;
-white-space: nowrap;
-padding: 5px 8px 4px;
-background: linear-gradient(180deg, #4d3a2b, #33251b);
-border: 3px solid var(--ink);
-box-shadow: inset 0 0 0 2px #6b4f34, 0 2px 0 #140f0b;
-color: var(--gold-2);
-font-family: inherit;
-font-size: 14px;
-font-weight: 700;
-line-height: 1;
-cursor: pointer;
-border-radius: 0;
-touch-action: manipulation;
-pointer-events: auto;
-}
-.account-btn:active {
-transform: translateY(1px);
-}
-.auth-modal-panel {
-width: min(100%, 440px);
-max-height: 100%;
-}
-.auth-tabs {
-display: flex;
-gap: 4px;
-flex-wrap: wrap;
-}
-.auth-tabs .hub-tab {
-flex: 1 1 auto;
-}
-.auth-form {
-display: flex;
-flex-direction: column;
-gap: 8px;
-}
-.auth-field {
-display: flex;
-flex-direction: column;
-gap: 4px;
-font-size: 13px;
-line-height: 1.25;
-color: var(--muted);
-}
-.auth-field input {
-font-family: inherit;
-font-size: 16px;
-padding: 8px 9px;
-color: var(--text);
-background: #1a130e;
-border: 3px solid #17110c;
-box-shadow: inset 0 0 0 2px #4a3626;
-border-radius: 0;
-user-select: text;
--webkit-user-select: text;
-}
-.auth-field input:focus {
-outline: none;
-border-color: var(--gold-dark);
-}
-.auth-msg {
-min-height: 18px;
-font-size: 14px;
-font-weight: 600;
-line-height: 1.3;
-color: #ff9c7d;
-}
-.auth-msg.ok {
-color: #9cf08f;
-}
-.auth-note {
-font-size: 13px;
-line-height: 1.35;
-color: var(--muted);
-}
-.auth-code {
-font-family: 'Press Start 2P', monospace;
-font-size: 12px;
-line-height: 1.6;
-letter-spacing: 1px;
-color: var(--gold-2);
-background: #1a130e;
-border: 3px solid #17110c;
-padding: 12px 8px;
-text-align: center;
-user-select: text;
--webkit-user-select: text;
-word-break: break-all;
-}
-@media (max-width: 640px) {
-.account-btn {
-font-size: 12px;
-padding: 4px 5px 3px;
-max-width: 72px;
-}
-}
-@media (min-width: 520px) {
-.hub-tabs {
-flex-wrap: wrap;
-overflow-x: visible;
-}
-}
-@media (max-width: 640px) {
-.hub-tab {
-font-size: 13px;
-padding: 7px 8px;
-}
-.hx-btn.small {
-min-height: 38px;
-}
-.hx-name {
-font-size: 15px;
-}
-.hx-sub {
-font-size: 12.5px;
-}
-.hx-btn {
-min-height: 36px;
-font-size: 13px;
-}
-.hub-body {
-padding: 8px;
-gap: 7px;
-}
-.hx-card {
-padding: 7px 8px;
-}
-}
-@media (max-width: 420px) {
-.build-tab {
-font-size: 11px;
-padding: 5px 1px 4px;
-}
-}
-@media (max-width: 380px) {
-.hub-tab {
-font-size: 12px;
-padding: 7px 6px;
-}
-.hx-item {
-padding: 5px 6px;
-gap: 6px;
-}
-.hx-btn {
-padding: 6px 7px;
-}
-}</style>
+.hub-tabs{display:flex;gap:4px;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid #5a3a22}
+.hub-tab{background:rgba(0,0,0,.4);border:1px solid #5a3a22;border-radius:6px;padding:4px 8px;color:#f4e6c8;font-size:10px;cursor:pointer}
+.hub-tab.active{background:rgba(244,197,66,.25);border-color:#f4c542;color:#f4c542}
+.hub-card{background:rgba(0,0,0,.35);border:1px solid #5a3a22;border-radius:8px;padding:10px;margin-bottom:8px}
+.hx-card{background:rgba(0,0,0,.35);border:1px solid #5a3a22;border-radius:8px;padding:10px;margin-bottom:8px}
+.hx-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.hx-name{font-size:13px;color:#f4c542}
+.hx-sub{font-size:11px;color:#9a8a6a;margin-bottom:6px;line-height:1.4}
+.hx-pill{font-size:9px;padding:2px 6px;border-radius:4px;background:rgba(0,0,0,.5);color:#9a8a6a}
+.hx-pill.hx-ok{background:rgba(60,160,80,.25);color:#7adf8a}
+.hx-pill.hx-bad{background:rgba(200,60,60,.25);color:#ff8a8a}
+.hx-actions{display:flex;gap:6px;flex-wrap:wrap}
+.hx-btn{background:rgba(0,0,0,.55);border:1px solid #5a3a22;border-radius:6px;padding:5px 10px;color:#f4e6c8;font-size:11px;cursor:pointer}
+.hx-btn.gold{background:rgba(244,197,66,.25);border-color:#f4c542;color:#f4c542}
+.hx-btn.danger{background:rgba(200,60,60,.25);border-color:#e84a3a;color:#ff8a8a}
+.hx-btn.small{padding:3px 8px;font-size:10px}
+.hx-btn:disabled{opacity:.5;cursor:not-allowed}
+.tut-warn{background:rgba(200,60,60,.15);border:1px solid #e84a3a;border-radius:6px;padding:8px;font-size:11px;color:#ff8a8a;margin-bottom:6px}</style>
 </head>
 <body>
+  <div id="pwa-splash" class="pwa-splash" aria-hidden="true">
+    <div class="pwa-splash-logo">ZALUPA <span>CITY</span></div>
+    <div class="pwa-splash-sub">Загрузка…</div>
+  </div>
   <div id="game-root">
     <canvas id="game-canvas"></canvas>
 
@@ -1956,6 +370,7 @@ padding: 6px 7px;
         </div>
         <button type="button" id="levels-btn" class="level-open" title="Все уровни и требования">Уровни</button>
         <button type="button" id="account-btn" class="account-btn" title="Вход и регистрация по нику и паролю">Войти</button>
+        <button type="button" id="install-app-btn" class="account-btn" hidden>Установить приложение</button>
       </div>
       <div id="save-status">Сохранено</div>
     </header>
@@ -7796,705 +6211,47 @@ Ext.setTimeOffset = setTimeOffset;
 Ext.isReducedMotion = function () { return reducedMotion; };
 })();
 'use strict';
-(function () {
-const Ext = window.ZCExtras;
-if (!Ext) return;
-const City = window.ZCExtrasCity;
-const Sprites = window.Sprites;
-const fmt = Ext.fmt;
-const fmtTime = Ext.fmtTime;
-const hubModal = document.getElementById('hub-modal');
-const hubTabsEl = document.getElementById('hub-tabs');
-const hubBody = document.getElementById('hub-body');
-const hubBtn = document.getElementById('hub-btn');
-const hubAlert = document.getElementById('hub-alert');
-const bldModal = document.getElementById('bld-modal');
-const bldTitle = document.getElementById('bld-title');
-const bldBody = document.getElementById('bld-body');
-const offlineModal = document.getElementById('offline-modal');
-const offlineBody = document.getElementById('offline-body');
-const lifeModal = document.getElementById('life-modal');
-const levelsModal = document.getElementById('levels-modal');
-const econModal = document.getElementById('econ-modal');
+window.ZCExtrasUI = (function () {
 let tab = 'farm';
-let bldCell = -1;
-let lastRender = 0;
-let offlineShown = false;
-const TABS = [
-{ id: 'farm', name: 'Ферма' },
-{ id: 'stock', name: 'Склад' },
-{ id: 'prod', name: 'Производство' },
-{ id: 'orders', name: 'Заказы' },
-{ id: 'market', name: 'Рынок' },
-{ id: 'quests', name: 'Задания' },
-{ id: 'events', name: 'События' },
-{ id: 'eco', name: 'Город' },
-];
-function esc(s) {
-return String(s).replace(/[&<>"]/g, function (c) {
-return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
-});
-}
-function ico(res) {
-return '<canvas class="hx-ico" data-ico="' + res + '" width="16" height="16"></canvas>';
-}
-function money(n) { return fmt(n) + ' монет'; }
-function toast(msg) { if (window.ZC) window.ZC.showToast(msg); }
-function paintIcons(root) {
-if (!root) return;
-root.querySelectorAll('canvas[data-ico]').forEach(function (c) {
-const sp = Sprites.res && Sprites.res[c.dataset.ico];
-if (!sp) return;
-const x = c.getContext('2d');
-x.imageSmoothingEnabled = false;
-x.clearRect(0, 0, c.width, c.height);
-x.drawImage(sp, 0, 0);
-});
-}
-function renderFarm() {
-const exp = Ext.getExp();
-const st = Ext.statusSummary();
-const now = window.ZCTime.now();
-const level = window.ZC.getLevel();
-let h = '';
-h += '<div class="hx-card">' +
-'<div class="hx-head"><span class="hx-name">Поля и урожай</span><span class="hx-pill">готово: ' + st.readyFields + '</span></div>' +
-'<div class="hx-sub">Растёт: ' + st.growingFields + ' · готово к сбору: ' + st.readyFields + ' · пустых: ' + st.emptyFields + '. Выберите семена во вкладке «Ферма» внизу и нажмите на поле или проведите пальцем по нескольким полям.</div>' +
-'<div class="hx-actions">' +
-'<button type="button" class="hx-btn small" data-act="build-tool:field">Построить поле (15)</button>' +
-'<button type="button" class="hx-btn small gold" data-act="harvest-all"' + (st.readyFields ? '' : ' disabled') + '>Собрать всё готовое</button>' +
-'</div></div>';
-h += '<div class="hx-card"><div class="hx-head"><span class="hx-name">Культуры</span></div><div class="hx-list">';
-CROP_ORDER.forEach(function (id) {
-const c = CROPS[id];
-const locked = c.level > level;
-let planted = 0;
-Object.keys(exp.fields).forEach(function (k) { if (exp.fields[k].crop === id) planted++; });
-h += '<div class="hx-item">' + ico(id) +
-'<div class="hx-item-main"><div class="hx-item-name">' + esc(c.name) + (planted ? ' <span class="hx-pill">' + planted + ' на полях</span>' : '') + '</div>' +
-'<div class="hx-sub">Рост: ' + c.time + ' · урожай: ' + c.yield + ' шт. · цена продажи ' + c.sell + ' · семена ' + c.seedCost + '</div></div>' +
-(locked
-? '<button type="button" class="hx-btn small" disabled>Ур. ' + c.level + '</button>'
-: '<button type="button" class="hx-btn small" data-act="seed:' + id + '">Посадить</button>') +
-'</div>';
-});
-h += '</div></div>';
-const cells = Object.keys(exp.animals).map(Number);
-h += '<div class="hx-card"><div class="hx-head"><span class="hx-name">Животные</span><span class="hx-pill">корм в складе: ' + (exp.inv.feed || 0) + '</span></div>' +
-'<div class="hx-sub">' + (cells.length
-? 'Готово продукции: ' + st.animalReady + ' · работают: ' + st.animalBusy + ' · ждут корм: ' + st.animalHungry
-: 'Животноводческих зданий пока нет. Курятник откроется на уровне 2, коровник — на 3.') + '</div>' +
-'<div class="hx-actions">' +
-'<button type="button" class="hx-btn small" data-act="feed-all"' + (cells.length ? '' : ' disabled') + '>Покормить всех</button>' +
-'<button type="button" class="hx-btn small gold" data-act="collect-animals-all"' + (st.animalReady ? '' : ' disabled') + '>Собрать всю продукцию</button>' +
-'</div>';
-if (cells.length) {
-h += '<div class="hx-list">';
-cells.forEach(function (cell) {
-const t = window.ZC.getState().tiles[cell];
-const def = ANIMALS[t];
-const a = exp.animals[cell];
-if (!def || !a) return;
-const status = a.cycleEnd
-? 'работают · ' + fmtTime(Math.max(0, a.cycleEnd - now))
-: (a.feed >= def.feed ? 'готовы начать' : 'нужен корм');
-h += '<div class="hx-item">' + ico(def.product) +
-'<div class="hx-item-main"><div class="hx-item-name">' + esc(def.name) + '</div>' +
-'<div class="hx-sub">Корм: ' + a.feed + '/' + ANIMAL_FEED_CAP + ' · готово: ' + a.ready + ' · ' + status + '</div></div>' +
-'<div class="hx-actions">' +
-'<button type="button" class="hx-btn small" data-act="feed:' + cell + '">Покормить</button>' +
-'<button type="button" class="hx-btn small gold" data-act="collect-animal:' + cell + '"' + (a.ready > 0 ? '' : ' disabled') + '>Собрать</button>' +
-'</div></div>';
-});
-h += '</div>';
-}
-h += '</div>';
-return h;
-}
-function renderStock() {
-const exp = Ext.getExp();
-const used = Ext.invUsed();
-const cap = Ext.invCap();
-const pct = Math.round(used / cap * 100);
-const info = Ext.upgradeInfo();
-const reason = Ext.upgradeBlockReason();
-let h = '<div class="hx-card">' +
-'<div class="hx-head"><span class="hx-name">Склад · уровень ' + exp.whLevel + '</span><span class="hx-pill">' + used + ' / ' + cap + ' мест</span></div>' +
-'<div class="hx-bar"><i style="width:' + Math.min(100, pct) + '%"></i></div>' +
-'<div class="hx-sub">Каждый товар занимает своё число мест. Когда склад заполнен, урожай и товар не пропадают: они остаются на полях и в зданиях, пока не освободится место.</div>';
-if (info) {
-const mats = Object.keys(info.mats).map(function (r) {
-const have = exp.inv[r] || 0;
-return esc(RESOURCES[r].name) + ' ' + have + '/' + info.mats[r];
-});
-h += '<div class="hx-sub">Улучшение до уровня ' + info.level + ': +' + (info.cap - cap) + ' мест · ' + money(info.cost) + (mats.length ? ' · ' + mats.join(', ') : '') + '</div>' +
-'<div class="hx-actions"><button type="button" class="hx-btn gold" data-act="wh-up"' + (reason ? ' disabled' : '') + '>' + (reason || 'Улучшить склад') + '</button></div>';
-} else {
-h += '<div class="hx-sub">Склад максимального уровня.</div>';
-}
-h += '</div>';
-let any = false;
-['agro', 'prod', 'build'].forEach(function (cat) {
-const rows = RESOURCE_ORDER.filter(function (r) { return RESOURCES[r].cat === cat && (exp.inv[r] || 0) > 0; });
-if (!rows.length) return;
-any = true;
-h += '<div class="hx-card"><div class="hx-head"><span class="hx-name">' + RES_CAT_NAMES[cat] + '</span></div><div class="hx-list">';
-rows.forEach(function (r) {
-const d = RESOURCES[r];
-const q = exp.inv[r];
-h += '<div class="hx-item">' + ico(r) +
-'<div class="hx-item-main"><div class="hx-item-name">' + esc(d.name) + '</div><div class="hx-sub">Займёт ' + (d.space * q) + ' мест</div></div>' +
-'<div class="hx-qty">' + q + '</div></div>';
-});
-h += '</div></div>';
-});
-if (!any) h += '<div class="hx-card"><div class="hx-sub">Склад пуст. Соберите урожай, продукцию животных или товар из цехов.</div></div>';
-return h;
-}
-function renderProd() {
-const exp = Ext.getExp();
-const st = Ext.statusSummary();
-const cells = Object.keys(exp.prod).map(Number);
-const now = window.ZCTime.now();
-let h = '<div class="hx-card"><div class="hx-head"><span class="hx-name">Производство</span><span class="hx-pill">готово: ' + st.prodReady + '</span></div>' +
-'<div class="hx-sub">' + (cells.length
-? 'Работает цехов: ' + st.prodBusy + ' из ' + cells.length + '. Нажмите на здание на карте или на «Управление», чтобы открыть его окно.'
-: 'Производственных зданий пока нет. Мельница откроется на уровне 2, пекарня — на 3.') + '</div>' +
-'<div class="hx-actions"><button type="button" class="hx-btn gold" data-act="collect-prod-all"' + (st.prodReady ? '' : ' disabled') + '>Забрать всё готовое</button></div></div>';
-cells.forEach(function (cell) {
-const t = window.ZC.getState().tiles[cell];
-const p = exp.prod[cell];
-const b = BUILDINGS[t];
-if (!b || !p) return;
-let status;
-if (p.current && RECIPES[p.current.r]) {
-const rec = RECIPES[p.current.r];
-status = 'готовится ' + rec.name + ': ' + fmtTime(Math.max(0, p.current.endAt - now));
-} else if (p.queue.length) {
-status = 'ждёт ресурсы для очереди';
-} else {
-status = 'свободно';
-}
-const ready = Ext.prodReadyTotal(p);
-const readyText = Object.keys(p.ready).map(function (r) { return RESOURCES[r].name + ' ×' + p.ready[r]; }).join(', ');
-h += '<div class="hx-item"><div class="hx-item-main"><div class="hx-item-name">' + esc(b.name) + (ready ? ' <span class="hx-pill">готово: ' + ready + '</span>' : '') + '</div>' +
-'<div class="hx-sub">' + esc(status) + (readyText ? ' · ' + esc(readyText) : '') + ' · очередь: ' + p.queue.length + '</div></div>' +
-'<div class="hx-actions">' +
-'<button type="button" class="hx-btn small" data-act="open-building:' + cell + '">Управление</button>' +
-'<button type="button" class="hx-btn small gold" data-act="collect-prod:' + cell + '"' + (ready ? '' : ' disabled') + '>Забрать</button>' +
-'</div></div>';
-});
-return h;
-}
-function renderOrders() {
-const exp = Ext.getExp();
-const now = window.ZCTime.now();
-let h = '<div class="hx-card"><div class="hx-head"><span class="hx-name">Доска заказов</span><span class="hx-pill">репутация: ' + (exp.rep || 0) + '</span></div>' +
-'<div class="hx-sub">Заказы появляются по уровню города. За выполнение дают монеты, опыт, репутацию и иногда материалы. Всего выполнено: ' + (exp.counters.orders || 0) + '.</div></div>';
-if (!exp.orders.list.length) {
-h += '<div class="hx-card"><div class="hx-sub">Сейчас заказов нет. Новый может появиться через ' + fmtTime(Math.max(0, exp.orders.nextAt - now)) + '.</div></div>';
-return h;
-}
-exp.orders.list.forEach(function (o) {
-const tpl = Ext.orderTemplate(o.tid);
-if (!tpl) return;
-const rw = Ext.orderReward(o);
-const ok = Ext.canFulfill(o);
-let needs = '';
-Object.keys(o.need).forEach(function (r) {
-const have = exp.inv[r] || 0;
-const need = o.need[r];
-needs += '<span class="hx-need ' + (have >= need ? 'ok' : 'bad') + '">' + ico(r) + ' ' + esc(RESOURCES[r].name) + ' ' + Math.min(have, need) + '/' + need + '</span>';
-});
-const rewardParts = ['+' + fmt(rw.money) + ' монет'];
-if (rw.xp) rewardParts.push('+' + rw.xp + ' XP');
-if (rw.rep) rewardParts.push('+' + rw.rep + ' реп.');
-if (rw.mat) rewardParts.push(esc(RESOURCES[rw.mat].name) + ' ×' + rw.matQty);
-h += '<div class="hx-card"><div class="hx-head"><span class="hx-name">' + esc(tpl.title) + '</span><span class="hx-pill' + (o.expiresAt - now < 120000 ? ' hx-bad' : '') + '">' + fmtTime(Math.max(0, o.expiresAt - now)) + '</span></div>' +
-'<div class="hx-needs">' + needs + '</div>' +
-'<div class="hx-sub">Награда: ' + rewardParts.join(' · ') + '</div>' +
-'<div class="hx-actions"><button type="button" class="hx-btn gold" data-act="order:' + esc(o.oid) + '"' + (ok ? '' : ' disabled') + '>' + (ok ? 'Выполнить' : 'Не хватает товара') + '</button></div></div>';
-});
-return h;
-}
-function renderMarket() {
-const exp = Ext.getExp();
-const mult = Ext.getMods().marketMult || 1;
-let h = '<div class="hx-card"><div class="hx-head"><span class="hx-name">Рынок</span><span class="hx-pill">монет: ' + fmt(window.ZC.getState().money) + '</span></div>' +
-'<div class="hx-sub">Продавайте выращенное и произведённое. Древесину, корм, камень и металл можно купить для производства и улучшений.' +
-(mult !== 1 ? ' Сейчас цены продажи ×' + mult.toFixed(2) + '.' : '') + '</div></div>';
-let any = false;
-RESOURCE_ORDER.forEach(function (r) {
-const d = RESOURCES[r];
-const q = exp.inv[r] || 0;
-if (q <= 0 && !d.buy) return;
-any = true;
-let btns = '';
-if (q > 0) {
-btns += '<button type="button" class="hx-btn small" data-act="sell:' + r + ':1">Продать 1</button>' +
-'<button type="button" class="hx-btn small gold" data-act="sell:' + r + ':all">Продать всё (' + fmt(Ext.sellPrice(r) * q) + ')</button>';
-}
-if (d.buy) {
-btns += '<button type="button" class="hx-btn small" data-act="buy:' + r + ':1">Купить 1 (' + Ext.buyCost(r, 1) + ')</button>' +
-'<button type="button" class="hx-btn small" data-act="buy:' + r + ':10">Купить 10 (' + Ext.buyCost(r, 10) + ')</button>';
-}
-h += '<div class="hx-item">' + ico(r) +
-'<div class="hx-item-main"><div class="hx-item-name">' + esc(d.name) + '</div>' +
-'<div class="hx-sub">В складе: ' + q + ' · продажа: ' + Ext.sellPrice(r) + (d.buy ? ' · покупка: ' + Ext.buyCost(r, 1) : '') + '</div></div>' +
-'<div class="hx-actions">' + btns + '</div></div>';
-});
-if (!any) h += '<div class="hx-card"><div class="hx-sub">На рынке пока нечего продавать и покупать.</div></div>';
-return h;
-}
-function renderQuests() {
-const exp = Ext.getExp();
-const list = Ext.visibleQuests();
-const claimedCount = Object.keys(exp.quests.claimed).length;
-let h = '<div class="hx-card"><div class="hx-head"><span class="hx-name">Задания города</span><span class="hx-pill">выполнено: ' + claimedCount + '</span></div>' +
-'<div class="hx-sub">Новые задания появляются по мере развития города. Награду можно получить один раз.</div></div>';
-if (!list.length) {
-h += '<div class="hx-card"><div class="hx-sub">Все доступные задания выполнены. Новые откроются на следующих уровнях города.</div></div>';
-return h;
-}
-list.forEach(function (v) {
-const q = v.q;
-const pct = Math.round(v.progress / q.goal * 100);
-const rw = q.reward || {};
-const parts = [];
-if (rw.money) parts.push('+' + fmt(rw.money) + ' монет');
-if (rw.xp) parts.push('+' + rw.xp + ' XP');
-if (rw.rep) parts.push('+' + rw.rep + ' реп.');
-if (rw.res) Object.keys(rw.res).forEach(function (r) { parts.push(esc(RESOURCES[r].name) + ' ×' + rw.res[r]); });
-h += '<div class="hx-card"><div class="hx-head"><span class="hx-name">' + esc(q.title) + '</span><span class="hx-pill' + (v.done ? ' hx-ok' : '') + '">' + v.progress + ' / ' + q.goal + '</span></div>' +
-'<div class="hx-sub">' + esc(q.desc) + '</div>' +
-'<div class="hx-bar"><i style="width:' + pct + '%"></i></div>' +
-'<div class="hx-sub">Награда: ' + parts.join(' · ') + '</div>' +
-'<div class="hx-actions"><button type="button" class="hx-btn' + (v.done ? ' gold' : '') + '" data-act="quest:' + q.id + '"' + (v.done ? '' : ' disabled') + '>' + (v.done ? 'Получить награду' : 'В процессе') + '</button></div></div>';
-});
-return h;
-}
-function renderEvents() {
-const exp = Ext.getExp();
-const level = window.ZC.getLevel();
-const tiles = window.ZC.getState().tiles;
-const now = window.ZCTime.now();
-const ev = exp.events;
-let h = '';
-if (ev.active) {
-const tpl = Ext.eventTemplate(ev.active.id);
-if (tpl) {
-h += '<div class="hx-card"><div class="hx-head"><span class="hx-name">' + esc(tpl.name) + '</span><span class="hx-pill">' + fmtTime(Math.max(0, ev.active.endsAt - now)) + '</span></div>' +
-'<div class="hx-sub">' + esc(Ext.eventDesc ? Ext.eventDesc(tpl, ev.active) : tpl.desc) + '</div></div>';
-}
-} else {
-h += '<div class="hx-card"><div class="hx-head"><span class="hx-name">Сейчас событий нет</span></div>' +
-'<div class="hx-sub">События случаются время от времени, когда город развивается. Одно событие идёт за раз, между ними есть пауза. Следующая проверка скоро.</div></div>';
-}
-h += '<div class="hx-card"><div class="hx-head"><span class="hx-name">Возможные события</span></div><div class="hx-list">';
-EVENTS.templates.forEach(function (tpl) {
-const tile = tpl.require && tpl.require.tile;
-const title = tpl.id === 'demand' ? tpl.name + ' на товар' : tpl.name;
-const ok = tpl.level <= level && (!tile || tiles.indexOf(tile) >= 0);
-const cond = 'Уровень ' + tpl.level + (tile ? ' · нужна ' + (BUILDINGS[tile] ? BUILDINGS[tile].name.toLowerCase() : tile) : '');
-h += '<div class="hx-item"><div class="hx-item-main"><div class="hx-item-name">' + esc(title) + '</div>' +
-'<div class="hx-sub">' + esc(tpl.desc.replace('{product}', 'выбранный товар')) + '</div>' +
-'<div class="hx-sub">' + esc(cond) + ' · длительность ' + fmtTime(tpl.durationMs) + '</div></div>' +
-'<span class="hx-pill' + (ok ? ' hx-ok' : '') + '">' + (ok ? 'доступно' : 'закрыто') + '</span></div>';
-});
-h += '</div></div>';
-return h;
-}
-function renderEco() {
-const exp = Ext.getExp();
-const mods = Ext.getMods();
-const di = City && City.dayInfo ? City.dayInfo(window.ZCTime.now()) : { night: 0, warm: 0, label: 'День' };
-const on = City && City.dayNightOn ? City.dayNightOn() : true;
-function metric(label, val, badHigh) {
-const pct = Math.max(0, Math.min(100, Math.round(val)));
-let col = '#8fe08f';
-if (badHigh) col = pct > 60 ? '#ff8a6a' : (pct > 30 ? '#f2c14e' : '#8fe08f');
-return '<div class="hx-metric"><div class="hx-metric-head"><span>' + label + '</span><b>' + pct + '</b></div>' +
-'<div class="hx-bar"><i style="width:' + pct + '%;background:' + col + '"></i></div></div>';
-}
-let h = '<div class="hx-card"><div class="hx-head"><span class="hx-name">Город</span><span class="hx-pill">' + esc(di.label) + '</span></div>' +
-metric('Счастье жителей', mods.happiness, false) +
-metric('Привлекательность', mods.attractiveness, false) +
-'<div class="hx-sub">Счастье влияет на доход города (±5%) и на число жителей (±10%). Репутация: ' + (exp.rep || 0) + '. ' +
-(mods.happiness >= 65 ? 'Жители довольны городом.' : (mods.happiness < 40 ? 'Жители недовольны: постройте парки, больницу и уменьшите загрязнение.' : 'Жители оценивают город средне.')) + '</div></div>';
-h += '<div class="hx-card"><div class="hx-head"><span class="hx-name">Экология</span></div>' +
-metric('Загрязнение воздуха', mods.eco.air, true) +
-metric('Загрязнение воды', mods.eco.water, true) +
-metric('Шум', mods.eco.noise, true) +
-metric('Озеленение', mods.eco.green, false) +
-'<div class="hx-sub">Заводы, электростанция, цеха, животноводство и дороги загрязняют город. Деревья, парки, поля и очистные сооружения улучшают экологию. Строить промышленность рядом с жильём не запрещено — просто следите за последствиями.</div></div>';
-const c = mods.components || {};
-const parts = [
-['Жильё', c.housing, HAPPINESS.weights.housing],
-['Работа', c.jobs, HAPPINESS.weights.jobs],
-['Здоровье', c.health, HAPPINESS.weights.health],
-['Развлечения', c.fun, HAPPINESS.weights.fun],
-['Услуги', c.services, HAPPINESS.weights.services],
-['Экология', c.eco, HAPPINESS.weights.eco],
-];
-h += '<div class="hx-card"><div class="hx-head"><span class="hx-name">Из чего складывается счастье</span></div>';
-parts.forEach(function (p) {
-h += '<div class="hx-sub hx-row"><span>' + p[0] + '</span><span>' + (p[1] || 0).toFixed(1) + ' / ' + p[2] + '</span></div>';
-});
-if (mods.eventHappiness) h += '<div class="hx-sub hx-row"><span>События</span><span>+' + mods.eventHappiness + '</span></div>';
-h += '</div>';
-h += '<div class="hx-card"><div class="hx-head"><span class="hx-name">Смена дня и ночи</span></div>' +
-'<div class="hx-row"><span class="hx-sub">Дневное, вечернее и ночное освещение; ночью светятся окна зданий</span>' +
-'<button type="button" class="life-switch' + (on ? ' on' : '') + '" data-act="daynight" role="switch" aria-checked="' + (on ? 'true' : 'false') + '" aria-label="Смена дня и ночи"><span></span></button></div></div>';
-return h;
-}
-function buildTabs() {
-hubTabsEl.innerHTML = '';
-TABS.forEach(function (t) {
-const b = document.createElement('button');
-b.type = 'button';
-b.className = 'hub-tab';
-b.dataset.tab = t.id;
-b.textContent = t.name;
-b.addEventListener('click', function () {
-tab = t.id;
-hubBody.scrollTop = 0;
-renderHub();
-});
-hubTabsEl.appendChild(b);
-});
-}
-function renderHub() {
-if (!hubModal || hubModal.hidden) return;
-let html = '';
-if (tab === 'farm') html = renderFarm();
-else if (tab === 'stock') html = renderStock();
-else if (tab === 'prod') html = renderProd();
-else if (tab === 'orders') html = renderOrders();
-else if (tab === 'market') html = renderMarket();
-else if (tab === 'quests') html = renderQuests();
-else if (tab === 'events') html = renderEvents();
-else html = renderEco();
-hubBody.innerHTML = html;
-paintIcons(hubBody);
-if (hubTabsEl) {
-hubTabsEl.querySelectorAll('.hub-tab').forEach(function (b) {
-b.classList.toggle('active', b.dataset.tab === tab);
-});
-}
-}
-function openHub(which) {
-if (which) tab = which;
-[lifeModal, levelsModal, econModal].forEach(function (m) { if (m) m.hidden = true; });
-if (bldModal) bldModal.hidden = true;
-bldCell = -1;
-if (!hubModal) return;
-hubModal.hidden = false;
-renderHub();
+let selectedBuilding = null;
+let selectedStock = null;
+function zc() { return window.ZC || null; }
+function esc(s) { return String(s).replace(/[&<>\"]/, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function openHub(initial) {
+tab = initial || 'farm';
+const m = document.getElementById('hub-modal');
+if (m) m.hidden = false;
+render();
 }
 function closeHub() {
-if (hubModal) hubModal.hidden = true;
+const m = document.getElementById('hub-modal');
+if (m) m.hidden = true;
 }
-function toggleHub() {
-if (!hubModal) return;
-if (hubModal.hidden) openHub();
-else closeHub();
-}
-function needText(rid) {
-const rec = RECIPES[rid];
-return Object.keys(rec.in).map(function (r) { return RESOURCES[r].name + ' ' + rec.in[r]; }).join(', ');
-}
-function outText(rec) {
-return Object.keys(rec.out).map(function (r) { return RESOURCES[r].name + ' ' + rec.out[r]; }).join(', ');
-}
-function canQueueCheck(p, rec) {
-const exp = Ext.getExp();
-if (p.queue.length >= PRODUCTION.queueMax) return false;
-const need = {};
-p.queue.forEach(function (it) {
-const r2 = RECIPES[it.r];
-if (!r2) return;
-Object.keys(r2.in).forEach(function (k) { need[k] = (need[k] || 0) + r2.in[k]; });
+function getTab() { return tab; }
+function refresh() { render(); }
+function render() {
+const body = document.getElementById('hub-body');
+const tabs = document.getElementById('hub-tabs');
+if (!body || !tabs) return;
+const Z = zc();
+if (!Z) return;
+const cats = ['farm', 'stock', 'prod', 'orders', 'quests', 'events', 'settings'];
+const names = { farm: 'Ферма', stock: 'Склад', prod: 'Производство', orders: 'Заказы', quests: 'Задания', events: 'События', settings: 'Настройки' };
+tabs.innerHTML = cats.map(function (c) {
+return '<button type="button" class="hub-tab' + (c === tab ? ' active' : '') + '" data-tab="' + c + '">' + names[c] + '</button>';
+}).join('');
+tabs.querySelectorAll('.hub-tab').forEach(function (b) {
+b.addEventListener('click', function () { tab = b.dataset.tab; render(); });
 });
-Object.keys(rec.in).forEach(function (k) { need[k] = (need[k] || 0) + rec.in[k]; });
-return Object.keys(need).every(function (k) { return (exp.inv[k] || 0) >= need[k]; });
-}
-function renderBuilding() {
-if (bldCell < 0 || !bldModal) return;
-const tiles = window.ZC.getState().tiles;
-const t = tiles[bldCell];
-const exp = Ext.getExp();
-const now = window.ZCTime.now();
-let html = '';
-if (ANIMALS[t] && exp.animals[bldCell]) {
-const def = ANIMALS[t];
-const a = exp.animals[bldCell];
-bldTitle.textContent = def.name.toUpperCase();
-const busyLeft = a.cycleEnd ? Math.max(0, a.cycleEnd - now) : 0;
-let status;
-if (a.cycleEnd) status = 'Производство идёт: осталось ' + fmtTime(busyLeft);
-else if (a.ready + def.yield > def.readyCap) status = 'Место для продукции заполнено — соберите её';
-else if (a.feed >= def.feed) status = 'Готовы начать производство';
-else status = 'Нужен корм';
-const pct = a.cycleEnd ? Math.round((1 - busyLeft / def.cycleMs) * 100) : 0;
-html += '<div class="hx-card"><div class="hx-head"><span class="hx-name">' + esc(def.name) + '</span><span class="hx-pill">' + ico(def.product) + ' ' + esc(def.productName) + '</span></div>' +
-'<div class="hx-sub">' + esc(status) + '</div>' +
-(a.cycleEnd ? '<div class="hx-bar"><i style="width:' + Math.max(0, Math.min(100, pct)) + '%"></i></div>' : '') +
-'<div class="hx-sub">Корм в здании: ' + a.feed + ' / ' + ANIMAL_FEED_CAP + '. Один цикл: ' + def.feed + ' корма → ' + def.yield + ' ' + esc(def.productName.toLowerCase()) + ' за ' + fmtTime(def.cycleMs) + '.</div>' +
-'<div class="hx-sub">Готово продукции: <b>' + a.ready + '</b> / ' + def.readyCap + ' · корм в складе: ' + (exp.inv.feed || 0) + '</div>' +
-'<div class="hx-actions">' +
-'<button type="button" class="hx-btn" data-act="feed:' + bldCell + '">Покормить</button>' +
-'<button type="button" class="hx-btn gold" data-act="collect-animal:' + bldCell + '"' + (a.ready > 0 ? '' : ' disabled') + '>Собрать (' + a.ready + ')</button>' +
-'</div>' +
-'<div class="hx-sub">Без корма производство останавливается, но животные не погибают.</div></div>';
-} else if (Ext.isProdTile(t) && exp.prod[bldCell]) {
-const p = exp.prod[bldCell];
-const b = BUILDINGS[t];
-bldTitle.textContent = b.name.toUpperCase();
-html += '<div class="hx-card"><div class="hx-head"><span class="hx-name">' + esc(b.name) + '</span><span class="hx-pill">очередь: ' + p.queue.length + ' / ' + PRODUCTION.queueMax + '</span></div>';
-if (p.current && RECIPES[p.current.r]) {
-const rec = RECIPES[p.current.r];
-const left = Math.max(0, p.current.endAt - now);
-const pct = Math.round((1 - left / rec.timeMs) * 100);
-html += '<div class="hx-sub">Готовится: ' + esc(rec.name) + ' · осталось ' + fmtTime(left) + '</div>' +
-'<div class="hx-bar"><i style="width:' + Math.max(0, Math.min(100, pct)) + '%"></i></div>';
-} else if (p.queue.length) {
-html += '<div class="hx-sub hx-bad">Очередь ждёт ресурсы: ' + esc(needText(p.queue[0].r)) + '</div>';
-} else {
-html += '<div class="hx-sub">Здание свободно. Выберите, что производить.</div>';
-}
-if (p.queue.length) {
-html += '<div class="hx-sub">Очередь:</div><div class="hx-list">';
-p.queue.forEach(function (it, idx) {
-const rec = RECIPES[it.r];
-if (!rec) return;
-html += '<div class="hx-item"><div class="hx-item-main"><div class="hx-item-name">' + esc(rec.name) + '</div>' +
-'<div class="hx-sub">' + esc(needText(it.r)) + ' → ' + esc(outText(rec)) + ' · ' + fmtTime(rec.timeMs) + '</div></div>' +
-'<button type="button" class="hx-btn small" data-act="prod-remove:' + bldCell + ':' + idx + '">Убрать</button></div>';
-});
-html += '</div>';
-}
-html += '<div class="hx-sub">Рецепты — можно запускать несколько операций подряд:</div><div class="hx-list">';
-Ext.prodRecipesFor(t).forEach(function (rid) {
-const rec = RECIPES[rid];
-const can = canQueueCheck(p, rec);
-html += '<div class="hx-item">' + ico(rec.outRes) +
-'<div class="hx-item-main"><div class="hx-item-name">' + esc(rec.name) + '</div>' +
-'<div class="hx-sub">' + esc(needText(rid)) + ' → ' + esc(outText(rec)) + ' за ' + fmtTime(rec.timeMs) + ' · +' + rec.xp + ' XP</div></div>' +
-'<button type="button" class="hx-btn small" data-act="prod-add:' + bldCell + ':' + rid + '"' + (can ? '' : ' disabled') + '>Запустить</button></div>';
-});
-html += '</div>';
-const readyRows = Object.keys(p.ready).map(function (r) { return ico(r) + ' ' + esc(RESOURCES[r].name) + ' ×' + p.ready[r]; }).join(' · ');
-html += '<div class="hx-sub">Готово к выдаче: ' + (readyRows || 'пока ничего') + '</div>' +
-'<div class="hx-actions"><button type="button" class="hx-btn gold" data-act="collect-prod:' + bldCell + '"' + (Ext.prodReadyTotal(p) ? '' : ' disabled') + '>Забрать готовое</button></div>' +
-'<div class="hx-sub">Если склад заполнен, готовый товар остаётся в здании и не пропадает. Если ресурсов не хватает, операция не запускается.</div></div>';
-}
-bldBody.innerHTML = html;
-paintIcons(bldBody);
-}
-function openBuilding(cell) {
-bldCell = cell;
-if (hubModal) hubModal.hidden = true;
-[lifeModal, levelsModal, econModal].forEach(function (m) { if (m) m.hidden = true; });
-if (!bldModal) return;
-bldModal.hidden = false;
-renderBuilding();
-}
-function closeBuilding() {
-bldCell = -1;
-if (bldModal) bldModal.hidden = true;
-}
-function buildOffline(r) {
-const ui = Ext.getUi();
-ui.lastOffline = r;
-let h = '<div class="hx-card"><div class="hx-head"><span class="hx-name">Вас не было ' + fmtTime(Math.min(r.elapsedRaw, OFFLINE.maxMs)) + '</span>' +
-(r.elapsedRaw > OFFLINE.maxMs ? '<span class="hx-pill">учтено не больше 24 ч</span>' : '') + '</div>';
-if (r.elapsedRaw > OFFLINE.maxMs) {
-h += '<div class="hx-sub">Офлайн-прогресс считается не больше чем за ' + Math.round(OFFLINE.maxMs / 3600000) + ' часа.</div>';
-}
-h += '</div>';
-const lines = [];
-if (r.ticks > 0) {
-lines.push(['Доход города', '+' + fmt(r.income) + ' монет', r.income > 0 ? 'hx-ok' : '']);
-lines.push(['Расходы на содержание', '−' + fmt(r.upkeep) + ' монет', r.upkeep > 0 ? 'hx-bad' : '']);
-lines.push(['Итого за ' + r.ticks + ' выплат', (r.net >= 0 ? '+' : '−') + fmt(Math.abs(r.net)) + ' монет', r.net >= 0 ? 'hx-ok' : 'hx-bad']);
-}
-const crops = Object.keys(r.cropsReady);
-if (crops.length) lines.push(['Готовый урожай на полях', crops.map(function (c) { return CROPS[c].name + ' ×' + r.cropsReady[c]; }).join(', ') + ' — соберите его', 'hx-ok']);
-const an = Object.keys(r.animalsReady);
-if (an.length) lines.push(['Продукция животных', an.map(function (x) { return RESOURCES[x].name + ' ×' + r.animalsReady[x]; }).join(', '), 'hx-ok']);
-const pr = Object.keys(r.prodReady);
-if (pr.length) lines.push(['Готовый товар в цехах', pr.map(function (x) { return RESOURCES[x].name + ' ×' + r.prodReady[x]; }).join(', '), 'hx-ok']);
-if (r.orders > 0) lines.push(['Новые заказы', r.orders + ' шт.', 'hx-ok']);
-if (r.eventsEnded && r.eventsEnded.length) lines.push(['Завершившиеся события', r.eventsEnded.join(', '), '']);
-if (r.eventRewards && r.eventRewards.length) {
-lines.push(['Награды за события', r.eventRewards.map(function (e) {
-return e.name + ': +' + fmt(e.money) + ' монет' + (e.xp ? ', +' + e.xp + ' XP' : '');
-}).join('; '), 'hx-ok']);
-}
-lines.push(['Жителей в городе', String(r.residents), '']);
-if (!lines.length) {
-h += '<div class="hx-card"><div class="hx-sub">За это время ничего не изменилось.</div></div>';
-} else {
-h += '<div class="hx-card"><div class="hx-list">';
-lines.forEach(function (l) {
-h += '<div class="hx-off-line"><span>' + esc(l[0]) + '</span><b class="' + l[2] + '">' + esc(l[1]) + '</b></div>';
-});
-h += '</div></div>';
-}
-h += '<div class="hx-sub">Время идёт, даже когда игра закрыта: растут культуры, работают животные и цеха, начисляется доход города. Расчёт ограничен 24 часами.</div>';
-offlineBody.innerHTML = h;
-paintIcons(offlineBody);
-offlineModal.hidden = false;
-}
-function closeOffline() {
-if (offlineModal) offlineModal.hidden = true;
-}
-function checkOffline() {
-const ui = Ext.getUi();
-if (ui.offlineReport && !offlineShown) {
-offlineShown = true;
-const rep = ui.offlineReport;
-ui.offlineReport = null;
-buildOffline(rep);
-}
-}
-function handleAction(act) {
-if (!act) return;
-const parts = act.split(':');
-const name = parts[0];
-if (name === 'harvest-all') Ext.harvestAll();
-else if (name === 'build-tool') { closeHub(); window.ZC.selectTool(parts[1]); return; }
-else if (name === 'seed') {
-closeHub();
-const id = 'seed_' + parts[1];
-Ext.getUi().seed = id;
-window.ZC.selectTool(id);
+if (tab === 'settings') {
+body.innerHTML = (window.ZCTutorial && ZCTutorial.renderSettings) ? ZCTutorial.renderSettings() : '<div class="hx-sub">Настройки недоступны.</div>';
 return;
 }
-else if (name === 'wh-up') Ext.upgradeWarehouse();
-else if (name === 'feed-all') Ext.feedAll();
-else if (name === 'feed') Ext.feedBuilding(Number(parts[1]), false);
-else if (name === 'collect-animals-all') Ext.collectAllAnimals();
-else if (name === 'collect-animal') {
-const r = Ext.collectAnimal(Number(parts[1]), false);
-if (r.added > 0) toast('Собрано: ' + RESOURCES[r.res].name + ' ×' + r.added + (r.left > 0 ? '. Склад заполнен, остаток остался в здании' : ''));
-else if (r.left > 0) toast('Склад заполнен: продукция осталась в здании');
+body.innerHTML = '<div class="hx-sub">Раздел «' + names[tab] + '» в разработке.</div>';
 }
-else if (name === 'collect-prod-all') Ext.collectAllProd();
-else if (name === 'collect-prod') {
-const r = Ext.collectProd(Number(parts[1]), false);
-if (r.added > 0) {
-const t = Object.keys(r.items).map(function (k) { return RESOURCES[k].name + ' ×' + r.items[k]; }).join(', ');
-toast('Забрано: ' + t + (r.left > 0 ? '. Склад заполнен, остаток остался в здании' : ''));
-if (r.xp) window.ZC.addXp(r.xp);
-} else if (r.left > 0) toast('Склад заполнен: товар остался в здании');
-}
-else if (name === 'prod-add') Ext.queueRecipe(Number(parts[1]), parts[2]);
-else if (name === 'prod-remove') Ext.removeQueued(Number(parts[1]), Number(parts[2]));
-else if (name === 'order') Ext.fulfillOrder(parts[1]);
-else if (name === 'sell') Ext.sellRes(parts[1], parts[2] === 'all' ? 'all' : Number(parts[2]));
-else if (name === 'buy') Ext.buyRes(parts[1], Number(parts[2]));
-else if (name === 'quest') Ext.claimQuest(parts[1]);
-else if (name === 'open-building') { openBuilding(Number(parts[1])); return; }
-else if (name === 'daynight') { if (window.ZCExtrasCity) window.ZCExtrasCity.setDayNight(!window.ZCExtrasCity.dayNightOn()); }
-else return;
-if (window.ZC) {
-window.ZC.scheduleSave();
-if (window.ZC.refreshHUD) window.ZC.refreshHUD();
-}
-updateAlert();
-if (bldModal && !bldModal.hidden) renderBuilding();
-if (hubModal && !hubModal.hidden) renderHub();
-}
-function onBodyClick(e) {
-const btn = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
-if (!btn || btn.disabled) return;
-handleAction(btn.dataset.act);
-}
-function updateAlert() {
-if (!hubAlert) return;
-hubAlert.hidden = !Ext.hasAlert();
-}
-function onTick() {
-checkOffline();
-updateAlert();
-const now = performance.now();
-if (hubModal && !hubModal.hidden && now - lastRender > 900) {
-lastRender = now;
-renderHub();
-} else if (bldModal && !bldModal.hidden && now - lastRender > 900) {
-lastRender = now;
-renderBuilding();
-}
-}
-Ext.onTickFrame = function () {  };
-window.ZCExtrasUI = {
-onTick: onTick,
-openBuilding: openBuilding,
-openHub: openHub,
-closeHub: closeHub,
-closeBuilding: closeBuilding,
-getTab: function () { return tab; },
-};
-if (hubBtn) {
-hubBtn.addEventListener('click', toggleHub);
-const c = document.getElementById('icon-hub');
-if (c && Sprites.icons.hub) {
-const x = c.getContext('2d');
-x.imageSmoothingEnabled = false;
-x.clearRect(0, 0, c.width, c.height);
-x.drawImage(Sprites.icons.hub, 0, 0);
-}
-}
-const hubClose = document.getElementById('hub-close');
-if (hubClose) hubClose.addEventListener('click', closeHub);
-if (hubModal) hubModal.addEventListener('click', function (e) { if (e.target === hubModal) closeHub(); });
-const bldClose = document.getElementById('bld-close');
-if (bldClose) bldClose.addEventListener('click', closeBuilding);
-if (bldModal) bldModal.addEventListener('click', function (e) { if (e.target === bldModal) closeBuilding(); });
-const offOk = document.getElementById('offline-ok');
-if (offOk) offOk.addEventListener('click', closeOffline);
-const offClose = document.getElementById('offline-close');
-if (offClose) offClose.addEventListener('click', closeOffline);
-if (offlineModal) offlineModal.addEventListener('click', function (e) { if (e.target === offlineModal) closeOffline(); });
-if (hubBody) hubBody.addEventListener('click', onBodyClick);
-if (bldBody) bldBody.addEventListener('click', onBodyClick);
-buildTabs();
-['levels-btn', 'level-badge', 'econ-btn', 'life-btn'].forEach(function (id) {
-const el = document.getElementById(id);
-if (el) el.addEventListener('click', function () { closeHub(); closeBuilding(); });
-});
-window.addEventListener('keydown', function (e) {
-if (e.ctrlKey || e.metaKey || e.altKey) return;
-const tag = e.target && e.target.tagName;
-if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-const k = e.key;
-const modalOpen = (hubModal && !hubModal.hidden) || (bldModal && !bldModal.hidden) || (offlineModal && !offlineModal.hidden);
-if (k === 'g' || k === 'G' || k === 'п' || k === 'П') {
-e.preventDefault();
-e.stopImmediatePropagation();
-if (bldModal && !bldModal.hidden) closeBuilding();
-toggleHub();
-} else if (k === 'Escape' && modalOpen) {
-e.preventDefault();
-e.stopImmediatePropagation();
-if (offlineModal && !offlineModal.hidden) closeOffline();
-else if (bldModal && !bldModal.hidden) closeBuilding();
-else closeHub();
-} else if (modalOpen && (k === 'l' || k === 'L' || k === 'д' || k === 'Д' || k === 'k' || k === 'K' || k === 'л' || k === 'Л' || k === 'j' || k === 'J' || k === 'о' || k === 'О')) {
-closeHub();
-closeBuilding();
-}
-});
-// Run the expansion tick on the game's own animation clock.
-const Renderer = window.GameRenderer;
-if (Renderer && typeof Renderer.draw === 'function') {
-const baseDraw = Renderer.draw;
-Renderer.draw = function () {
-Ext.frame(performance.now());
-return baseDraw.apply(this, arguments);
-};
-}
+// Close building modal helper
+function closeBuilding() { const m = document.getElementById('bld-modal'); if (m) m.hidden = true; }
+return { openHub: openHub, closeHub: closeHub, getTab: getTab, refresh: refresh, closeBuilding: closeBuilding };
 })();
 'use strict';
 (function () {
@@ -9872,6 +7629,730 @@ invalidate: function () { GameRenderer.invalidate(); },
 refreshHUD: updateHUD,
 };
 init();
+})();
+'use strict';
+window.ZCTutorial = (function () {
+const STORE = 'zalupa-city-tutorial-v1';
+const N = CONFIG.mapSize;
+const T = CONFIG.tileSize;
+let active = false;
+let idx = 0;
+let base = null;
+let actionDone = false;
+let folded = false;
+let autoTimer = null;
+let prevLeave = null;
+let resetStage = 0;
+let resetMsg = '';
+let resetBusy = false;
+let hintsBuilt = false;
+function esc(s) {
+return String(s).replace(/[&<>"]/g, function (c) {
+return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+});
+}
+function zc() { return window.ZC || null; }
+function isDone() {
+try {
+const raw = window.localStorage.getItem(STORE);
+if (!raw) return false;
+const v = JSON.parse(raw);
+return !!(v && v.done);
+} catch (err) {
+return false;
+}
+}
+function setDone() {
+try {
+window.localStorage.setItem(STORE, JSON.stringify({ done: true, at: Date.now() }));
+} catch (err) {
+// Storage is blocked: the tutorial may show again next time.
+}
+}
+function removeDone() {
+try {
+window.localStorage.removeItem(STORE);
+} catch (err) {
+// ignore
+}
+}
+function cityEmpty() {
+const z = zc();
+if (!z || !z.getState) return true;
+const tiles = z.getState().tiles;
+for (let i = 0; i < tiles.length; i++) if (tiles[i]) return false;
+return true;
+}
+function hide(id) {
+const el = document.getElementById(id);
+if (el) el.hidden = true;
+}
+function closeModals() {
+['econ-modal', 'levels-modal', 'life-modal', 'bld-modal', 'offline-modal'].forEach(hide);
+if (window.ZCExtrasUI) {
+if (ZCExtrasUI.closeBuilding) ZCExtrasUI.closeBuilding();
+if (ZCExtrasUI.closeHub) ZCExtrasUI.closeHub();
+}
+}
+function ensureHub() {
+const m = document.getElementById('hub-modal');
+if (!m || m.hidden) {
+if (window.ZCExtrasUI && ZCExtrasUI.openHub) ZCExtrasUI.openHub('farm');
+}
+['econ-modal', 'levels-modal', 'life-modal', 'bld-modal', 'offline-modal'].forEach(hide);
+if (window.ZCExtrasUI && ZCExtrasUI.closeBuilding) ZCExtrasUI.closeBuilding();
+}
+function ensureTab(cat) {
+const tab = document.querySelector('#build-tabs .build-tab[data-cat="' + cat + '"]');
+if (tab && !tab.classList.contains('active')) tab.click();
+}
+function buildingCount() {
+const z = zc();
+if (!z || !z.getState) return 0;
+const tiles = z.getState().tiles;
+let n = 0;
+for (let i = 0; i < tiles.length; i++) if (tiles[i]) n++;
+return n;
+}
+function rectOf(el) {
+if (!el || !el.getBoundingClientRect) return null;
+const r = el.getBoundingClientRect();
+if (r.width < 1 || r.height < 1) return null;
+return { x: r.left, y: r.top, w: r.width, h: r.height };
+}
+function resolveTarget(target) {
+if (!target) return null;
+if (typeof target === 'function') {
+let res = null;
+try { res = target(); } catch (err) { res = null; }
+if (!res) return null;
+if (res.getBoundingClientRect) return rectOf(res);
+return res;
+}
+return rectOf(document.querySelector(target));
+}
+function seedSelected() {
+const z = zc();
+if (!z || !z.getSelected) return false;
+const s = z.getSelected();
+return s === 'harvest' || (typeof s === 'string' && s.indexOf('seed_') === 0);
+}
+function farmTarget() {
+const card = document.querySelector('.build-card[data-tool="seed_wheat"]');
+if (card && rectOf(card)) return card;
+return document.querySelector('#build-tabs .build-tab[data-cat="agro"]');
+}
+function demolishTarget() {
+const card = document.querySelector('.build-card[data-tool="demolish"]');
+if (card && rectOf(card)) return card;
+return document.querySelector('#build-tabs .build-tab[data-cat="infra"]');
+}
+function landTarget() {
+const card = document.querySelector('.build-card[data-tool="expand"]');
+if (card && rectOf(card)) return card;
+return document.querySelector('#build-tabs .build-tab[data-cat="land"]');
+}
+const STEPS = [
+{
+id: 'welcome',
+title: 'Добро пожаловать в Zalupa City!',
+text: 'Вы строите свой город. Жители работают, приносят доход, растят урожай и делают заказы. Цель — развивать город и открывать новые здания. Обучение короткое: можно нажать «Далее» или пропустить его.',
+},
+{
+id: 'camera',
+target: '#zoom-controls',
+title: 'Карта и камера',
+text: 'Карту можно двигать, а масштаб — менять. На компьютере тяните карту мышью, крутите колесо для зума, двигайте камеру клавишами WASD или стрелками. На телефоне один палец двигает карту, два пальца меняют масштаб. Кнопки + и − справа тоже меняют масштаб.',
+actionHint: 'подвигайте карту или измените масштаб.',
+capture: function () {
+const z = zc();
+const c = z && z.getCamera ? z.getCamera() : { x: 0, y: 0, zoom: 1 };
+return { x: c.x, y: c.y, zoom: c.zoom };
+},
+done: function (b) {
+const z = zc();
+if (!z || !z.getCamera || !b) return false;
+const c = z.getCamera();
+return Math.abs(c.x - b.x) > 4 || Math.abs(c.y - b.y) > 4 || Math.abs(c.zoom - b.zoom) > 0.02;
+},
+},
+{
+id: 'build',
+target: '.build-card[data-tool="house"]',
+prepare: function () { closeModals(); ensureTab('home'); },
+title: 'Покупка и постройка зданий',
+text: 'Внизу — панель строительства. Сначала выберите вкладку («Жильё», «Работа», «Ферма», «Цеха», «Город», «Инфра», «Земля»), потом карточку здания. Затем нажмите на свободную клетку открытой земли. Деньги спишутся, здание появится. Например, постройте жилой дом: он даст 8 жителей.',
+actionHint: 'постройте любое здание на свободной клетке.',
+capture: function () { return buildingCount(); },
+done: function (b) { return buildingCount() > b; },
+},
+{
+id: 'demolish',
+target: demolishTarget,
+prepare: closeModals,
+title: 'Перемещение и удаление построек',
+text: 'Целиком передвинуть здание нельзя. Если постройка стоит не на месте, снесите её и постройте заново в другом месте. Для этого откройте вкладку «Инфра» и выберите «Снести», затем нажмите на здание. Снос возвращает 50% цены. Будьте внимательны: снос сразу убирает здание.',
+actionHint: 'откройте вкладку «Инфра» и выберите «Снести» (потом можно отменить).',
+done: function () {
+const z = zc();
+return !!(z && z.getSelected && z.getSelected() === 'demolish');
+},
+leave: function () {
+const z = zc();
+if (z && z.getSelected && z.getSelected() === 'demolish' && z.clearTool) z.clearTool();
+},
+},
+{
+id: 'buildings',
+target: '#build-tabs',
+prepare: closeModals,
+title: 'Назначение основных зданий',
+text: 'Жилой дом и многоэтажка дают жителей. Магазин, кафе, ферма и завод дают рабочие места и доход. Парк, школа и больница усиливают жильё рядом. Электростанция усиливает доход соседних зданий. Очистные сооружения уменьшают загрязнение. Дерево и дорога украшают город. Многие бонусы работают в радиусе нескольких клеток.',
+},
+{
+id: 'residents',
+target: '#econ-btn',
+prepare: closeModals,
+title: 'Жители и рабочие места',
+text: 'Жители автоматически занимают рабочие места. Сначала они идут туда, где выше доход на место. Здание приносит доход только за занятые места. Безработные жители дохода не приносят. Откройте экономику кнопкой с графиком в верхней панели — там видно население, рабочие места и занятость.',
+actionHint: 'нажмите на кнопку экономики (график) вверху.',
+done: function () {
+const m = document.getElementById('econ-modal');
+return !!(m && !m.hidden);
+},
+},
+{
+id: 'income',
+target: '#econ-net-card',
+prepare: function () {
+['levels-modal', 'life-modal', 'bld-modal', 'hub-modal', 'offline-modal'].forEach(hide);
+const m = document.getElementById('econ-modal');
+if (m && m.hidden) {
+const b = document.getElementById('econ-btn');
+if (b) b.click();
+}
+},
+title: 'Доходы и расходы',
+text: 'Каждые 5 секунд город получает доход и платит содержание зданий. Чистая прибыль — это доход минус расходы. Если денег не хватает на содержание, баланс останавливается на нуле. Здесь же видно доход по каждому типу зданий. Закройте окно экономики, чтобы продолжить.',
+actionHint: 'закройте окно экономики (×), чтобы продолжить.',
+done: function () {
+const m = document.getElementById('econ-modal');
+return !m || m.hidden;
+},
+},
+{
+id: 'farm',
+target: farmTarget,
+prepare: closeModals,
+title: 'Фермерство и урожай',
+text: 'Откройте вкладку «Ферма» и постройте поле (15 монет). Затем выберите семена — например, «Пшеницу» — и нажмите на поле. Пшеница созреет за 1 минуту, после этого нажмите на поле ещё раз и соберите урожай. Можно выбрать «Сбор урожая» и провести пальцем или мышью по нескольким готовым полям. Другие культуры открываются на новых уровнях.',
+actionHint: 'во вкладке «Ферма» выберите семена, например «Пшеницу».',
+done: function () { return seedSelected(); },
+leave: function () {
+if (seedSelected() && zc() && zc().clearTool) zc().clearTool();
+},
+},
+{
+id: 'warehouse',
+target: '#hub-btn',
+prepare: closeModals,
+title: 'Склад и ресурсы',
+text: 'Урожай, продукция животных и товары цехов хранятся на складе. Всего 18 видов ресурсов, и каждый занимает своё число мест. Склад можно улучшать за монеты и материалы. Откройте окно «Город» кнопкой с домиком справа.',
+actionHint: 'нажмите на кнопку «Город» (домик) справа.',
+done: function () {
+const m = document.getElementById('hub-modal');
+return !!(m && !m.hidden);
+},
+},
+{
+id: 'warehouse-tab',
+target: '#hub-tabs [data-tab="stock"]',
+prepare: ensureHub,
+title: 'Вкладка «Склад»',
+text: 'Откройте вкладку «Склад»: здесь видно, сколько мест занято и сколько свободно. Если склад заполнен, ничего не пропадает: урожай ждёт на полях, а товар — в зданиях. Кнопка «Улучшить склад» добавляет места.',
+actionHint: 'откройте вкладку «Склад».',
+done: function () {
+const m = document.getElementById('hub-modal');
+return !!(m && !m.hidden && window.ZCExtrasUI && ZCExtrasUI.getTab() === 'stock');
+},
+},
+{
+id: 'orders',
+target: '#hub-tabs [data-tab="orders"]',
+prepare: ensureHub,
+title: 'Заказы жителей и задания',
+text: 'Заказы делают жители. Пока в городе нет жителей, новых заказов нет. Чем больше население, тем больше заказов одновременно (до 3). Выполняйте их за монеты, опыт, репутацию и материалы. Во вкладке «Задания» — награды за развитие города.',
+actionHint: 'откройте вкладку «Заказы» или «Задания».',
+done: function () {
+const m = document.getElementById('hub-modal');
+const tab = window.ZCExtrasUI ? ZCExtrasUI.getTab() : '';
+return !!(m && !m.hidden && (tab === 'orders' || tab === 'quests'));
+},
+},
+{
+id: 'development',
+target: '#level-badge',
+prepare: closeModals,
+title: 'Развитие города',
+text: 'За постройки, покупку участков, урожай, товары, заказы и задания город получает опыт. Когда выполнены все требования уровня, город растёт и открывает новые здания. Нажмите на плашку уровня вверху, чтобы увидеть требования и награды.',
+actionHint: 'нажмите на плашку уровня вверху.',
+done: function () {
+const m = document.getElementById('levels-modal');
+return !!(m && !m.hidden);
+},
+leave: function () { hide('levels-modal'); },
+},
+{
+id: 'land',
+target: landTarget,
+prepare: closeModals,
+title: 'Расширение территории',
+text: 'Сначала открыт центр карты. Остальные участки покупаются во вкладке «Земля»: выберите «Расширить территорию» и нажмите на закрытый участок, который граничит с вашей землёй. Цена растёт с каждым новым участком. На закрытой земле строить нельзя.',
+actionHint: 'откройте вкладку «Земля» и выберите «Расширить территорию».',
+done: function () {
+const z = zc();
+return !!(z && z.getSelected && z.getSelected() === 'expand');
+},
+leave: function () {
+const z = zc();
+if (z && z.getSelected && z.getSelected() === 'expand' && z.clearTool) z.clearTool();
+},
+},
+{
+id: 'done',
+nextLabel: 'Завершить',
+title: 'Обучение завершено!',
+text: 'Вы знаете основные механики города. Пройти обучение снова или сбросить прогресс можно в окне «Город» → «Настройки». Маленькие значки «?» возле кнопок показывают короткие подсказки. Приятной игры!',
+},
+];
+const root = document.createElement('div');
+root.id = 'tut-root';
+root.hidden = true;
+root.innerHTML =
+'<div id="tut-spot" hidden></div>' +
+'<div id="tut-card" role="dialog" aria-modal="false" aria-label="Обучение">' +
+'<div class="tut-top"><span id="tut-count" class="tut-count"></span>' +
+'<span class="tut-top-right"><button type="button" id="tut-fold" class="tut-skip">Свернуть</button>' +
+'<button type="button" id="tut-skip" class="tut-skip">Пропустить обучение</button></span></div>' +
+'<div id="tut-title" class="tut-title"></div>' +
+'<div id="tut-text" class="tut-text"></div>' +
+'<div id="tut-action" class="tut-action" hidden></div>' +
+'<div class="tut-foot">' +
+'<button type="button" id="tut-prev" class="hx-btn small">Назад</button>' +
+'<button type="button" id="tut-next" class="hx-btn small gold">Далее</button>' +
+'</div>' +
+'</div>';
+document.body.appendChild(root);
+const spotEl = document.getElementById('tut-spot');
+const cardEl = document.getElementById('tut-card');
+const countEl = document.getElementById('tut-count');
+const titleEl = document.getElementById('tut-title');
+const textEl = document.getElementById('tut-text');
+const actionEl = document.getElementById('tut-action');
+const prevBtn = document.getElementById('tut-prev');
+const nextBtn = document.getElementById('tut-next');
+const skipBtn = document.getElementById('tut-skip');
+const foldBtn = document.getElementById('tut-fold');
+function setFolded(v) {
+folded = !!v;
+cardEl.classList.toggle('folded', folded);
+foldBtn.textContent = folded ? 'Развернуть' : 'Свернуть';
+layout();
+}
+const hintLayer = document.createElement('div');
+hintLayer.id = 'tut-hint-layer';
+document.body.appendChild(hintLayer);
+const tipEl = document.createElement('div');
+tipEl.id = 'tut-tip';
+tipEl.hidden = true;
+document.body.appendChild(tipEl);
+const HINTS = [
+{ sel: '#zoom-controls', text: 'Карта и камера: тяните карту, масштаб — колесо, два пальца или кнопки + и −. На компьютере: WASD и стрелки.' },
+{ sel: '#econ-btn', text: 'Экономика: доход и расходы каждые 5 секунд, население, работа и занятость.' },
+{ sel: '#hub-btn', text: 'Город: ферма, склад, производство, заказы, задания, события, настройки и сброс прогресса.' },
+{ sel: '#level-badge', text: 'Уровень города: опыт, требования и открытия. Участки покупают во вкладке «Земля».' },
+{ sel: '#build-hint', text: 'Выберите вкладку и здание, затем нажмите на клетку. «Снести» возвращает 50% цены.' },
+];
+function updateHintPositions() {
+if (!hintsBuilt || hintLayer.hidden) return;
+HINTS.forEach(function (h) {
+const r = rectOf(document.querySelector(h.sel));
+if (!r) { h.dot.style.display = 'none'; return; }
+h.dot.style.display = 'flex';
+h.dot.style.left = Math.min(window.innerWidth - 10, Math.max(10, r.x + r.w - 8)) + 'px';
+h.dot.style.top = Math.max(10, r.y - 6) + 'px';
+});
+}
+function showTip(dot, text) {
+tipEl.textContent = text;
+tipEl.hidden = false;
+const r = dot.getBoundingClientRect();
+const w = Math.min(240, window.innerWidth - 16);
+tipEl.style.width = w + 'px';
+let left = Math.max(8, Math.min(window.innerWidth - w - 8, r.left - w + 24));
+let top = r.bottom + 8;
+if (top + 90 > window.innerHeight) top = Math.max(8, r.top - 84);
+tipEl.style.left = left + 'px';
+tipEl.style.top = top + 'px';
+}
+function buildHints() {
+if (hintsBuilt) return;
+hintsBuilt = true;
+HINTS.forEach(function (h) {
+const dot = document.createElement('button');
+dot.type = 'button';
+dot.className = 'tut-hint-dot';
+dot.textContent = '?';
+dot.setAttribute('aria-label', 'Подсказка');
+dot.addEventListener('click', function (e) {
+e.preventDefault();
+e.stopPropagation();
+const open = !tipEl.hidden && tipEl.dataset.sel === h.sel;
+if (open) { tipEl.hidden = true; tipEl.dataset.sel = ''; return; }
+tipEl.dataset.sel = h.sel;
+showTip(dot, h.text);
+});
+hintLayer.appendChild(dot);
+h.dot = dot;
+});
+document.addEventListener('pointerdown', function (e) {
+if (tipEl.hidden) return;
+if (e.target && e.target.classList && e.target.classList.contains('tut-hint-dot')) return;
+if (e.target === tipEl) return;
+tipEl.hidden = true;
+tipEl.dataset.sel = '';
+});
+updateHintPositions();
+}
+function layout() {
+if (!active) return;
+const step = STEPS[idx];
+const r = resolveTarget(step && step.target);
+if (r) {
+const pad = 6;
+const x = Math.max(2, r.x - pad);
+const y = Math.max(2, r.y - pad);
+const w = Math.min(window.innerWidth - x - 2, r.w + pad * 2);
+const h = Math.min(window.innerHeight - y - 2, r.h + pad * 2);
+spotEl.hidden = false;
+spotEl.style.left = x + 'px';
+spotEl.style.top = y + 'px';
+spotEl.style.width = Math.max(1, w) + 'px';
+spotEl.style.height = Math.max(1, h) + 'px';
+} else {
+spotEl.hidden = true;
+}
+const hud = document.getElementById('hud');
+const hudBottom = hud ? hud.getBoundingClientRect().bottom : 80;
+const panel = document.getElementById('build-panel');
+const panelTop = panel ? panel.getBoundingClientRect().top : window.innerHeight;
+const cardH = cardEl.offsetHeight;
+const targetCenterY = r ? r.y + r.h / 2 : null;
+const targetAtBottom = r && targetCenterY > window.innerHeight * 0.58;
+cardEl.style.top = '';
+cardEl.style.bottom = '';
+if (targetAtBottom) {
+cardEl.style.top = Math.max(8, hudBottom + 8) + 'px';
+} else {
+const bottomGap = Math.max(8, window.innerHeight - panelTop + 8);
+if (window.innerHeight - bottomGap - cardH < hudBottom + 8) {
+cardEl.style.top = Math.max(8, hudBottom + 8) + 'px';
+} else {
+cardEl.style.bottom = bottomGap + 'px';
+}
+}
+}
+function updateCard() {
+const step = STEPS[idx];
+if (!step) return;
+countEl.textContent = 'Шаг ' + (idx + 1) + ' из ' + STEPS.length;
+titleEl.textContent = step.title;
+textEl.textContent = step.text;
+prevBtn.disabled = idx === 0;
+nextBtn.textContent = step.nextLabel || 'Далее';
+skipBtn.hidden = idx === STEPS.length - 1;
+if (step.actionHint) {
+actionEl.hidden = false;
+if (actionDone) {
+actionEl.textContent = '✓ Готово!';
+actionEl.classList.add('done');
+cardEl.classList.add('step-done');
+} else {
+actionEl.textContent = 'Попробуйте: ' + step.actionHint;
+actionEl.classList.remove('done');
+cardEl.classList.remove('step-done');
+}
+} else {
+actionEl.hidden = true;
+actionEl.textContent = '';
+actionEl.classList.remove('done');
+cardEl.classList.remove('step-done');
+}
+}
+function showStep() {
+const step = STEPS[idx];
+if (!step) return;
+actionDone = false;
+base = null;
+if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
+if (prevLeave) {
+try { prevLeave(); } catch (err) {  }
+prevLeave = null;
+}
+if (step.prepare) {
+try { step.prepare(); } catch (err) {  }
+}
+if (step.capture) {
+try { base = step.capture(); } catch (err) { base = null; }
+}
+prevLeave = step.leave || null;
+if (folded) setFolded(false);
+updateCard();
+layout();
+}
+function goTo(next) {
+if (!active) return;
+idx = Math.max(0, Math.min(STEPS.length - 1, next));
+showStep();
+}
+function next() {
+if (!active) return;
+if (idx >= STEPS.length - 1) { finish(false); return; }
+goTo(idx + 1);
+}
+function prev() {
+if (!active || idx <= 0) return;
+goTo(idx - 1);
+}
+function startTutorial() {
+if (!zc()) return;
+if (prevLeave) {
+try { prevLeave(); } catch (err) {  }
+prevLeave = null;
+}
+if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
+hide('offline-modal');
+active = true;
+idx = 0;
+folded = false;
+cardEl.classList.remove('folded');
+foldBtn.textContent = 'Свернуть';
+hintLayer.hidden = true;
+tipEl.hidden = true;
+root.hidden = false;
+showStep();
+}
+function finish(skipped) {
+if (!active) return;
+if (prevLeave) {
+try { prevLeave(); } catch (err) {  }
+prevLeave = null;
+}
+if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
+active = false;
+root.hidden = true;
+spotEl.hidden = true;
+setDone();
+if (hintsBuilt) hintLayer.hidden = false;
+updateHintPositions();
+const z = zc();
+if (z && z.showToast) {
+z.showToast(skipped
+? 'Обучение пропущено. Пройти его снова можно в «Город» → «Настройки».'
+: 'Обучение завершено. Приятной игры!');
+}
+}
+function restartTutorial() {
+removeDone();
+if (window.ZCExtrasUI && ZCExtrasUI.closeHub) ZCExtrasUI.closeHub();
+startTutorial();
+}
+prevBtn.addEventListener('click', prev);
+nextBtn.addEventListener('click', next);
+skipBtn.addEventListener('click', function () { finish(true); });
+foldBtn.addEventListener('click', function () { setFolded(!folded); });
+window.addEventListener('resize', function () {
+if (active) layout();
+updateHintPositions();
+});
+function refreshHub() {
+if (window.ZCExtrasUI && ZCExtrasUI.refresh) ZCExtrasUI.refresh();
+}
+function renderSettings() {
+let h = '<div class="hx-card">' +
+'<div class="hx-head"><span class="hx-name">Обучение</span><span class="hx-pill' + (isDone() ? ' hx-ok' : '') + '">' + (isDone() ? 'пройдено' : 'не пройдено') + '</span></div>' +
+'<div class="hx-sub">Пошаговое обучение объясняет карту, постройки, жителей, экономику, ферму, склад, заказы и развитие города. Его можно пройти заново в любой момент.</div>' +
+'<div class="hx-actions"><button type="button" class="hx-btn" data-act="tut-restart">Пройти обучение заново</button></div>' +
+'</div>';
+h += '<div class="hx-card">' +
+'<div class="hx-head"><span class="hx-name">Сброс прогресса</span></div>' +
+'<div class="hx-sub">Удаляет ваш город здесь и в облаке: здания, территорию, ресурсы, деньги, жителей, уровень, задания и заказы. Начнётся новый стартовый город. Города других игроков не затрагиваются.</div>';
+if (resetStage === 0) {
+h += '<div class="hx-actions"><button type="button" class="hx-btn danger" data-act="reset-start">Сбросить прогресс</button></div>';
+} else if (resetStage === 1) {
+h += '<div class="tut-warn">Внимание! Весь ваш город будет удалён без возможности восстановления. Продолжить?</div>' +
+'<div class="hx-actions">' +
+'<button type="button" class="hx-btn danger" data-act="reset-next">Да, я понимаю</button>' +
+'<button type="button" class="hx-btn" data-act="reset-cancel">Отмена</button>' +
+'</div>';
+} else {
+h += '<div class="tut-warn">Последнее подтверждение: начать новый город? Старый город нельзя будет вернуть.</div>' +
+'<div class="hx-actions">' +
+'<button type="button" class="hx-btn danger" data-act="reset-confirm"' + (resetBusy ? ' disabled' : '') + '>' + (resetBusy ? 'Сбрасываем…' : 'Начать новый город') + '</button>' +
+'<button type="button" class="hx-btn" data-act="reset-cancel"' + (resetBusy ? ' disabled' : '') + '>Отмена</button>' +
+'</div>';
+}
+if (resetMsg) h += '<div class="hx-sub' + (resetMsg.indexOf('Не удалось') === 0 ? ' hx-bad' : ' hx-ok') + '">' + esc(resetMsg) + '</div>';
+h += '</div>';
+return h;
+}
+async function doReset() {
+if (resetBusy) return;
+resetBusy = true;
+resetMsg = '';
+refreshHub();
+try {
+const z = zc();
+if (!z || !z.resetProgress) throw new Error('сброс недоступен');
+await z.resetProgress();
+resetStage = 0;
+resetMsg = 'Прогресс сброшен. Построен новый стартовый город.';
+} catch (err) {
+resetMsg = 'Не удалось сбросить прогресс: ' + String((err && err.message) || err);
+resetStage = 0;
+}
+resetBusy = false;
+if (window.ZCExtrasUI && ZCExtrasUI.openHub) {
+const m = document.getElementById('hub-modal');
+if (m && m.hidden) ZCExtrasUI.openHub('settings');
+else ZCExtrasUI.refresh();
+}
+}
+const hubBodyEl = document.getElementById('hub-body');
+if (hubBodyEl) {
+hubBodyEl.addEventListener('click', function (e) {
+const btn = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
+if (!btn || btn.disabled) return;
+const act = btn.dataset.act;
+if (act === 'tut-restart') {
+restartTutorial();
+} else if (act === 'reset-start') {
+resetStage = 1;
+resetMsg = '';
+refreshHub();
+} else if (act === 'reset-next') {
+resetStage = 2;
+refreshHub();
+} else if (act === 'reset-cancel') {
+resetStage = 0;
+resetMsg = '';
+refreshHub();
+} else if (act === 'reset-confirm') {
+doReset();
+}
+});
+}
+setInterval(function () {
+if (active) {
+layout();
+const step = STEPS[idx];
+if (step && step.actionHint && step.done && !actionDone) {
+let ok = false;
+try { ok = !!step.done(base); } catch (err) { ok = false; }
+if (ok) {
+actionDone = true;
+updateCard();
+if (autoTimer) clearTimeout(autoTimer);
+autoTimer = setTimeout(function () {
+if (active && actionDone) next();
+}, 1200);
+}
+}
+} else {
+updateHintPositions();
+}
+}, 140);
+function onReady() {
+buildHints();
+if (isDone()) return;
+// Do not interrupt a player who already has a city; new empty cities get
+// the tutorial automatically. Existing players can start it in Settings.
+if (cityEmpty()) startTutorial();
+}
+window.addEventListener('zc-ready', onReady);
+if (window.ZC && window.ZC.ready) onReady();
+return {
+start: restartTutorial,
+skip: function () { finish(true); },
+isDone: isDone,
+isActive: function () { return active; },
+getStep: function () { return active ? idx : -1; },
+getSteps: function () { return STEPS.map(function (s) { return s.id; }); },
+renderSettings: renderSettings,
+};
+})();
+'use strict';
+// Splash screen: hide after the game is ready.
+(function () {
+function hideSplash() {
+var el = document.getElementById('pwa-splash');
+if (el) el.classList.add('pwa-splash-hidden');
+}
+if (document.readyState === 'complete') {
+setTimeout(hideSplash, 300);
+} else {
+window.addEventListener('load', function () { setTimeout(hideSplash, 300); });
+}
+})();
+// Service worker registration with auto-update.
+if ('serviceWorker' in navigator) {
+window.addEventListener('load', function () {
+navigator.serviceWorker.register('./sw.js').then(function (reg) {
+if (reg.waiting) {
+reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+}
+reg.addEventListener('updatefound', function () {
+var nw = reg.installing;
+if (!nw) return;
+nw.addEventListener('statechange', function () {
+if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+nw.postMessage({ type: 'SKIP_WAITING' });
+}
+});
+});
+}).catch(function (err) {
+console.warn('Zalupa City: service worker registration failed', err);
+});
+var refreshing = false;
+navigator.serviceWorker.addEventListener('controllerchange', function () {
+if (refreshing) return;
+refreshing = true;
+window.location.reload();
+});
+});
+}
+// Install button.
+(function () {
+var btn = document.getElementById('install-app-btn');
+if (!btn) return;
+var deferred = null;
+window.addEventListener('beforeinstallprompt', function (e) {
+e.preventDefault();
+deferred = e;
+btn.hidden = false;
+});
+btn.addEventListener('click', function () {
+if (!deferred) return;
+deferred.prompt();
+deferred.userChoice.then(function () {
+deferred = null;
+btn.hidden = true;
+});
+});
+window.addEventListener('appinstalled', function () {
+btn.hidden = true;
+deferred = null;
+});
 })();</script>
 
 </body>
