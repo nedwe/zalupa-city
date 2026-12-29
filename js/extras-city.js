@@ -191,7 +191,9 @@
   function startActive(now, tpl, product, silent) {
     const exp = Ext.getExp();
     const zc = window.ZC;
-    const active = { id: tpl.id, startedAt: now, endsAt: now + tpl.durationMs, product: product || null };
+    let dur = tpl.durationMs;
+    if (tpl.shorten && tpl.shorten.tile && hasTile(zc.getState().tiles, tpl.shorten.tile)) dur = Math.round(dur * (tpl.shorten.mult || 0.5));
+    const active = { id: tpl.id, startedAt: now, endsAt: now + dur, product: product || null };
     if (tpl.effect && tpl.effect.demandMult && !active.product) active.product = pickDemandProduct(zc.getLevel());
     exp.events.active = active;
     recomputeMods();

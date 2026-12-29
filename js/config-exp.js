@@ -80,10 +80,11 @@ const RECIPES = {
   feed:   { id: 'feed',   name: 'Корм',   building: 'mill',    in: { corn: 1 },  out: { feed: 2 },   outRes: 'feed',   outQty: 2, timeMs: 20000, xp: 2 },
   bread:  { id: 'bread',  name: 'Хлеб',   building: 'bakery',  in: { flour: 2 }, out: { bread: 1 },  outRes: 'bread',  outQty: 1, timeMs: 45000, xp: 3 },
   cheese: { id: 'cheese', name: 'Сыр',    building: 'dairy',   in: { milk: 2 },  out: { cheese: 1 }, outRes: 'cheese', outQty: 1, timeMs: 60000, xp: 4 },
+  wood:   { id: 'wood',   name: 'Древесина', building: 'forest', in: {},        out: { wood: 1 },   outRes: 'wood',   outQty: 1, timeMs: 30000, xp: 2 },
   boards: { id: 'boards', name: 'Доски',  building: 'sawmill', in: { wood: 2 },  out: { boards: 1 }, outRes: 'boards', outQty: 1, timeMs: 30000, xp: 3 },
   cloth:  { id: 'cloth',  name: 'Ткань',  building: 'textile', in: { wool: 2 },  out: { cloth: 1 },  outRes: 'cloth',  outQty: 1, timeMs: 60000, xp: 4 },
 };
-const RECIPE_ORDER = ['flour', 'feed', 'bread', 'cheese', 'boards', 'cloth'];
+const RECIPE_ORDER = ['flour', 'feed', 'bread', 'cheese', 'wood', 'boards', 'cloth'];
 const PRODUCTION = { queueMax: 5, readyCap: 30 };
 
 /* ---------------- Market, orders, quests ---------------- */
@@ -135,10 +136,10 @@ const QUESTS = [
 // (growth time multiplier for new plantings), demandMult (order money for
 // one product). require.tile needs that building to exist in the city.
 const EVENTS = {
-  checkMs: 75000,
-  chance: 0.4,
-  minGapMs: 150000,
-  firstDelayMs: 60000,
+  checkMs: 60000,
+  chance: 0.5,
+  minGapMs: 120000,
+  firstDelayMs: 40000,
   templates: [
     { id: 'festival', name: 'Фестиваль', desc: 'Жители веселятся: счастье +12. В конце праздника город получает 120 монет.', durationMs: 180000, level: 2, effect: { happiness: 12 }, reward: { money: 120, xp: 10 } },
     { id: 'fair', name: 'Ярмарка', desc: 'Цены продажи на рынке выше на 20%.', durationMs: 240000, level: 2, effect: { marketMult: 1.2 } },
@@ -148,6 +149,8 @@ const EVENTS = {
     { id: 'good_harvest', name: 'Хороший урожай', desc: 'Новые посадки созревают на 20% быстрее.', durationMs: 240000, level: 2, effect: { growMult: 0.8 } },
     { id: 'weekend', name: 'Приток туристов', desc: 'Доход города выше на 10%, цены на рынке выше на 10%.', durationMs: 150000, level: 2, effect: { incomeMult: 1.1, marketMult: 1.1 } },
     { id: 'breakdown', name: 'Поломка электростанции', desc: 'Электростанция сломалась: доход города ниже на 15%, пока идёт ремонт.', durationMs: 180000, level: 6, require: { tile: 'powerplant' }, effect: { incomeMult: 0.85 } },
+    { id: 'fire', name: 'Пожар', desc: 'В городе пожар: доход города ниже на 15%, счастье −10. Пожарная станция тушит пожар в два раза быстрее.', durationMs: 180000, level: 4, shorten: { tile: 'fire', mult: 0.5 }, effect: { happiness: -10, incomeMult: 0.85 } },
+    { id: 'hurricane', name: 'Ураган', desc: 'Ураган прошёл по городу: доход города ниже на 10%, цены на рынке ниже на 15%, счастье −8.', durationMs: 180000, level: 5, effect: { happiness: -8, incomeMult: 0.9, marketMult: 0.85 } },
   ],
   // Products that "demand" can pick, by city level (need key in an order template).
   demandProducts: ['wheat', 'corn', 'eggs', 'bread', 'boards', 'cheese', 'cloth'],
@@ -176,7 +179,7 @@ const ECOLOGY = {
   cleaning: {
     treatment: { air: 6, water: 12, noise: 1 },
   },
-  green: { tree: 3, park: 14, field: 0.4 },
+  green: { tree: 3, park: 14, field: 0.4, forest: 1 },
   scale: { air: 7, water: 9, noise: 4 },
   greenScale: 2,
   greenDivisor: 0.05,

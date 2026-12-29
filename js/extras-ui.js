@@ -249,7 +249,7 @@
     const exp = Ext.getExp();
     const mult = Ext.getMods().marketMult || 1;
     let h = '<div class="hx-card"><div class="hx-head"><span class="hx-name">Рынок</span><span class="hx-pill">монет: ' + fmt(window.ZC.getState().money) + '</span></div>' +
-      '<div class="hx-sub">Продавайте выращенное и произведённое. Древесину, корм, камень и металл можно купить для производства и улучшений.' +
+      '<div class="hx-sub">Продавайте выращенное и произведённое. Древесину, корм, камень и металл можно купить для производства и улучшений. Древесину также даёт делянка.' +
       (mult !== 1 ? ' Сейчас цены продажи ×' + mult.toFixed(2) + '.' : '') + '</div></div>';
     let any = false;
     RESOURCE_ORDER.forEach(function (r) {
@@ -444,7 +444,8 @@
 
   function needText(rid) {
     const rec = RECIPES[rid];
-    return Object.keys(rec.in).map(function (r) { return RESOURCES[r].name + ' ' + rec.in[r]; }).join(', ');
+    const s = Object.keys(rec.in).map(function (r) { return RESOURCES[r].name + ' ' + rec.in[r]; }).join(', ');
+    return s || 'без сырья';
   }
 
   function outText(rec) {

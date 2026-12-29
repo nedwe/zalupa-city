@@ -370,6 +370,36 @@
     R(x, 24, 11, 3, 2, '#3f7fb5');
   });
 
+  // Logging camp (делянка): pines, a stump and a pile of logs.
+  S.buildings.forest = make(32, 32, function (x) {
+    R(x, 2, 30, 28, 1, SHADOW);
+    R(x, 3, 22, 26, 8, OUT);
+    R(x, 4, 23, 24, 6, '#7a9a62');
+    R(x, 4, 23, 24, 2, '#8fb073');
+    function pine(cx, base) {
+      R(x, cx - 1, base - 4, 2, 5, '#5a3c26');
+      R(x, cx - 7, base - 7, 14, 3, OUT);
+      R(x, cx - 6, base - 7, 12, 3, '#2f6b3a');
+      R(x, cx - 5, base - 11, 10, 4, OUT);
+      R(x, cx - 4, base - 11, 8, 4, '#3a7d46');
+      R(x, cx - 3, base - 15, 6, 4, OUT);
+      R(x, cx - 2, base - 15, 4, 4, '#468c50');
+      R(x, cx - 1, base - 18, 2, 3, '#468c50');
+    }
+    pine(9, 24);
+    pine(23, 24);
+    R(x, 5, 26, 6, 4, OUT);
+    R(x, 6, 27, 4, 2, '#c99a5e');
+    R(x, 6, 27, 4, 1, '#e3c14b');
+    R(x, 15, 25, 12, 5, OUT);
+    R(x, 16, 26, 10, 3, '#a87c46');
+    R(x, 16, 26, 10, 1, '#c99a5e');
+    E(x, 17, 28, 2, 2, '#c99a5e');
+    E(x, 17, 28, 1, 1, '#e3c14b');
+    E(x, 25, 28, 2, 2, '#c99a5e');
+    E(x, 25, 28, 1, 1, '#e3c14b');
+  });
+
   // Sawmill: wooden shed, logs and a saw blade.
   S.buildings.sawmill = make(32, 32, function (x) {
     R(x, 2, 30, 28, 1, SHADOW);

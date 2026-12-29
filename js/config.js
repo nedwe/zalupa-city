@@ -96,7 +96,8 @@ const BUILDINGS = {
   mill: { id: 'mill', name: 'Мельница', cost: 380, income: 3, upkeep: 3, pop: 0, jobs: 4, level: 2, xp: 20, desc: 'Мельница: пшеница → мука, кукуруза → корм. Нажмите на здание, чтобы управлять' },
   bakery: { id: 'bakery', name: 'Пекарня', cost: 520, income: 5, upkeep: 4, pop: 0, jobs: 5, level: 3, xp: 26, desc: 'Пекарня: мука → хлеб. Нажмите на здание, чтобы управлять' },
   dairy: { id: 'dairy', name: 'Молочный завод', cost: 780, income: 8, upkeep: 6, pop: 0, jobs: 7, level: 4, xp: 34, desc: 'Молочный завод: молоко → сыр. Нажмите на здание, чтобы управлять' },
-  sawmill: { id: 'sawmill', name: 'Лесопилка', cost: 620, income: 6, upkeep: 5, pop: 0, jobs: 5, level: 4, xp: 30, desc: 'Лесопилка: древесина → доски. Нажмите на здание, чтобы управлять' },
+  forest: { id: 'forest', name: 'Делянка', cost: 420, income: 0, upkeep: 3, pop: 0, jobs: 3, level: 4, xp: 26, desc: 'Делянка: сама заготавливает древесину. 3 рабочих места, -3 на содержание. Нажмите на здание, чтобы управлять' },
+  sawmill: { id: 'sawmill', name: 'Лесопилка', cost: 620, income: 6, upkeep: 5, pop: 0, jobs: 5, level: 4, xp: 30, desc: 'Лесопилка: древесина → доски. Древесину делают на делянке или покупают на рынке. Нажмите на здание, чтобы управлять' },
   textile: { id: 'textile', name: 'Текстильная фабрика', cost: 980, income: 10, upkeep: 8, pop: 0, jobs: 8, level: 5, xp: 40, desc: 'Текстильная фабрика: шерсть → ткань. Нажмите на здание, чтобы управлять' },
   treatment: { id: 'treatment', name: 'Очистные сооружения', cost: 700, income: 0, upkeep: 6, pop: 0, jobs: 6, level: 5, xp: 35, desc: 'Очистные сооружения: меньше загрязнения воздуха и воды. 6 рабочих мест, -6 на содержание' },
 };
@@ -105,7 +106,7 @@ const CATEGORIES = [
   { id: 'home', name: 'Жильё', buildings: ['house', 'apartment'] },
   { id: 'work', name: 'Работа', buildings: ['shop', 'cafe', 'farm', 'factory'] },
   { id: 'agro', name: 'Ферма', buildings: ['field', 'seed_wheat', 'seed_corn', 'seed_carrot', 'seed_potato', 'seed_pumpkin', 'harvest', 'coop', 'cowshed', 'pigsty', 'sheepfold'] },
-  { id: 'prod', name: 'Цеха', buildings: ['mill', 'bakery', 'dairy', 'sawmill', 'textile'] },
+  { id: 'prod', name: 'Цеха', buildings: ['mill', 'bakery', 'dairy', 'forest', 'sawmill', 'textile'] },
   { id: 'city', name: 'Город', buildings: ['school', 'hospital', 'police', 'fire', 'park', 'powerplant', 'treatment'] },
   { id: 'infra', name: 'Инфра', buildings: ['road', 'tree', 'demolish'] },
   { id: 'land', name: 'Земля', buildings: ['expand'] },
@@ -114,7 +115,7 @@ const CATEGORIES = [
 const BUILD_ORDER = [
   'house', 'apartment', 'shop', 'cafe', 'farm', 'factory',
   'school', 'hospital', 'police', 'fire', 'park', 'powerplant', 'tree', 'road',
-  'coop', 'cowshed', 'pigsty', 'sheepfold', 'mill', 'bakery', 'dairy', 'sawmill', 'textile', 'treatment',
+  'coop', 'cowshed', 'pigsty', 'sheepfold', 'mill', 'bakery', 'dairy', 'forest', 'sawmill', 'textile', 'treatment',
 ];
 
 const SYNERGY = {
@@ -160,7 +161,7 @@ const CITY_LEVELS = [
   {
     level: 4, name: 'Город',
     req: { xp: 420, pop: 40, plots: 11 },
-    reward: { money: 1200, buildings: ['apartment', 'factory', 'police', 'pigsty', 'sheepfold', 'dairy', 'sawmill'] },
+    reward: { money: 1200, buildings: ['apartment', 'factory', 'police', 'pigsty', 'sheepfold', 'dairy', 'forest', 'sawmill'] },
     theme: { accent: '#5cc8ff', accent2: '#bdeaff', glow: 'rgba(92, 200, 255, 0.45)' },
     desc: 'Многоэтажки, заводы и полицейский участок меняют облик города.',
   },

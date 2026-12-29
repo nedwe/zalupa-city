@@ -1057,7 +1057,8 @@ window.ZCExtras = (function () {
 
   function hasAlert() {
     const s = statusSummary();
-    return s.readyFields > 0 || s.animalReady > 0 || s.prodReady > 0 || s.ordersReady > 0 || s.questsDone > 0;
+    const evOn = !!(exp && exp.events && exp.events.active);
+    return s.readyFields > 0 || s.animalReady > 0 || s.prodReady > 0 || s.ordersReady > 0 || s.questsDone > 0 || evOn;
   }
 
   /* ---------------- lifecycle ---------------- */
