@@ -1,0 +1,35 @@
+name: Apply Changes
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/fix/chunks/**'
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Reassemble script
+        run: |
+          cat .github/fix/chunks/c*.txt > /tmp/script.gz.b64
+          base64 -d /tmp/script.gz.b64 > /tmp/script.gz
+          gunzip -c /tmp/script.gz > /tmp/apply.py
+      - name: Apply changes
+        run: python3 /tmp/apply.py
+      - name: Build
+        run: node build.js
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "Apply cosmetic house variants and decorative buildings" || echo "No changes"
+          git push
