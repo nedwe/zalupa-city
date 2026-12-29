@@ -2375,6 +2375,9 @@ settingsKey: 'zalupa-city-life-v1',
 // xp: XP for building it on a cell for the first time (no XP for rebuild on the same cell).
 const BUILDINGS = {
 house: { id: 'house', name: 'Жилой дом', cost: 150, income: 3, upkeep: 0, pop: 8, jobs: 0, level: 1, xp: 10, desc: 'Жилой дом: +8 жителей. До +3 дохода дают работающие жители' },
+house2: { id: 'house2', name: 'Дом (синяя крыша)', cost: 150, income: 3, upkeep: 0, pop: 8, jobs: 0, level: 1, xp: 10, desc: 'Жилой дом: +8 жителей. До +3 дохода дают работающие жители (косметический вариант)' },
+house3: { id: 'house3', name: 'Дом (зелёная крыша)', cost: 150, income: 3, upkeep: 0, pop: 8, jobs: 0, level: 1, xp: 10, desc: 'Жилой дом: +8 жителей. До +3 дохода дают работающие жители (косметический вариант)' },
+house4: { id: 'house4', name: 'Дом (коричневая крыша)', cost: 150, income: 3, upkeep: 0, pop: 8, jobs: 0, level: 1, xp: 10, desc: 'Жилой дом: +8 жителей. До +3 дохода дают работающие жители (косметический вариант)' },
 apartment: { id: 'apartment', name: 'Многоэтажка', cost: 650, income: 11, upkeep: 5, pop: 32, jobs: 6, level: 4, xp: 35, desc: 'Многоэтажка: +32 жителей, 6 рабочих мест (обслуживание дома), до +11 дохода, -5 на содержание' },
 shop: { id: 'shop', name: 'Магазин', cost: 250, income: 14, upkeep: 2, pop: 0, jobs: 12, level: 2, xp: 15, desc: 'Магазин: 12 рабочих мест, до +14 дохода, -2 на содержание' },
 cafe: { id: 'cafe', name: 'Кафе', cost: 340, income: 7, upkeep: 4, pop: 0, jobs: 10, level: 3, xp: 20, cafePop: { radius: 3, perPop: 10, max: 18 }, desc: 'Кафе: 10 рабочих мест, до +7 дохода (+до 18 от жителей рядом), -4 на содержание' },
@@ -2388,6 +2391,10 @@ park: { id: 'park', name: 'Парк', cost: 120, income: 0, upkeep: 2, pop: 0, j
 powerplant: { id: 'powerplant', name: 'Электро\u00adстанция', cost: 900, income: 0, upkeep: 22, pop: 0, jobs: 12, level: 6, xp: 45, desc: 'Электростанция: 12 рабочих мест, -22 на содержание. Магазин, кафе, ферма и завод рядом: +30% дохода' },
 tree: { id: 'tree', name: 'Дерево', cost: 30, income: 0, upkeep: 0, pop: 0, level: 1, xp: 2, desc: 'Дерево: украшает город' },
 fountain: { id: 'fountain', name: 'Фонтан', cost: 180, income: 0, upkeep: 0, pop: 0, jobs: 0, level: 1, xp: 4, desc: 'Фонтан: украшает город' },
+bench: { id: 'bench', name: 'Скамейка', cost: 40, income: 0, upkeep: 0, pop: 0, jobs: 0, level: 1, xp: 2, desc: 'Скамейка: украшает город' },
+lamppost: { id: 'lamppost', name: 'Фонарь', cost: 60, income: 0, upkeep: 0, pop: 0, jobs: 0, level: 1, xp: 3, desc: 'Фонарь: освещает улицу' },
+flowerbed: { id: 'flowerbed', name: 'Клумба', cost: 50, income: 0, upkeep: 0, pop: 0, jobs: 0, level: 1, xp: 3, desc: 'Клумба: цветы в городе' },
+statue: { id: 'statue', name: 'Статуя', cost: 200, income: 0, upkeep: 0, pop: 0, jobs: 0, level: 2, xp: 6, desc: 'Статуя: украшает площадь' },
 road: { id: 'road', name: 'Дорога', cost: 10, income: 0, upkeep: 0, pop: 0, level: 1, xp: 1, desc: 'Дорога: соединяется с соседними дорогами' },
 // --- City expansion buildings ---
 field: { id: 'field', name: 'Поле', cost: 15, income: 0, upkeep: 0, pop: 0, jobs: 0, level: 1, xp: 2, desc: 'Поле: подготовленная земля. Выберите семена и нажмите на поле, чтобы посадить' },
@@ -2404,17 +2411,17 @@ textile: { id: 'textile', name: 'Текстильная фабрика', cost: 9
 treatment: { id: 'treatment', name: 'Очистные сооружения', cost: 700, income: 0, upkeep: 6, pop: 0, jobs: 6, level: 5, xp: 35, desc: 'Очистные сооружения: меньше загрязнения воздуха и воды. 6 рабочих мест, -6 на содержание' },
 };
 const CATEGORIES = [
-{ id: 'home', name: 'Жильё', buildings: ['house', 'apartment'] },
+{ id: 'home', name: 'Жильё', buildings: ['house', 'house2', 'house3', 'house4', 'apartment'] },
 { id: 'work', name: 'Работа', buildings: ['shop', 'cafe', 'farm', 'factory'] },
 { id: 'agro', name: 'Ферма', buildings: ['field', 'seed_wheat', 'seed_corn', 'seed_carrot', 'seed_potato', 'seed_pumpkin', 'harvest', 'coop', 'cowshed', 'pigsty', 'sheepfold'] },
 { id: 'prod', name: 'Цеха', buildings: ['mill', 'bakery', 'dairy', 'forest', 'sawmill', 'textile'] },
 { id: 'city', name: 'Город', buildings: ['school', 'hospital', 'police', 'fire', 'park', 'powerplant', 'treatment'] },
-{ id: 'infra', name: 'Инфра', buildings: ['road', 'tree', 'fountain', 'demolish'] },
+{ id: 'infra', name: 'Инфра', buildings: ['road', 'tree', 'fountain', 'bench', 'lamppost', 'flowerbed', 'statue', 'demolish'] },
 { id: 'land', name: 'Земля', buildings: ['expand'] },
 ];
 const BUILD_ORDER = [
-'house', 'apartment', 'shop', 'cafe', 'farm', 'factory',
-'school', 'hospital', 'police', 'fire', 'park', 'powerplant', 'tree', 'fountain', 'road',
+'house', 'house2', 'house3', 'house4', 'apartment', 'shop', 'cafe', 'farm', 'factory',
+'school', 'hospital', 'police', 'fire', 'park', 'powerplant', 'tree', 'fountain', 'bench', 'lamppost', 'flowerbed', 'statue', 'road',
 'coop', 'cowshed', 'pigsty', 'sheepfold', 'mill', 'bakery', 'dairy', 'forest', 'sawmill', 'textile', 'treatment',
 ];
 const SYNERGY = {
@@ -4185,6 +4192,152 @@ R(x, 19, 17, 1, 5, '#5fa33c');
 R(x, 7, 18, 3, 3, '#8a6538');
 R(x, 22, 18, 3, 3, '#8a6538');
 R(x, 10, 16, 12, 2, '#8a6538');
+});
+// ---- Cosmetic house variants ----
+S.buildings.house2 = make(32, 32, function (x) {
+E(x, 16, 29, 12, 2, SHADOW);
+R(x, 5, 12, 22, 18, OUT);
+R(x, 6, 13, 20, 16, '#f4f1e6');
+R(x, 22, 13, 4, 16, '#dcd6c2');
+R(x, 6, 28, 20, 1, '#b9a374');
+for (let i = 0; i < 12; i++) {
+const w = Math.min(30, 8 + i * 2);
+const rx = Math.round(16 - w / 2);
+R(x, rx, 2 + i, w, 1, i === 11 ? '#1f3f7a' : '#2f5fa8');
+}
+for (let i = 0; i < 9; i++) {
+const w = 4 + i * 2;
+const rx = Math.round(16 - w / 2) - 1;
+R(x, rx, 3 + i, w, 1, '#4f7fd4');
+}
+R(x, 5, 13, 22, 1, '#1f3f7a');
+R(x, 20, 2, 7, 2, OUT);
+R(x, 21, 3, 5, 7, OUT);
+R(x, 22, 4, 3, 4, '#7a4a2b');
+R(x, 6, 16, 8, 8, OUT);
+R(x, 7, 17, 6, 6, '#8fd3ff');
+R(x, 7, 17, 6, 1, '#cdeeff');
+R(x, 8, 18, 1, 1, '#ffffff');
+R(x, 19, 16, 7, 7, OUT);
+R(x, 20, 17, 5, 5, '#8fd3ff');
+R(x, 20, 17, 5, 1, '#cdeeff');
+R(x, 21, 18, 1, 1, '#ffffff');
+R(x, 12, 21, 8, 9, OUT);
+R(x, 13, 22, 6, 7, '#7a4a2b');
+R(x, 14, 23, 4, 3, '#8f5a36');
+R(x, 17, 26, 1, 2, '#f2c14e');
+R(x, 11, 29, 10, 1, '#b9a374');
+});
+S.buildings.house3 = make(32, 32, function (x) {
+E(x, 16, 29, 12, 2, SHADOW);
+R(x, 5, 12, 22, 18, OUT);
+R(x, 6, 13, 20, 16, '#efdcb2');
+R(x, 22, 13, 4, 16, '#d6c191');
+R(x, 6, 28, 20, 1, '#b9a374');
+for (let i = 0; i < 12; i++) {
+const w = Math.min(30, 8 + i * 2);
+const rx = Math.round(16 - w / 2);
+R(x, rx, 2 + i, w, 1, i === 11 ? '#2f6a3a' : '#3f8a4a');
+}
+for (let i = 0; i < 9; i++) {
+const w = 4 + i * 2;
+const rx = Math.round(16 - w / 2) - 1;
+R(x, rx, 3 + i, w, 1, '#5fae5a');
+}
+R(x, 5, 13, 22, 1, '#2f6a3a');
+R(x, 20, 2, 7, 2, OUT);
+R(x, 21, 3, 5, 7, OUT);
+R(x, 22, 4, 3, 4, '#7a4a2b');
+R(x, 6, 16, 8, 8, OUT);
+R(x, 7, 17, 6, 6, '#8fd3ff');
+R(x, 7, 17, 6, 1, '#cdeeff');
+R(x, 8, 18, 1, 1, '#ffffff');
+R(x, 19, 16, 7, 7, OUT);
+R(x, 20, 17, 5, 5, '#8fd3ff');
+R(x, 20, 17, 5, 1, '#cdeeff');
+R(x, 21, 18, 1, 1, '#ffffff');
+R(x, 12, 21, 8, 9, OUT);
+R(x, 13, 22, 6, 7, '#7a4a2b');
+R(x, 14, 23, 4, 3, '#8f5a36');
+R(x, 17, 26, 1, 2, '#f2c14e');
+R(x, 11, 29, 10, 1, '#b9a374');
+});
+S.buildings.house4 = make(32, 32, function (x) {
+E(x, 16, 29, 12, 2, SHADOW);
+R(x, 5, 12, 22, 18, OUT);
+R(x, 6, 13, 20, 16, '#c9c9c9');
+R(x, 22, 13, 4, 16, '#a8a8a8');
+R(x, 6, 28, 20, 1, '#8a8a8a');
+for (let i = 0; i < 12; i++) {
+const w = Math.min(30, 8 + i * 2);
+const rx = Math.round(16 - w / 2);
+R(x, rx, 2 + i, w, 1, i === 11 ? '#4a2c1f' : '#6b4030');
+}
+for (let i = 0; i < 9; i++) {
+const w = 4 + i * 2;
+const rx = Math.round(16 - w / 2) - 1;
+R(x, rx, 3 + i, w, 1, '#8a5a48');
+}
+R(x, 5, 13, 22, 1, '#4a2c1f');
+R(x, 20, 2, 7, 2, OUT);
+R(x, 21, 3, 5, 7, OUT);
+R(x, 22, 4, 3, 4, '#7a4a2b');
+R(x, 6, 16, 8, 8, OUT);
+R(x, 7, 17, 6, 6, '#8fd3ff');
+R(x, 7, 17, 6, 1, '#cdeeff');
+R(x, 8, 18, 1, 1, '#ffffff');
+R(x, 19, 16, 7, 7, OUT);
+R(x, 20, 17, 5, 5, '#8fd3ff');
+R(x, 20, 17, 5, 1, '#cdeeff');
+R(x, 21, 18, 1, 1, '#ffffff');
+R(x, 12, 21, 8, 9, OUT);
+R(x, 13, 22, 6, 7, '#7a4a2b');
+R(x, 14, 23, 4, 3, '#8f5a36');
+R(x, 17, 26, 1, 2, '#f2c14e');
+R(x, 11, 29, 10, 1, '#b9a374');
+});
+// ---- Decorative buildings ----
+S.buildings.bench = make(32, 32, function (x) {
+E(x, 16, 29, 12, 2, SHADOW);
+R(x, 6, 22, 20, 3, OUT);
+R(x, 7, 22, 18, 2, '#a87c46');
+R(x, 7, 22, 18, 1, '#c99a5e');
+R(x, 6, 14, 20, 8, OUT);
+R(x, 7, 15, 18, 6, '#a87c46');
+R(x, 7, 15, 18, 1, '#c99a5e');
+R(x, 7, 25, 2, 4, OUT);
+R(x, 23, 25, 2, 4, OUT);
+});
+S.buildings.lamppost = make(32, 32, function (x) {
+E(x, 16, 29, 6, 2, SHADOW);
+R(x, 15, 9, 2, 19, OUT);
+R(x, 14, 7, 4, 4, OUT);
+R(x, 14, 7, 4, 3, '#f2c14e');
+R(x, 15, 6, 2, 2, '#fff4c4');
+R(x, 13, 10, 6, 1, OUT);
+});
+S.buildings.flowerbed = make(32, 32, function (x) {
+E(x, 16, 29, 12, 2, SHADOW);
+R(x, 6, 22, 20, 6, OUT);
+R(x, 7, 23, 18, 4, '#6f4d2c');
+R(x, 7, 23, 18, 1, '#85603a');
+const cols = ['#e85a4f', '#f2c14e', '#ffffff', '#d94a8a', '#6fb8ee'];
+for (let i = 0; i < 5; i++) {
+const fx = 8 + i * 3;
+R(x, fx, 20, 2, 3, '#5fa33c');
+R(x, fx - 1, 18, 4, 2, cols[i]);
+R(x, fx, 17, 2, 1, cols[i]);
+}
+});
+S.buildings.statue = make(32, 32, function (x) {
+E(x, 16, 29, 10, 2, SHADOW);
+R(x, 10, 24, 12, 4, OUT);
+R(x, 11, 25, 10, 2, '#c3cad4');
+R(x, 14, 12, 4, 12, OUT);
+R(x, 13, 9, 6, 5, OUT);
+R(x, 14, 10, 4, 3, '#e4e9f0');
+R(x, 12, 8, 2, 2, '#e4e9f0');
+R(x, 18, 8, 2, 2, '#e4e9f0');
 });
 })();
 'use strict';

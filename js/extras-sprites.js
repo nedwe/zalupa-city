@@ -770,4 +770,157 @@
     R(x, 22, 18, 3, 3, '#8a6538');
     R(x, 10, 16, 12, 2, '#8a6538');
   });
+
+  // ---- Cosmetic house variants ----
+  S.buildings.house2 = make(32, 32, function (x) {
+    E(x, 16, 29, 12, 2, SHADOW);
+    R(x, 5, 12, 22, 18, OUT);
+    R(x, 6, 13, 20, 16, '#f4f1e6');
+    R(x, 22, 13, 4, 16, '#dcd6c2');
+    R(x, 6, 28, 20, 1, '#b9a374');
+    for (let i = 0; i < 12; i++) {
+      const w = Math.min(30, 8 + i * 2);
+      const rx = Math.round(16 - w / 2);
+      R(x, rx, 2 + i, w, 1, i === 11 ? '#1f3f7a' : '#2f5fa8');
+    }
+    for (let i = 0; i < 9; i++) {
+      const w = 4 + i * 2;
+      const rx = Math.round(16 - w / 2) - 1;
+      R(x, rx, 3 + i, w, 1, '#4f7fd4');
+    }
+    R(x, 5, 13, 22, 1, '#1f3f7a');
+    R(x, 20, 2, 7, 2, OUT);
+    R(x, 21, 3, 5, 7, OUT);
+    R(x, 22, 4, 3, 4, '#7a4a2b');
+    R(x, 6, 16, 8, 8, OUT);
+    R(x, 7, 17, 6, 6, '#8fd3ff');
+    R(x, 7, 17, 6, 1, '#cdeeff');
+    R(x, 8, 18, 1, 1, '#ffffff');
+    R(x, 19, 16, 7, 7, OUT);
+    R(x, 20, 17, 5, 5, '#8fd3ff');
+    R(x, 20, 17, 5, 1, '#cdeeff');
+    R(x, 21, 18, 1, 1, '#ffffff');
+    R(x, 12, 21, 8, 9, OUT);
+    R(x, 13, 22, 6, 7, '#7a4a2b');
+    R(x, 14, 23, 4, 3, '#8f5a36');
+    R(x, 17, 26, 1, 2, '#f2c14e');
+    R(x, 11, 29, 10, 1, '#b9a374');
+  });
+
+  S.buildings.house3 = make(32, 32, function (x) {
+    E(x, 16, 29, 12, 2, SHADOW);
+    R(x, 5, 12, 22, 18, OUT);
+    R(x, 6, 13, 20, 16, '#efdcb2');
+    R(x, 22, 13, 4, 16, '#d6c191');
+    R(x, 6, 28, 20, 1, '#b9a374');
+    for (let i = 0; i < 12; i++) {
+      const w = Math.min(30, 8 + i * 2);
+      const rx = Math.round(16 - w / 2);
+      R(x, rx, 2 + i, w, 1, i === 11 ? '#2f6a3a' : '#3f8a4a');
+    }
+    for (let i = 0; i < 9; i++) {
+      const w = 4 + i * 2;
+      const rx = Math.round(16 - w / 2) - 1;
+      R(x, rx, 3 + i, w, 1, '#5fae5a');
+    }
+    R(x, 5, 13, 22, 1, '#2f6a3a');
+    R(x, 20, 2, 7, 2, OUT);
+    R(x, 21, 3, 5, 7, OUT);
+    R(x, 22, 4, 3, 4, '#7a4a2b');
+    R(x, 6, 16, 8, 8, OUT);
+    R(x, 7, 17, 6, 6, '#8fd3ff');
+    R(x, 7, 17, 6, 1, '#cdeeff');
+    R(x, 8, 18, 1, 1, '#ffffff');
+    R(x, 19, 16, 7, 7, OUT);
+    R(x, 20, 17, 5, 5, '#8fd3ff');
+    R(x, 20, 17, 5, 1, '#cdeeff');
+    R(x, 21, 18, 1, 1, '#ffffff');
+    R(x, 12, 21, 8, 9, OUT);
+    R(x, 13, 22, 6, 7, '#7a4a2b');
+    R(x, 14, 23, 4, 3, '#8f5a36');
+    R(x, 17, 26, 1, 2, '#f2c14e');
+    R(x, 11, 29, 10, 1, '#b9a374');
+  });
+
+  S.buildings.house4 = make(32, 32, function (x) {
+    E(x, 16, 29, 12, 2, SHADOW);
+    R(x, 5, 12, 22, 18, OUT);
+    R(x, 6, 13, 20, 16, '#c9c9c9');
+    R(x, 22, 13, 4, 16, '#a8a8a8');
+    R(x, 6, 28, 20, 1, '#8a8a8a');
+    for (let i = 0; i < 12; i++) {
+      const w = Math.min(30, 8 + i * 2);
+      const rx = Math.round(16 - w / 2);
+      R(x, rx, 2 + i, w, 1, i === 11 ? '#4a2c1f' : '#6b4030');
+    }
+    for (let i = 0; i < 9; i++) {
+      const w = 4 + i * 2;
+      const rx = Math.round(16 - w / 2) - 1;
+      R(x, rx, 3 + i, w, 1, '#8a5a48');
+    }
+    R(x, 5, 13, 22, 1, '#4a2c1f');
+    R(x, 20, 2, 7, 2, OUT);
+    R(x, 21, 3, 5, 7, OUT);
+    R(x, 22, 4, 3, 4, '#7a4a2b');
+    R(x, 6, 16, 8, 8, OUT);
+    R(x, 7, 17, 6, 6, '#8fd3ff');
+    R(x, 7, 17, 6, 1, '#cdeeff');
+    R(x, 8, 18, 1, 1, '#ffffff');
+    R(x, 19, 16, 7, 7, OUT);
+    R(x, 20, 17, 5, 5, '#8fd3ff');
+    R(x, 20, 17, 5, 1, '#cdeeff');
+    R(x, 21, 18, 1, 1, '#ffffff');
+    R(x, 12, 21, 8, 9, OUT);
+    R(x, 13, 22, 6, 7, '#7a4a2b');
+    R(x, 14, 23, 4, 3, '#8f5a36');
+    R(x, 17, 26, 1, 2, '#f2c14e');
+    R(x, 11, 29, 10, 1, '#b9a374');
+  });
+
+  // ---- Decorative buildings ----
+  S.buildings.bench = make(32, 32, function (x) {
+    E(x, 16, 29, 12, 2, SHADOW);
+    R(x, 6, 22, 20, 3, OUT);
+    R(x, 7, 22, 18, 2, '#a87c46');
+    R(x, 7, 22, 18, 1, '#c99a5e');
+    R(x, 6, 14, 20, 8, OUT);
+    R(x, 7, 15, 18, 6, '#a87c46');
+    R(x, 7, 15, 18, 1, '#c99a5e');
+    R(x, 7, 25, 2, 4, OUT);
+    R(x, 23, 25, 2, 4, OUT);
+  });
+
+  S.buildings.lamppost = make(32, 32, function (x) {
+    E(x, 16, 29, 6, 2, SHADOW);
+    R(x, 15, 9, 2, 19, OUT);
+    R(x, 14, 7, 4, 4, OUT);
+    R(x, 14, 7, 4, 3, '#f2c14e');
+    R(x, 15, 6, 2, 2, '#fff4c4');
+    R(x, 13, 10, 6, 1, OUT);
+  });
+
+  S.buildings.flowerbed = make(32, 32, function (x) {
+    E(x, 16, 29, 12, 2, SHADOW);
+    R(x, 6, 22, 20, 6, OUT);
+    R(x, 7, 23, 18, 4, '#6f4d2c');
+    R(x, 7, 23, 18, 1, '#85603a');
+    const cols = ['#e85a4f', '#f2c14e', '#ffffff', '#d94a8a', '#6fb8ee'];
+    for (let i = 0; i < 5; i++) {
+      const fx = 8 + i * 3;
+      R(x, fx, 20, 2, 3, '#5fa33c');
+      R(x, fx - 1, 18, 4, 2, cols[i]);
+      R(x, fx, 17, 2, 1, cols[i]);
+    }
+  });
+
+  S.buildings.statue = make(32, 32, function (x) {
+    E(x, 16, 29, 10, 2, SHADOW);
+    R(x, 10, 24, 12, 4, OUT);
+    R(x, 11, 25, 10, 2, '#c3cad4');
+    R(x, 14, 12, 4, 12, OUT);
+    R(x, 13, 9, 6, 5, OUT);
+    R(x, 14, 10, 4, 3, '#e4e9f0');
+    R(x, 12, 8, 2, 2, '#e4e9f0');
+    R(x, 18, 8, 2, 2, '#e4e9f0');
+  });
 })();

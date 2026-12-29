@@ -74,6 +74,9 @@ const LIFE = {
 // xp: XP for building it on a cell for the first time (no XP for rebuild on the same cell).
 const BUILDINGS = {
   house: { id: 'house', name: 'Жилой дом', cost: 150, income: 3, upkeep: 0, pop: 8, jobs: 0, level: 1, xp: 10, desc: 'Жилой дом: +8 жителей. До +3 дохода дают работающие жители' },
+  house2: { id: 'house2', name: 'Дом (синяя крыша)', cost: 150, income: 3, upkeep: 0, pop: 8, jobs: 0, level: 1, xp: 10, desc: 'Жилой дом: +8 жителей. До +3 дохода дают работающие жители (косметический вариант)' },
+  house3: { id: 'house3', name: 'Дом (зелёная крыша)', cost: 150, income: 3, upkeep: 0, pop: 8, jobs: 0, level: 1, xp: 10, desc: 'Жилой дом: +8 жителей. До +3 дохода дают работающие жители (косметический вариант)' },
+  house4: { id: 'house4', name: 'Дом (коричневая крыша)', cost: 150, income: 3, upkeep: 0, pop: 8, jobs: 0, level: 1, xp: 10, desc: 'Жилой дом: +8 жителей. До +3 дохода дают работающие жители (косметический вариант)' },
   apartment: { id: 'apartment', name: 'Многоэтажка', cost: 650, income: 11, upkeep: 5, pop: 32, jobs: 6, level: 4, xp: 35, desc: 'Многоэтажка: +32 жителей, 6 рабочих мест (обслуживание дома), до +11 дохода, -5 на содержание' },
   shop: { id: 'shop', name: 'Магазин', cost: 250, income: 14, upkeep: 2, pop: 0, jobs: 12, level: 2, xp: 15, desc: 'Магазин: 12 рабочих мест, до +14 дохода, -2 на содержание' },
   cafe: { id: 'cafe', name: 'Кафе', cost: 340, income: 7, upkeep: 4, pop: 0, jobs: 10, level: 3, xp: 20, cafePop: { radius: 3, perPop: 10, max: 18 }, desc: 'Кафе: 10 рабочих мест, до +7 дохода (+до 18 от жителей рядом), -4 на содержание' },
@@ -87,6 +90,10 @@ const BUILDINGS = {
   powerplant: { id: 'powerplant', name: 'Электро\u00adстанция', cost: 900, income: 0, upkeep: 22, pop: 0, jobs: 12, level: 6, xp: 45, desc: 'Электростанция: 12 рабочих мест, -22 на содержание. Магазин, кафе, ферма и завод рядом: +30% дохода' },
   tree: { id: 'tree', name: 'Дерево', cost: 30, income: 0, upkeep: 0, pop: 0, level: 1, xp: 2, desc: 'Дерево: украшает город' },
   fountain: { id: 'fountain', name: 'Фонтан', cost: 180, income: 0, upkeep: 0, pop: 0, jobs: 0, level: 1, xp: 4, desc: 'Фонтан: украшает город' },
+  bench: { id: 'bench', name: 'Скамейка', cost: 40, income: 0, upkeep: 0, pop: 0, jobs: 0, level: 1, xp: 2, desc: 'Скамейка: украшает город' },
+  lamppost: { id: 'lamppost', name: 'Фонарь', cost: 60, income: 0, upkeep: 0, pop: 0, jobs: 0, level: 1, xp: 3, desc: 'Фонарь: освещает улицу' },
+  flowerbed: { id: 'flowerbed', name: 'Клумба', cost: 50, income: 0, upkeep: 0, pop: 0, jobs: 0, level: 1, xp: 3, desc: 'Клумба: цветы в городе' },
+  statue: { id: 'statue', name: 'Статуя', cost: 200, income: 0, upkeep: 0, pop: 0, jobs: 0, level: 2, xp: 6, desc: 'Статуя: украшает площадь' },
   road: { id: 'road', name: 'Дорога', cost: 10, income: 0, upkeep: 0, pop: 0, level: 1, xp: 1, desc: 'Дорога: соединяется с соседними дорогами' },
   // --- City expansion buildings ---
   field: { id: 'field', name: 'Поле', cost: 15, income: 0, upkeep: 0, pop: 0, jobs: 0, level: 1, xp: 2, desc: 'Поле: подготовленная земля. Выберите семена и нажмите на поле, чтобы посадить' },
@@ -104,18 +111,18 @@ const BUILDINGS = {
 };
 
 const CATEGORIES = [
-  { id: 'home', name: 'Жильё', buildings: ['house', 'apartment'] },
+  { id: 'home', name: 'Жильё', buildings: ['house', 'house2', 'house3', 'house4', 'apartment'] },
   { id: 'work', name: 'Работа', buildings: ['shop', 'cafe', 'farm', 'factory'] },
   { id: 'agro', name: 'Ферма', buildings: ['field', 'seed_wheat', 'seed_corn', 'seed_carrot', 'seed_potato', 'seed_pumpkin', 'harvest', 'coop', 'cowshed', 'pigsty', 'sheepfold'] },
   { id: 'prod', name: 'Цеха', buildings: ['mill', 'bakery', 'dairy', 'forest', 'sawmill', 'textile'] },
   { id: 'city', name: 'Город', buildings: ['school', 'hospital', 'police', 'fire', 'park', 'powerplant', 'treatment'] },
-  { id: 'infra', name: 'Инфра', buildings: ['road', 'tree', 'fountain', 'demolish'] },
+  { id: 'infra', name: 'Инфра', buildings: ['road', 'tree', 'fountain', 'bench', 'lamppost', 'flowerbed', 'statue', 'demolish'] },
   { id: 'land', name: 'Земля', buildings: ['expand'] },
 ];
 
 const BUILD_ORDER = [
-  'house', 'apartment', 'shop', 'cafe', 'farm', 'factory',
-  'school', 'hospital', 'police', 'fire', 'park', 'powerplant', 'tree', 'fountain', 'road',
+  'house', 'house2', 'house3', 'house4', 'apartment', 'shop', 'cafe', 'farm', 'factory',
+  'school', 'hospital', 'police', 'fire', 'park', 'powerplant', 'tree', 'fountain', 'bench', 'lamppost', 'flowerbed', 'statue', 'road',
   'coop', 'cowshed', 'pigsty', 'sheepfold', 'mill', 'bakery', 'dairy', 'forest', 'sawmill', 'textile', 'treatment',
 ];
 
