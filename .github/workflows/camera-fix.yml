@@ -1,0 +1,76 @@
+name: Camera clamp fix
+on:
+  push:
+    paths:
+      - '.github/workflows/camera-fix.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Patch camera clamp in js/game.js
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const p = 'js/game.js';
+          let s = fs.readFileSync(p, 'utf8');
+          const oldInsets = "bottom: Math.max(0, view.h - panel.top),";
+          const newInsets = "bottom: panel.height > 0 ? Math.max(0, view.h - panel.top) : 0,";
+          const oldClamp = `function clampAxis(v, half) {
+          // If the whole map fits, keep it fully visible but let it move.
+          // Otherwise allow panning with a small margin past the map edge.
+          const margin = 24;
+          const fitLo = WORLD - half;
+          const fitHi = half;
+          if (fitLo <= fitHi) return clamp(v, fitLo, fitHi);
+          return clamp(v, half - margin, WORLD - half + margin);
+          }
+          function clampCamera() {
+          const halfW = view.w / (2 * camera.zoom);
+          const halfH = view.h / (2 * camera.zoom);
+          camera.x = clampAxis(camera.x, halfW);
+          camera.y = clampAxis(camera.y, halfH);
+          }`;
+          const newClamp = `function clampAxis(v, freeStart, freeEnd, size, zoom) {
+          // Keep the map edges inside the free area (under the HUD, above the build
+          // panel), not inside the whole screen. When zoomed in, the camera can then
+          // bring land at the map edge above the panel so the player sees it.
+          const margin = 24; // how far a map edge may go past the free area, px
+          const half = size / 2;
+          const lo = WORLD - (freeEnd + margin - half) / zoom;
+          const hi = (half - freeStart + margin) / zoom;
+          if (lo <= hi) return clamp(v, lo, hi);
+          // The map is smaller than the free area: keep it fully visible, but let it move.
+          const fitLo = WORLD - (freeEnd - half) / zoom;
+          const fitHi = (half - freeStart) / zoom;
+          return clamp(v, Math.min(fitLo, fitHi), Math.max(fitLo, fitHi));
+          }
+          function clampCamera() {
+          const area = freeArea();
+          const zoom = camera.zoom;
+          camera.x = clampAxis(camera.x, 0, view.w, view.w, zoom);
+          camera.y = clampAxis(camera.y, area.top, area.bottom, view.h, zoom);
+          }`;
+          if (!s.includes(oldInsets)) throw new Error('insets anchor not found');
+          if (!s.includes(oldClamp)) throw new Error('clamp anchor not found');
+          s = s.replace(oldInsets, newInsets).replace(oldClamp, newClamp);
+          fs.writeFileSync(p, s);
+          console.log('patched js/game.js');
+          NODE
+      - run: node build.js
+      - name: Commit patched files
+        run: |
+          rm -f .github/workflows/camera-fix.yml
+          git add js/game.js index.html
+          git add -A .github/workflows/camera-fix.yml
+          if git diff --cached --quiet; then echo 'nothing to commit'; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'fix: camera pans to the free map area above the build panel'
+          git push
