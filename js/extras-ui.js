@@ -458,9 +458,7 @@
     return Object.keys(rec.out).map(function (r) { return RESOURCES[r].name + ' ' + rec.out[r]; }).join(', ');
   }
 
-  function canQueueCheck(p, rec) {
-    const exp = Ext.getExp();
-    if (p.queue.length >= PRODUCTION.queueMax) return false;
+  function queueNeed(p, rec) {
     const need = {};
     p.queue.forEach(function (it) {
       const r2 = RECIPES[it.r];
@@ -468,7 +466,41 @@
       Object.keys(r2.in).forEach(function (k) { need[k] = (need[k] || 0) + r2.in[k]; });
     });
     Object.keys(rec.in).forEach(function (k) { need[k] = (need[k] || 0) + rec.in[k]; });
+    return need;
+  }
+
+  function canQueueCheck(p, rec) {
+    const exp = Ext.getExp();
+    if (p.queue.length >= PRODUCTION.queueMax) return false;
+    const need = queueNeed(p, rec);
     return Object.keys(need).every(function (k) { return (exp.inv[k] || 0) >= need[k]; });
+  }
+
+  function whereGetText(r) {
+    if (r === 'wood') return 'Древесину заготавливает делянка (вкладка «Цеха» → «Делянка») или продаёт рынок (вкладка «Рынок»).';
+    if (RESOURCES[r] && RESOURCES[r].buy) return 'Купите на рынке (вкладка «Рынок»).';
+    const list = Object.keys(RECIPES).map(function (k) { return RECIPES[k]; });
+    for (let i = 0; i < list.length; i++) {
+      if (list[i].outRes === r && BUILDINGS[list[i].building]) return 'Сначала сделайте на здании «' + BUILDINGS[list[i].building].name + '».';
+    }
+    return '';
+  }
+
+  function whyBlocked(p, rec) {
+    if (p.queue.length >= PRODUCTION.queueMax) return 'Очередь заполнена: максимум ' + PRODUCTION.queueMax + ' операций.';
+    const exp = Ext.getExp();
+    const need = queueNeed(p, rec);
+    const miss = [];
+    let first = '';
+    Object.keys(need).forEach(function (k) {
+      const have = exp.inv[k] || 0;
+      if (have < need[k]) {
+        miss.push(RESOURCES[k].name + ' ' + have + '/' + need[k]);
+        if (!first) first = k;
+      }
+    });
+    if (!miss.length) return '';
+    return 'Не хватает: ' + miss.join(', ') + '. ' + whereGetText(first);
   }
 
   function renderBuilding() {
@@ -533,7 +565,8 @@
         const can = canQueueCheck(p, rec);
         html += '<div class="hx-item">' + ico(rec.outRes) +
           '<div class="hx-item-main"><div class="hx-item-name">' + esc(rec.name) + '</div>' +
-          '<div class="hx-sub">' + esc(needText(rid)) + ' → ' + esc(outText(rec)) + ' за ' + fmtTime(rec.timeMs) + ' · +' + rec.xp + ' XP</div></div>' +
+          '<div class="hx-sub">' + esc(needText(rid)) + ' → ' + esc(outText(rec)) + ' за ' + fmtTime(rec.timeMs) + ' · +' + rec.xp + ' XP</div>' +
+          (can ? '' : '<div class="hx-sub hx-bad">' + esc(whyBlocked(p, rec)) + '</div>') + '</div>' +
           '<button type="button" class="hx-btn small" data-act="prod-add:' + bldCell + ':' + rid + '"' + (can ? '' : ' disabled') + '>Запустить</button></div>';
       });
       html += '</div>';
