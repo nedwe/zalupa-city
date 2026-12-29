@@ -1,0 +1,27 @@
+name: city-fix
+on:
+  push:
+    paths:
+      - '.github/fix/**'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-actions[bot]'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Apply patch, build, commit and clean up
+        run: |
+          if [ ! -f .github/fix/patch.cjs ]; then echo 'no patch, done'; exit 0; fi
+          node .github/fix/patch.cjs
+          node build.js
+          git rm -q .github/fix/patch.cjs .github/workflows/city-fix.yml
+          git config user.name 'city-fix'
+          git config user.email 'city-fix@users.noreply.github.com'
+          git add -A
+          git commit -m 'fix: add wood logging camp (делянка) and fire/hurricane events'
+          git push
