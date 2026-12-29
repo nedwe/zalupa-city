@@ -86,6 +86,7 @@ const BUILDINGS = {
   park: { id: 'park', name: 'Парк', cost: 120, income: 0, upkeep: 2, pop: 0, jobs: 0, level: 2, xp: 8, desc: 'Парк: -2 на содержание. Жильё, магазин и кафе в радиусе 3 клеток: +20% дохода' },
   powerplant: { id: 'powerplant', name: 'Электро\u00adстанция', cost: 900, income: 0, upkeep: 22, pop: 0, jobs: 12, level: 6, xp: 45, desc: 'Электростанция: 12 рабочих мест, -22 на содержание. Магазин, кафе, ферма и завод рядом: +30% дохода' },
   tree: { id: 'tree', name: 'Дерево', cost: 30, income: 0, upkeep: 0, pop: 0, level: 1, xp: 2, desc: 'Дерево: украшает город' },
+  fountain: { id: 'fountain', name: 'Фонтан', cost: 180, income: 0, upkeep: 0, pop: 0, jobs: 0, level: 1, xp: 4, desc: 'Фонтан: украшает город' },
   road: { id: 'road', name: 'Дорога', cost: 10, income: 0, upkeep: 0, pop: 0, level: 1, xp: 1, desc: 'Дорога: соединяется с соседними дорогами' },
   // --- City expansion buildings ---
   field: { id: 'field', name: 'Поле', cost: 15, income: 0, upkeep: 0, pop: 0, jobs: 0, level: 1, xp: 2, desc: 'Поле: подготовленная земля. Выберите семена и нажмите на поле, чтобы посадить' },
@@ -108,13 +109,13 @@ const CATEGORIES = [
   { id: 'agro', name: 'Ферма', buildings: ['field', 'seed_wheat', 'seed_corn', 'seed_carrot', 'seed_potato', 'seed_pumpkin', 'harvest', 'coop', 'cowshed', 'pigsty', 'sheepfold'] },
   { id: 'prod', name: 'Цеха', buildings: ['mill', 'bakery', 'dairy', 'forest', 'sawmill', 'textile'] },
   { id: 'city', name: 'Город', buildings: ['school', 'hospital', 'police', 'fire', 'park', 'powerplant', 'treatment'] },
-  { id: 'infra', name: 'Инфра', buildings: ['road', 'tree', 'demolish'] },
+  { id: 'infra', name: 'Инфра', buildings: ['road', 'tree', 'fountain', 'demolish'] },
   { id: 'land', name: 'Земля', buildings: ['expand'] },
 ];
 
 const BUILD_ORDER = [
   'house', 'apartment', 'shop', 'cafe', 'farm', 'factory',
-  'school', 'hospital', 'police', 'fire', 'park', 'powerplant', 'tree', 'road',
+  'school', 'hospital', 'police', 'fire', 'park', 'powerplant', 'tree', 'fountain', 'road',
   'coop', 'cowshed', 'pigsty', 'sheepfold', 'mill', 'bakery', 'dairy', 'forest', 'sawmill', 'textile', 'treatment',
 ];
 
