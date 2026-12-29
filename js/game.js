@@ -20,7 +20,7 @@ money: CONFIG.startMoney,
 tiles: new Array(N * N).fill(null),
 owned: defaultOwned(),
 };
-let stats = { income: 0, upkeep: 0, pop: 0, jobs: 0, employed: 0, unemployed: 0, net: 0, perCell: {}, byType: {} };
+let stats = { income: 0, upkeep: 0, pop: 0, jobs: 0, employed: 0, unemployed: 0, workforce: 0, net: 0, perCell: {}, byType: {} };
 let level = 1;             // current city level (1..CITY_LEVELS.length)
 let xp = 0;                // total city XP
 let xpCells = [];          // cells that already gave XP for a building
@@ -327,8 +327,9 @@ x.drawImage(icons[id], 0, 0);
 econPrev.ready = false;
 econBreakSig = '';
 const s = stats;
-const pct = s.jobs > 0 ? Math.min(100, Math.round(s.employed / s.jobs * 100)) : 0;
-const jobsText = 'Занято ' + s.employed.toLocaleString('ru-RU') + ' из ' + s.jobs.toLocaleString('ru-RU');
+const workLimit = Math.min(s.jobs, s.workforce);
+const pct = workLimit > 0 ? Math.min(100, Math.round(s.employed / workLimit * 100)) : 0;
+const jobsText = 'Занято ' + s.employed.toLocaleString('ru-RU') + ' из ' + workLimit.toLocaleString('ru-RU');
 document.getElementById('econ-jobs-text').textContent = jobsText;
 document.getElementById('econ-bar-fill').style.width = pct + '%';
 }
@@ -390,23 +391,25 @@ if (idleTile) {
 idleTile.classList.toggle('warn', s.unemployed > 0);
 idleTile.classList.toggle('ok', s.unemployed === 0);
 }
-const pct = s.jobs > 0 ? Math.min(100, Math.round(s.employed / s.jobs * 100)) : 0;
+const workLimit = Math.min(s.jobs, s.workforce);
+const pct = workLimit > 0 ? Math.min(100, Math.round(s.employed / workLimit * 100)) : 0;
 const fill = document.getElementById('econ-bar-fill');
 if (fill) {
 fill.style.width = pct + '%';
-fill.classList.toggle('low', s.jobs > 0 && pct < 50);
+fill.classList.toggle('low', workLimit > 0 && pct < 50);
 }
-const jobsText = 'Занято ' + s.employed.toLocaleString('ru-RU') + ' из ' + s.jobs.toLocaleString('ru-RU');
+const jobsText = 'Занято ' + s.employed.toLocaleString('ru-RU') + ' из ' + workLimit.toLocaleString('ru-RU');
 setEconVal('econ-jobs-text', jobsText, false);
+const sharePct = Math.round((typeof CONFIG.workforceShare === 'number' ? CONFIG.workforceShare : 1) * 100);
 let note;
 if (s.jobs <= 0) {
-note = 'Рабочих мест нет. Магазин, кафе, ферма и завод создают рабочие места и приносят доход.';
+note = 'Рабочих мест нет. Магазин, кафе, ферма, завод и службы города создают рабочие места и приносят доход.';
 } else if (s.unemployed > 0) {
-note = 'Безработных: ' + s.unemployed.toLocaleString('ru-RU') + '. Им не хватает рабочих мест: постройте больше магазинов, кафе, ферм, заводов или служб города.';
-} else if (s.jobs > s.pop) {
-note = 'Все жители работают. Свободных рабочих мест: ' + (s.jobs - s.pop).toLocaleString('ru-RU') + '.';
+note = 'Ищут работу ' + s.workforce.toLocaleString('ru-RU') + ' чел. (' + sharePct + '% жителей), безработных: ' + s.unemployed.toLocaleString('ru-RU') + '. Не хватает рабочих мест: постройте больше магазинов, кафе, ферм, заводов, полицейских участков и пожарных станций.';
+} else if (s.jobs > s.workforce) {
+note = 'Все, кто ищет работу, работают. Свободных рабочих мест: ' + (s.jobs - s.workforce).toLocaleString('ru-RU') + '.';
 } else {
-note = 'Все жители работают, лишних рабочих мест нет.';
+note = 'Все, кто ищет работу, работают, лишних рабочих мест нет.';
 }
 setEconVal('econ-note', note, false);
 renderEconBreakdown();
@@ -506,8 +509,11 @@ workplaces.push(b);
 }
 }
 // pass 3: residents take jobs. The best profit per job gets workers first;
-// service buildings (income 0) are staffed last.
-const employed = Math.min(pop, jobsTotal);
+// service buildings (income 0) are staffed last. Only the working share of the
+// population looks for a job (children and pensioners do not work).
+const share = typeof CONFIG.workforceShare === 'number' ? CONFIG.workforceShare : 1;
+const workforce = pop > 0 ? Math.max(1, Math.round(pop * share)) : 0;
+const employed = Math.min(workforce, jobsTotal);
 let left = employed;
 workplaces.sort(function (a, b) {
 return (b.perJob - a.perJob) || (a.i - b.i);
@@ -517,7 +523,7 @@ const b = workplaces[k];
 b.staffed = Math.min(left, b.jobs);
 left -= b.staffed;
 }
-const taxRatio = CONFIG.housingTaxNeedsWorkers && pop > 0 ? employed / pop : 1;
+const taxRatio = CONFIG.housingTaxNeedsWorkers && workforce > 0 ? employed / workforce : 1;
 // pass 4: actual income, upkeep, totals and the breakdown by building type
 let income = 0;
 let upkeep = 0;
@@ -546,7 +552,8 @@ row.pop += b.pop;
 }
 return {
 income: income, upkeep: upkeep, pop: pop,
-jobs: jobsTotal, employed: employed, unemployed: pop - employed,
+jobs: jobsTotal, employed: employed, unemployed: workforce - employed,
+workforce: workforce,
 net: income - upkeep, perCell: perCell, byType: byType,
 };
 }

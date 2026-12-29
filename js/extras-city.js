@@ -110,7 +110,7 @@
       if (t === 'house' || t === 'apartment') houses.push(x, y);
       else if (t === 'hospital') hosp.push(x, y);
       else if (t === 'park' || t === 'cafe') fun.push(x, y);
-      else if (t === 'shop' || t === 'school') serv.push(x, y);
+      else if (t === 'shop' || t === 'school' || t === 'police' || t === 'fire') serv.push(x, y);
     }
     const green = clamp(Math.round(greenPts * ECOLOGY.greenScale), 0, 100);
     const div = 1 + Math.min(greenPts, 120) * ECOLOGY.greenDivisor;
@@ -304,6 +304,8 @@
     mill: [[15, 16, 3, 3]],
     sawmill: [[10, 22, 3, 3]],
     treatment: [[7, 12, 3, 3]],
+    police: [[6, 16, 3, 3], [12, 16, 3, 3], [18, 16, 3, 3], [24, 16, 3, 3]],
+    fire: [[7, 18, 6, 3], [19, 18, 6, 3]],
     coop: [[8, 15, 2, 2]],
     cowshed: [[22, 21, 4, 3]],
     sheepfold: [[8, 15, 2, 2]],

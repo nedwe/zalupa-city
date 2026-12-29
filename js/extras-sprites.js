@@ -454,6 +454,57 @@
     R(x, 23, 9, 4, 1, '#b9f0c0');
   });
 
+  // Police station: stone building with a blue stripe and a badge sign.
+  S.buildings.police = make(32, 32, function (x) {
+    R(x, 2, 30, 28, 1, SHADOW);
+    R(x, 3, 11, 26, 19, OUT);
+    R(x, 4, 12, 24, 17, '#5b6c84');
+    R(x, 4, 12, 24, 2, '#71849e');
+    R(x, 24, 12, 4, 17, '#45536a');
+    R(x, 2, 9, 28, 3, OUT);
+    R(x, 3, 10, 26, 2, '#3f6aa8');
+    R(x, 3, 10, 26, 1, '#5b8fd8');
+    R(x, 11, 0, 10, 10, OUT);
+    R(x, 12, 1, 8, 8, '#f4f1e8');
+    R(x, 15, 2, 2, 6, '#f2c14e');
+    R(x, 13, 4, 6, 2, '#f2c14e');
+    [5, 11, 17, 23].forEach(function (wx) {
+      R(x, wx, 15, 5, 5, OUT);
+      R(x, wx + 1, 16, 3, 3, '#8fd3ff');
+      R(x, wx + 1, 16, 3, 1, '#cdeeff');
+    });
+    R(x, 12, 22, 8, 7, OUT);
+    R(x, 13, 23, 6, 6, '#2f4f7f');
+    R(x, 15, 23, 2, 6, '#233c63');
+    R(x, 14, 24, 1, 2, '#8fd3ff');
+    R(x, 17, 24, 1, 2, '#8fd3ff');
+    R(x, 10, 29, 12, 1, '#b9b5a8');
+  });
+
+  // Fire station: red building with a flame sign and two garage doors.
+  S.buildings.fire = make(32, 32, function (x) {
+    R(x, 2, 30, 28, 1, SHADOW);
+    R(x, 3, 11, 26, 19, OUT);
+    R(x, 4, 12, 24, 17, '#c94a3d');
+    R(x, 4, 12, 24, 2, '#e06355');
+    R(x, 24, 12, 4, 17, '#a33a30');
+    R(x, 2, 9, 28, 3, OUT);
+    R(x, 3, 10, 26, 2, '#f4f1e8');
+    R(x, 11, 0, 10, 10, OUT);
+    R(x, 12, 1, 8, 8, '#f2c14e');
+    R(x, 15, 2, 2, 5, '#e0605a');
+    R(x, 14, 5, 4, 2, '#e0605a');
+    R(x, 15, 4, 2, 1, '#ff8a6a');
+    R(x, 5, 16, 10, 13, OUT);
+    R(x, 6, 17, 8, 12, '#f4f1e8');
+    R(x, 6, 21, 8, 1, '#c4c0b2');
+    R(x, 6, 25, 8, 1, '#c4c0b2');
+    R(x, 17, 16, 10, 13, OUT);
+    R(x, 18, 17, 8, 12, '#f4f1e8');
+    R(x, 18, 21, 8, 1, '#c4c0b2');
+    R(x, 18, 25, 8, 1, '#c4c0b2');
+  });
+
   /* ---------- Resource icons (16x16) ---------- */
 
   S.res = {};
