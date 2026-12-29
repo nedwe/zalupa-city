@@ -8748,7 +8748,7 @@ const hud = document.getElementById('hud').getBoundingClientRect();
 const panel = document.getElementById('build-panel').getBoundingClientRect();
 return {
 top: Math.max(0, hud.bottom),
-bottom: Math.max(0, view.h - panel.top),
+bottom: panel.height > 0 ? Math.max(0, view.h - panel.top) : 0,
 };
 }
 function freeArea() {
@@ -8765,20 +8765,25 @@ const area = freeArea();
 const fit = Math.min(area.w / WORLD, area.h / WORLD);
 return clamp(fit * 0.98, CONFIG.minZoom, 1);
 }
-function clampAxis(v, half) {
-// If the whole map fits, keep it fully visible but let it move.
-// Otherwise allow panning with a small margin past the map edge.
-const margin = 24;
-const fitLo = WORLD - half;
-const fitHi = half;
-if (fitLo <= fitHi) return clamp(v, fitLo, fitHi);
-return clamp(v, half - margin, WORLD - half + margin);
+function clampAxis(v, freeStart, freeEnd, size, zoom) {
+// Keep the map edges inside the free area (under the HUD, above the build
+// panel), not inside the whole screen. When zoomed in, the camera can then
+// bring land at the map edge above the panel so the player sees it.
+const margin = 24; // how far a map edge may go past the free area, px
+const half = size / 2;
+const lo = WORLD - (freeEnd + margin - half) / zoom;
+const hi = (half - freeStart + margin) / zoom;
+if (lo <= hi) return clamp(v, lo, hi);
+// The map is smaller than the free area: keep it fully visible, but let it move.
+const fitLo = WORLD - (freeEnd - half) / zoom;
+const fitHi = (half - freeStart) / zoom;
+return clamp(v, Math.min(fitLo, fitHi), Math.max(fitLo, fitHi));
 }
 function clampCamera() {
-const halfW = view.w / (2 * camera.zoom);
-const halfH = view.h / (2 * camera.zoom);
-camera.x = clampAxis(camera.x, halfW);
-camera.y = clampAxis(camera.y, halfH);
+const area = freeArea();
+const zoom = camera.zoom;
+camera.x = clampAxis(camera.x, 0, view.w, view.w, zoom);
+camera.y = clampAxis(camera.y, area.top, area.bottom, view.h, zoom);
 }
 function setZoomAt(sx, sy, newZoom) {
 const wp = screenToWorld(sx, sy);
