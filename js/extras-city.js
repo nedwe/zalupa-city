@@ -156,7 +156,13 @@
     mods.eventIncomeMult = evIncome;
     mods.marketMult = market;
     mods.harvestBonus = harvestBonus;
-    mods.growMult = grow;
+    // Bad ecology slows crops and may rot the harvest.
+    const CE = ECOLOGY.crops;
+    const badEco = CE ? clamp((CE.goodScore - eco.score) / CE.goodScore, 0, 1) : 0;
+    const ecoGrow = 1 + badEco * (CE ? CE.slowMax : 0);
+    mods.growMult = grow * ecoGrow;
+    mods.ecoGrowMult = ecoGrow;
+    mods.ecoRotChance = badEco * (CE ? CE.rotMax : 0);
     mods.demand = demand;
     mods.incomeMult = clamp((1 + (happiness - 50) * HAPPINESS.incomePerPoint) * evIncome, 0.5, 1.6);
     mods.popMult = clamp(1 + (happiness - 50) * HAPPINESS.popPerPoint, 0.7, 1.3);
@@ -363,10 +369,15 @@
           if (fi) {
             const arr = crops[fi.crop];
             if (arr && arr[fi.stage]) {
-              const bob = fi.ready && !reducedMotion ? Math.round(Math.sin((time + cell * 37) / 260)) : 0;
+              const bob = fi.ready && !fi.rot && !reducedMotion ? Math.round(Math.sin((time + cell * 37) / 260)) : 0;
               ctx.drawImage(arr[fi.stage], x, y + bob);
             }
-            if (fi.ready) {
+            if (fi.ready && fi.rot) {
+              // rotten harvest: brown wilted crop and a dark mark
+              ctx.fillStyle = 'rgba(74, 48, 24, 0.55)';
+              ctx.fillRect(x, y, T, T);
+              drawMark(ctx, x + 25, y + 3, '#8a6a3a');
+            } else if (fi.ready) {
               const sy = y + 2 + (reducedMotion ? 0 : Math.round(Math.sin((time + cell * 53) / 240)));
               ctx.fillStyle = '#fff3a8';
               ctx.fillRect(x + 26, sy, 3, 3);

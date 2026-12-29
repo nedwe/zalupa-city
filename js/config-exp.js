@@ -185,6 +185,10 @@ const ECOLOGY = {
   greenDivisor: 0.05,
   // ecoScore = 100 - air*.. - water*.. - noise*.. + green*..
   score: { air: 0.5, water: 0.4, noise: 0.4, green: 0.25 },
+  // Bad ecology hurts crops. goodScore: at or above this score crops grow as usual.
+  // slowMax: growth time increase at eco score 0 (+60%). rotMax: chance that a
+  // ripe harvest is rotten at eco score 0 (35%).
+  crops: { goodScore: 60, slowMax: 0.6, rotMax: 0.35 },
 };
 
 const HAPPINESS = {

@@ -78,12 +78,18 @@
     const level = window.ZC.getLevel();
     let h = '';
 
+    const modsF = Ext.getMods();
+    const slowPct = Math.round(((modsF.ecoGrowMult || 1) - 1) * 100);
+    const rotPct = Math.round((modsF.ecoRotChance || 0) * 100);
     h += '<div class="hx-card">' +
-      '<div class="hx-head"><span class="hx-name">Поля и урожай</span><span class="hx-pill">готово: ' + st.readyFields + '</span></div>' +
-      '<div class="hx-sub">Растёт: ' + st.growingFields + ' · готово к сбору: ' + st.readyFields + ' · пустых: ' + st.emptyFields + '. Выберите семена во вкладке «Ферма» внизу и нажмите на поле или проведите пальцем по нескольким полям.</div>' +
+      '<div class="hx-head"><span class="hx-name">Поля и урожай</span><span class="hx-pill">готово: ' + st.readyFields + (st.rottenFields ? ' · гнилых: ' + st.rottenFields : '') + '</span></div>' +
+      '<div class="hx-sub">Растёт: ' + st.growingFields + ' · готово к сбору: ' + st.readyFields + ' · гнилых: ' + st.rottenFields + ' · пустых: ' + st.emptyFields + '. Выберите семена во вкладке «Ферма» внизу и нажмите на поле или проведите пальцем по нескольким полям.</div>' +
+      (slowPct > 0 || rotPct > 0
+        ? '<div class="hx-sub hx-bad">Экология плохая: рост медленнее на ' + slowPct + '%' + (rotPct > 0 ? ', шанс гнилого урожая ' + rotPct + '%' : '') + '. Деревья, парки, поля, делянка и очистные сооружения улучшают экологию.</div>'
+        : '<div class="hx-sub">Экология в норме: урожай растёт с обычной скоростью и не гниёт.</div>') +
       '<div class="hx-actions">' +
         '<button type="button" class="hx-btn small" data-act="build-tool:field">Построить поле (15)</button>' +
-        '<button type="button" class="hx-btn small gold" data-act="harvest-all"' + (st.readyFields ? '' : ' disabled') + '>Собрать всё готовое</button>' +
+        '<button type="button" class="hx-btn small gold" data-act="harvest-all"' + ((st.readyFields || st.rottenFields) ? '' : ' disabled') + '>Собрать всё готовое</button>' +
       '</div></div>';
 
     h += '<div class="hx-card"><div class="hx-head"><span class="hx-name">Культуры</span></div><div class="hx-list">';
@@ -358,7 +364,7 @@
       metric('Загрязнение воды', mods.eco.water, true) +
       metric('Шум', mods.eco.noise, true) +
       metric('Озеленение', mods.eco.green, false) +
-      '<div class="hx-sub">Заводы, электростанция, цеха, животноводство и дороги загрязняют город. Деревья, парки, поля и очистные сооружения улучшают экологию. Строить промышленность рядом с жильём не запрещено — просто следите за последствиями.</div></div>';
+      '<div class="hx-sub">Заводы, электростанция, цеха, животноводство и дороги загрязняют город. Деревья, парки, поля, делянка и очистные сооружения улучшают экологию. Строить промышленность рядом с жильём не запрещено — просто следите за последствиями. Если экология плохая (ниже 60 баллов), урожай растёт медленнее и может сгнить: чем хуже экология, тем сильнее.</div></div>';
 
     const c = mods.components || {};
     const parts = [
