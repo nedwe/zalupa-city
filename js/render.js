@@ -269,6 +269,9 @@ window.GameRenderer = (function () {
       }
     }
 
+    // winter and New Year decoration: snow caps, snow patches, tree stars (js/winter.js)
+    if (window.Winter && window.Winter.drawStatic) window.Winter.drawStatic(cctx, state);
+
     dirty = false;
   }
 
@@ -554,6 +557,9 @@ window.GameRenderer = (function () {
     // cached grass, locked land, roads, buildings and fences in one blit
     ctx.drawImage(cache, 0, 0);
 
+    // winter: blinking garlands on roofs of visible buildings (js/winter.js)
+    if (window.Winter && window.Winter.drawWorld) window.Winter.drawWorld(ctx, time, gx0, gy0, gx1, gy1);
+
     // smoke of visible factories and power plants
     for (let gy = gy0; gy <= gy1; gy++) {
       for (let gx = gx0; gx <= gx1; gx++) {
@@ -616,6 +622,9 @@ window.GameRenderer = (function () {
     }
     ctx.fillStyle = vignette;
     ctx.fillRect(0, 0, view.w, view.h);
+
+    // winter: falling snow over the whole screen (js/winter.js)
+    if (window.Winter && window.Winter.drawScreen) window.Winter.drawScreen(ctx, view, time);
   }
 
   return { draw: draw, invalidate: invalidate, unlock: unlock, flash: flash };
