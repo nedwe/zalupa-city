@@ -253,7 +253,8 @@ window.GameRenderer = (function () {
       for (let gx = 0; gx < N; gx++) {
         const t = state.tiles[gy * N + gx];
         if (t && t !== 'road' && Sprites.buildings[t]) {
-          cctx.drawImage(Sprites.buildings[t], gx * T, gy * T);
+          const sp = (Sprites.buildingFor && Sprites.buildingFor(t, gx, gy)) || Sprites.buildings[t];
+          cctx.drawImage(sp, gx * T, gy * T);
         }
       }
     }
